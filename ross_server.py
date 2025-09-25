@@ -163,6 +163,10 @@ async def get_debug_info(
     print("\n================ DEBUG INFO ================\n")
     print(output)
     print("\n============================================\n")
+    sched = ross_link.Schedule.with_courses([], None, courses=dict(sorted_semesters) | no_credit_courses)
+    sched.display()
+    sched.validate()
+    sched.display()
     return {"placement": placement, "for_credit": for_credit}
 
 # -----------------------------
