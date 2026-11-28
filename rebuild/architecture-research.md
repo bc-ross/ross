@@ -2,7 +2,7 @@
 
 [Index](../REBUILD.md) · [Model](./data-model.md) · [Owner decisions](./decisions.md)
 
-Initial research, November 27, 2026. Everything below is a design proposal unless linked as an owner decision. No implementation or browser benchmark has been performed.
+Initial research, November 27, 2026. Everything below is a design proposal unless linked as an owner decision. Implementation subsequently began in the [root workspace](../Cargo.toml): see [current implementation status](../README.md). No browser solver benchmark has been performed.
 
 ## Recommended domain structure
 

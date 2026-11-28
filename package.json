@@ -1,0 +1,11 @@
+{
+  "name": "ross-solver-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test solver-lab/*.test.mjs"
+  },
+  "devDependencies": {
+    "highs": "1.16.0"
+  }
+}

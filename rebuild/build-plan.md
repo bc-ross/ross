@@ -2,7 +2,7 @@
 
 [Index](../REBUILD.md) · [Architecture evidence](./architecture-research.md) · [Schema examples](./schema-examples.md) · [Confirmed policy](./decisions.md)
 
-Research recommendation, November 27, 2026. No replacement code has been implemented, packages installed, or solver benchmark run. Proposed names below are future modules, not existing files.
+Research recommendation, November 27, 2026. Implementation subsequently began with the [kernel and exhaustive oracle](../crates/ross-core/). The [solver lab](../solver-lab/) now uses pinned HiGHS 1.16.0 WASM under Node to compare the LP compiler against the oracle; this is not a production-scale or browser performance benchmark. Proposed module names below describe the target architecture, not existing modules unless linked.
 
 ## Recommended first stack to evaluate
 

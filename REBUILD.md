@@ -2,7 +2,7 @@
 
 Working research document, started November 27, 2026. Target catalog: **2026–2027**, confirmed by the project owner. This document records requirements and design proposals; it does not implement a replacement scheduler.
 
-This file is now the entry point for the [rebuild research folder](./rebuild/). The original research has been redistributed by topic; no implementation change is included.
+This file is the entry point for the [rebuild research folder](./rebuild/). Implementation has now begun in the [root Rust workspace](./Cargo.toml); see the [project README](./README.md) for commands and current limitations. The research records below remain the policy/design reference.
 
 | Document | Contents |
 | --- | --- |
