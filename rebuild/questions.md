@@ -1,0 +1,89 @@
+# Questions, confirmations, and explicit deferrals
+
+[Rebuild index](../REBUILD.md) · [Confirmed decisions](./decisions.md) · [Questions and explicit deferrals](./questions.md)
+
+The deferred section below is the single authoritative list of explicit deferrals. The numbered register also preserves resolved questions as history. Unanswered does not mean deferred.
+
+## Questions explicitly deferred by the owner
+
+This is the single authoritative list of questions the owner has explicitly put on hold. Do not repeatedly ask these during routine research. Preserve the uncertainty, make no provisional academic rule, and resume only when the owner supplies an answer or asks to revisit it. Other unanswered questions are not automatically deferred. Suggested consultation roles below are for the owner's use; nobody has been contacted.
+
+| ID | Deferred question / topic | Reason and follow-up | Source evidence |
+| --- | --- | --- | --- |
+| D1 | Which residency rule governs: final 30 credits at BC, or at least 16 of the final 30? Is there a distinct transfer-specific rule? Residency questions are on hold. | Owner explicitly said to “put a pin in the residency questions.” Suitable for Registrar/administration clarification; do not select either rule as authoritative meanwhile. | [Transfer Admission Policies](https://coursecatalog.benedictine.edu/undergraduate-transfer-policies/) versus [Academic Regulations](https://coursecatalog.benedictine.edu/academic-regulations-procedures/) |
+| D2 | What are the accurate required courses, recommended courses, and participation obligations for programs of distinction, Fellows, and Honors? | Owner asked to add these later because the website may be incorrect and faculty consultation is needed. Program requirements remain out of current research/implementation scope; individual courses may still participate in undergraduate/gened requirements. | [Non-major directory](https://coursecatalog.benedictine.edu/courses-instruction/non-majors/) and [Honors](https://coursecatalog.benedictine.edu/courses-instruction/honors-program/) |
+| D3 | Summer planning: whether/how students add summer terms, how they interact with the fall/spring horizon, and summer-session load/availability rules. | Owner explicitly said “Summer: add to deferred.” Do not design or implement Summer behavior pending resumption. Previously collected summer policy evidence remains reference material only. | [Academic Regulations](https://coursecatalog.benedictine.edu/academic-regulations-procedures/), summer-session discussion under undergraduate course load |
+| D4 | Revisit provisional elective eligibility for internships, comprehensive-exam-review courses, and research courses. | Owner authorized all three provisionally and requested a flag to return to them. This follow-up does not block their provisional use when the elective pool and other rules permit it. Any final institutional interpretation remains to be confirmed. | Examples: [CSCI-4790 / CSCI-4900](https://coursecatalog.benedictine.edu/course-descriptions/csci/), [PHYS-4910](https://coursecatalog.benedictine.edu/course-descriptions/phys/) |
+
+Chemistry BS plus Biochemistry BS remains a tagged unanswered owner question below; it has not been explicitly deferred. Graduate programs are excluded from scope, not a deferred policy question. Great Books program scope remains unconfirmed rather than being labeled an explicit owner deferral.
+
+## Latest reconciliation of questions
+
+The following decisions arrived during this split and supersede earlier pending-question text retained elsewhere:
+
+- Reduced Natural World does not waive individual course conditions; owner confirmed.
+- “Associated major” means the same subject/name; Physics BA, Physics BS, and Physics minor are mutually exclusive. No ban on merely related subjects has been inferred.
+- Internship, exam-review, and research elective eligibility is provisionally allowed; follow-up is D4 above. Earlier statements that all such eligibility is simply unanswered are historical.
+- Chemistry BS plus Biochemistry BS remains unanswered and has not been resolved by the “same name” clarification.
+- The Math minor's unused MATH-2500/MATH-2550 option is confirmed usable as an additional elective. A general rule for unused alternatives in other programs is still unconfirmed.
+- The reduced-pathway philosophy substitution, course/lab typos, Criminology allocation structure, missing SALE descriptions, and other catalog discrepancies remain open.
+- An exact per-course mapping for broad overload-exemption categories is still needed. The credit-accounting rules themselves are confirmed.
+
+No new academic rule is adopted by the outstanding questions below.
+
+## Other questions and discrepancies — no invented resolutions
+
+Already resolved by owner: catalog edition; separate Fitness; transfer Fitness; discipline by prefix; per-major elective exclusivity; electives additional to required courses within a major; required-course/elective reuse across majors; cross-major/elective-gened reuse; no major/minor or BA/BS combination in the same subject; final transfer trigger; associate status irrelevant; GP/first-semester-language alternative; no reduced-pathway NW lab; distinction programs deferred.
+
+Still unresolved or awaiting detailed verification:
+
+1. **RESOLVED:** Minor electives follow major-elective rules: additional to required courses, each course filling only one elective requirement within that minor. Cross-program reuse is confirmed except within itself / its associated major and where explicitly prohibited.
+2. Reduced transfer philosophy substitution remains unconfirmed. Language is first semester only; one eligible NW course suffices with no lab or two-prefix condition. Those questions are resolved.
+3. Which college-earned transfer mechanisms qualify at entry, particularly dual enrollment, and how to represent approved block credit without a one-to-one BC course match? Preserve source and accepted credit values.
+4. The degree-level 30-upper-division-credit transfer exception includes associate status in the catalog. The owner revised gened eligibility, not this separate policy. Clarify separately.
+5. Chemical Engineering describes elective pools without a clear required CENG elective count in the table. Old comments are not sufficient authority.
+6. Civil Engineering has a basic-science 4-credit placeholder versus a 3–5-credit option list, an ENG prefix, and EENG-2060/3060 notation. Ask how to interpret each.
+7. Molecular & Cell Biology repeats PHYS-2111 in Option 2 and has unclear chemistry-course references. No guessed typo repair.
+8. Criminology's allied/skills 15 credits and its Option 1/2 15-credit requirement need their exact relationship confirmed, including a required minor's actual credit total.
+9. Psychology says seven preparation sessions but lists eight. Four attendances are stated; which offerings are valid?
+10. Theatre minor's conflicting totals; Dance minor's conflicting totals; Music Education's differing summary totals; variable/null credits. Preserve contradictions and ask before executable rules.
+11. Program discovery discrepancies: General Studies is directory-classified as a Bachelor entry but its prose says courses are not a major/program; Liberal Studies is absent from that directory. Teach-out records must remain identifiable without being open to new declarations.
+12. Course-description index omits SALE; program pages contain references absent from course lists. Missing facts stay unresolved.
+13. Repeated topics/ensembles and equivalent/cross-listed credit need sourced policies before normalization. Prerequisite/corequisite timing, no student-grade collection with minimum-grade flags, and permissive flagged offering/permission planning are owner-confirmed; do not re-ask those decisions.
+14. Great Books program requirements: scope deferred pending confirmation; its courses remain in scope as courses and eligibility facts.
+15. **OWNER QUESTION — Chemistry BS + Biochemistry BS:** Can a student earn both degrees/majors? The owner is unsure and explicitly requested this question be tagged. Do not infer the answer from the same-subject BA/BS prohibition, shared courses, or similar program names.
+16. **OWNER QUESTION — Physics lab identity:** Is PHYS-2101 now the lab for PHYS-2000, replacing PHYS-2001? PHYS-2000's prose and corequisite still name PHYS-2001, while PHYS-2101 explicitly serves PHYS-2000 or PHYS-2100. No silent alias or substitution. Source: [Physics descriptions](https://coursecatalog.benedictine.edu/course-descriptions/phys/).
+17. **RESOLVED — prerequisite/corequisite timing:** Owner confirms prerequisites mean prior completion only; corequisites allow prior completion or same-semester enrollment.
+18. **DEFERRED D1 — residency conflict:** See the single deferred-questions section above. Do not re-ask during routine research.
+19. **RESOLVED — incoming equivalency boundary:** A separate future ROSS component determines equivalencies. This planning stage receives accepted courses with proper BC equivalent codes and origin-mechanism tags.
+20. **RESOLVED — uncertain offerings:** Include by default, flag in UI, and provide a toggle to exclude. Preserve uncertainty rather than representing an offering as confirmed.
+21. **RESOLVED — permission handling:** Assume it will be granted for planning by default, flag the required action and reason, and provide a toggle to remove reliance on unconfirmed permission. Preserve conditional exceptions such as sufficient class standing. Actual approval is not fabricated.
+22. **RESOLVED — overload accounting:** Exempt credits count toward the 12-credit total minimum but not the 18-credit academic ceiling. 18 academic credits plus STEM seminar and two applied-music classes is allowed without overload. 10 academic credits plus 2 exempt credits meets the 12-credit full-time minimum.
+23. **RESOLVED — per-semester overload cap:** Student chooses the academic-credit maximum separately for each semester with overload enabled. No additional ROSS upper cap. Exempt credits may always be added above that chosen academic maximum.
+
+## Additional questions preserved from the conversation
+
+### Compact-plan capacity check
+
+- **RESOLVED:** Upper-division completion capacity uses each semester's chosen academic maximum, including a higher maximum selected with overload; 18 is the default.
+- Latest owner instruction supersedes earlier enforced 12-credit floor wording: below 12 is flagged, and 128 total / 40 upper-division thresholds do not generate filler courses. See [compact-plan decisions](./decisions.md#compact-plans-audit-warnings-and-ui-flexibility).
+
+### Applied music and ensemble registration
+
+**RESOLVED:** Applied study progresses independently of class standing; a junior starting flute starts at MUSC-1401. Non-majors take 1 credit. Ensembles progress like lessons, with each ensemble its own sequence. Practice hours are out of scope. See [music research](./programs/music.md). Same-code repeatability and exceptional placement/advancement cases remain unestablished; the owner did not supply rules for them.
+
+### Current science research batch
+
+- **RESOLVED:** Every Special Topics enrollment is a separate course instance. Distinct eligible enrollments can fill separate elective selections even under one course code; retain published repeat-enrollment conditions.
+- **RESOLVED:** CHEM-3511 requires CHEM-3500 AND CHEM-3501 (Biochemistry I and Biochemistry I Lab), owner confirmed. Retain the C-or-better note for both.
+- **RESOLVED:** CHEM-4980 is allowed in Chemistry BS advanced electives; owner identified its omission as a catalog typo. [Detailed profiles](./programs/chemistry-biochemistry.md).
+- **RESOLVED:** All Psychology, Mathematics, and science research courses are overload-exempt, including all 13 courses in the [research inventory](./science-research.md). Other broad exemption categories still need course-level mapping.
+
+### Earlier conversation questions
+
+These are not explicit deferrals and have no adopted answer:
+
+- Does the Math unused-option rule extend to other programs' required alternatives? Only Math has been confirmed.
+- Are repeated enrollments in the same eligible course distinct fulfillments for course-count requirements such as Written Communication? Preserve repeatability evidence; do not assume a blanket rule.
+- **RESOLVED:** Six/eight/nine means total semesters **at BC**, including the continuing student's existing BC term/course history. It does not mean that many future semesters or semesters at another institution.
+- How should an approved non-course fulfillment/proficiency be supplied at the planner boundary when incoming courses otherwise arrive as accepted BC codes? Do not invent earned credits for proficiency.

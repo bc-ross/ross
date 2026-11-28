@@ -1,0 +1,101 @@
+# Confirmed decisions and project scope
+
+[Rebuild index](../REBUILD.md) · [Confirmed decisions](./decisions.md) · [Questions and explicit deferrals](./questions.md)
+
+This is the authoritative record of owner-confirmed rules. Catalog statements, design proposals, and unanswered questions in other documents do not silently override it.
+
+## Project rules and current scope
+
+- **Ask whenever a rule is uncertain. Never invent a workaround, silently resolve a conflict, or treat missing information as permission.** This is the project owner's chief rule.
+- First build an accurate, expressive catalog and student-data model. Optimize only after its semantics are established.
+- Cover every major, minor, specialization, course, prerequisite, corequisite, and general education requirement in the target edition.
+- **Undergraduate scope only. Graduate programs are excluded**, per the owner. Indexed graduate course entries do not imply graduate-program coverage. A graduate-numbered course explicitly listed as an undergraduate program option remains a source reference to review, not authorization to model its graduate program.
+- Programs of distinction, Fellows, and Honors program requirements are **deferred**, pending faculty clarification. Preserve room for later extension. Great Books program-completion requirements are also pending scope clarification. Their individual courses can still appear in majors, minors, or gened eligibility lists.
+- A student chooses their planning horizon: six, eight, nine, or another number of semesters. Suggested eight-semester plans are not graduation requirements or a fixed solver horizon.
+- Students may arrive with any courses already fulfilled. Preserve the source and nature of fulfillment, rather than representing everything as an indistinguishable course in semester zero.
+- Every applicable gened requirement must be satisfied. Conditional substitutions and exemptions must be explicitly supported by a confirmed policy or individual approval.
+- Eventual target: a single browser webapp with a WASM engine. No optimizer has been selected for the rebuild.
+
+## Decisions confirmed by the project owner
+
+These decisions supersede earlier tentative discussion. They must remain distinguishable from statements found on the website.
+
+| Topic | Confirmed rule |
+| --- | --- |
+| Catalog | Use 2026–2027 for the first complete dataset. |
+| Physical Fitness | One approved fitness class is a separate Core requirement, additional to Wellness for Life. |
+| Transfer fitness | Physical Fitness also applies to the reduced transfer gened pathway. |
+| Natural World discipline | Distinguish disciplines by course prefix. The Natural World detail page independently confirms this. |
+| Electives within one major | A course may satisfy only one elective requirement within that major. |
+| Electives across majors | One course may satisfy an elective in each of two different majors. |
+| Required courses versus electives | Within a major, electives are always additional to its required courses. A required course in one major may satisfy an elective in another major. |
+| Minor electives | Same internal rules as majors: additional to required courses, with each course filling only one elective requirement within that minor. |
+| Mathematics minor alternatives | If both MATH-2500 and MATH-2550 are completed, one satisfies the required alternative and the unused option may count toward additional electives. This Math-specific clarification does not automatically apply to other programs. |
+| Elective credit thresholds | Stated elective credit amounts are minimums; exceeding them is allowed. Eligible courses and all distribution requirements still apply. |
+| Prerequisite timing | Must be completed previously; same-semester enrollment does not satisfy a prerequisite. |
+| Corequisite timing | May be completed previously or taken in the same semester. |
+| Incoming equivalencies | A separate future ROSS component will determine equivalencies. At this planning stage, incoming courses are already accepted and supplied under the proper BC equivalent code, tagged with origin mechanism such as college-earned, AP, IB, or CLEP. Do not implement equivalency matching here. |
+| Uncertain offerings | Include discretionary/infrequent offerings by default, flag them in the UI, and provide a toggle to remove them from planning. Inclusion is a planning assumption, not a confirmed offering. |
+| Instructor/chair permission | Include courses assuming needed permission will be granted, flag the outstanding action and its reason in the UI, and provide a toggle to remove reliance on unconfirmed permission. Do not record actual permission as granted merely because planning assumes it. |
+| Conditional permission | Preserve and evaluate the exact condition. If permission is unnecessary once a student has junior standing, require/flag it only when the student does not meet that alternative at the planned term. This example illustrates the owner's instruction, not a newly assigned rule for any specific course. |
+| Standing alternative at planned term | For chair permission OR junior standing, a course planned when the student has senior standing needs no permission flag. Evaluate the satisfied alternative at the planned term; do not flag merely because the student is currently below junior standing. |
+| Student grades | Do not collect or record student grades in the current planner. Preserve catalog minimum-grade requirements and show the required grade as a UI note/flag on the relevant prerequisite relationship. Do not claim a grade was verified or fabricate a grade. |
+| Course load | 12 total credits is a full-time status threshold to flag, not an enforced planning minimum. Default maximum 18 non-exempt ("academic") credits remains enforced. Exempt credits may always be added above that maximum without enabling overload. |
+| Research overload exemption | All Psychology, Mathematics, and science research courses are overload-exempt, owner confirmed. This includes all 13 identified courses in the [research inventory](./science-research.md). Exempt credits still count toward total credits and the full-time minimum. |
+| Per-semester overload maximum | When overload is enabled for a semester, the student chooses its maximum academic credits. ROSS imposes no additional upper cap. Exempt credits may still be added above the chosen academic maximum. This planning choice does not establish institutional approval. |
+| Summer | Explicitly deferred by the owner; see D3 in the deferred-questions section. |
+| Sharing across programs | Courses may count toward different programs, excluding the program itself / its associated major and subject to explicit program-specific prohibitions. Owner confirmed this general sharing permission; do not remove published exceptions. |
+| Major/minor combinations | A student cannot earn both a major and a minor in the same subject. |
+| BA/BS combinations | A student cannot earn both a BA and a BS in the same subject. This does not resolve combinations of related but differently named subjects. |
+| Elective and gened | A course may satisfy both an elective and an eligible gened requirement. Gened allocation limits still apply. |
+| Reduced transfer geneds | Apply automatically when the student transferred to BC from another college AND has **at least 60** qualifying college-earned transfer credits. |
+| Credit sources excluded from that 60 | AP, IB, CLEP, and placement credit. Keep these sources distinguishable from college-earned transfer credit. |
+| Associate's degree | **Irrelevant to pathway selection.** An associate's checkbox alone must not trigger reduced geneds. This is the owner's final correction, replacing earlier messages. |
+| Reduced pathway perspective | Global Perspective OR Foreign Language is the correct alternative. |
+| Reduced pathway language | Foreign Language requires only first-semester proficiency, not the full pathway's second-semester proficiency. |
+| Reduced pathway Natural World | A single eligible 3–4-credit course suffices. No lab or two-prefix requirement. |
+| Distinction programs | Defer their requirements until the owner has spoken with faculty. |
+| Graduate programs | Exclude from the rebuild's current scope. |
+
+The catalog also describes an associate-degree eligibility route. The owner's final instruction above deliberately defines the application's route without it. Preserve this discrepancy as provenance, not an accidental omission.
+
+## Compact plans, audit warnings, and UI flexibility
+
+Latest owner clarification supersedes any earlier enforced 12-credit floor or degree-credit minimum in planning proposals.
+
+- Optimize for the fewest additional credits needed to fulfill the selected programs and applicable geneds, leaving space for students to choose their own extra courses. Do not insert filler to reach 128 total credits, 12 credits each semester, or 40 upper-division credits.
+- Retain those institutional thresholds in the audit and flag shortfalls. A compact plan is not automatically a graduation-complete plan.
+- An upper-division credit shortfall alone is a warning. Raise an error only if there is insufficient room to add the missing 3000+ elective credits within each semester's chosen academic maximum (18 by default, student-selected when overload is enabled). Owner explicitly confirmed using the chosen maximum. Preserve the separately unresolved catalog transfer exception to the upper-division threshold.
+- UI colors must express optimization flexibility, separately from catalog required/elective labels. A course is credit-essential in the owner's UI sense if excluding it increases the minimum needed credits. Distinguish courses with alternative choices that preserve that minimum. Evaluate across the whole selected plan, including prerequisite chains and permitted sharing, rather than comparing isolated course credit values.
+- Students may choose a higher-credit alternative even when a displayed course preserves the optimum; communicate the credit consequence rather than prohibit the choice.
+- No equal-credit replacement and no feasible replacement are different outcomes. Do not present a course with no feasible replacement as merely costing extra credits. Exact UI names/colors remain design work.
+
+## Confirmations received during the documentation split (earlier rules)
+
+These are the latest owner decisions and supersede earlier unresolved wording in the preserved research.
+
+| Topic | Owner-confirmed rule |
+| --- | --- |
+| Reduced geneds and course conditions | Course-specific prerequisite, corequisite, and gened-completion rules still apply. “No lab required” removes the reduced pathway's general lab requirement; it does not waive an individual course's lab condition. |
+| Associated major / subject | “Associated major” means the same name/subject, not merely related disciplines or shared coursework. BA Physics, BS Physics, and Physics minor are mutually exclusive. Chemistry plus Biochemistry is still the separately unanswered combination question. |
+| Provisional elective eligibility | Internships, comprehensive-exam-review courses, and research courses may count provisionally when they satisfy the program's elective-pool criteria. Keep a follow-up flag for this group. |
+| Existing allocation restrictions still apply | Provisional course-type eligibility does not permit reusing a required course as an elective within the same major/minor, filling two elective requirements with one course within that program, or ignoring an explicit program exclusion. |
+
+Examples discussed: CSCI-4790 (internship), CSCI-4900 (exam review), and PHYS-4910 (Physics & Astronomy Research). These examples do not imply that every program accepts every listed course. Exact subject/level, credit, approval, and program-specific rules still apply.
+
+## Applied music and ensemble progression
+
+- Progress through each instrument's sequence independently of class standing: a junior beginning flute starts at MUSC-1401.
+- Non-majors always take 1 credit of applied music.
+- Ensembles function like lessons, each ensemble as its own instrument/sequence; progress is tracked separately for each instrument and ensemble.
+- Ignore practice hours for planning; they are outside scope. See the [music research](./programs/music.md) for catalog evidence and remaining exceptional-case uncertainties.
+
+## Special Topics identity and planning horizon (confirmed rules)
+
+- Every Special Topics enrollment is a separate course instance, even when enrollments share a catalog code. Distinct eligible enrollments may fill separate elective selections; retain topic/attempt identity instead of deduplicating by course code. Published repeat-enrollment conditions and explicit program restrictions remain applicable.
+- A selected six/eight/nine-semester horizon is the **total number of semesters at BC**, not additional future semesters and not semesters spent at a previous institution. A current BC student supplies their existing BC coursework, including freshman-year history, as part of that total. Preserve term history so completed BC terms consume the selected horizon.
+
+## Chemistry corrections confirmed by the owner (course details)
+
+- CHEM-3511 (Biochemistry II Lab) requires prior completion of **CHEM-3500 (Biochemistry I) AND CHEM-3501 (Biochemistry I Lab)**. Retain the catalog's C-or-better requirement for both as a grade note/flag; student grades are not collected.
+- **CHEM-4980 is allowed in Chemistry BS's advanced elective pool.** The owner identified its omission as a catalog typo. Preserve the published omission as source history, not as an operative exclusion.

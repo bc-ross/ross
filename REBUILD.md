@@ -1,0 +1,31 @@
+# ROSS rebuild: catalog research and data model
+
+Working research document, started November 27, 2026. Target catalog: **2026–2027**, confirmed by the project owner. This document records requirements and design proposals; it does not implement a replacement scheduler.
+
+This file is now the entry point for the [rebuild research folder](./rebuild/). The original research has been redistributed by topic; no implementation change is included.
+
+| Document | Contents |
+| --- | --- |
+| [Confirmed decisions and scope](./rebuild/decisions.md) | Owner-confirmed academic/planning rules, scope, latest corrections |
+| [Questions and explicit deferrals](./rebuild/questions.md) | Single authoritative deferred-question section, active questions, resolved-question history |
+| [General education](./rebuild/general-education.md) | Full/reduced pathways, overlap rules, category eligibility inventories |
+| [Degree rules and course load](./rebuild/degree-and-course-load.md) | Degree requirements, overload accounting, exemption research |
+| [Data model](./rebuild/data-model.md) | Proposed entities, requirement expressions, allocation/evidence model |
+| [Existing architecture](./rebuild/existing-architecture.md) | Current implementation and gaps |
+| [Program overview](./rebuild/programs/overview.md) | Major/minor research summaries and links to detailed profiles |
+| [History](./rebuild/programs/history.md) | Exact History BA pools |
+| [English](./rebuild/programs/english.md) | Exact English BA requirements and pools |
+| [Mathematics and Computer Science](./rebuild/programs/mathematics-computer-science.md) | Detailed Math minor, CS BS, and CS minor profiles |
+| [Business](./rebuild/programs/business.md) | Detailed Marketing minor pools |
+| [Music](./rebuild/programs/music.md) | Applied music numbering, verified prerequisite example, credit policies, unresolved registration details |
+| [Chemistry and Biochemistry](./rebuild/programs/chemistry-biochemistry.md) | Four BA/BS curricula, advanced elective pools, lab/research conditions |
+| [Program source inventory](./rebuild/programs/sources.md) | Discovered source links and coverage notes |
+| [Course research](./rebuild/courses.md) | Gened cross-check, prerequisite examples, catalog conflicts |
+| [Research overload exemptions](./rebuild/science-research.md) | Confirmed Psychology, Mathematics, and science research exemptions, codes, credits, and conditions |
+| [Incoming credit and transfer](./rebuild/transfer.md) | Accepted-equivalency boundary, transfer-policy research, credit precision |
+| [Coverage and sources](./rebuild/coverage.md) | Discovery counts, source references, subject inventory, completion criteria |
+| [Conversation context](./rebuild/conversation-context.md) | Superseded discussion, authorization, confidence boundaries, remembered follow-ups |
+
+Confirmed rules have their authoritative home in the decisions document. Research examples may restate them for context and link back. Original unresolved/status wording is preserved as history where later confirmations supersede it; it must not override the latest decisions.
+
+Explicit deferrals are residency, distinction programs, Summer, and follow-up on provisionally eligible internship/review/research electives. Provisional use of that last group remains allowed while the follow-up is outstanding. Graduate programs are excluded. Other questions remain open rather than automatically deferred.
