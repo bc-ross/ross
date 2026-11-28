@@ -26,6 +26,7 @@ fn problem() -> Problem {
             maximum_courses: Some(1),
         }],
         academic_maxima: vec![18],
+        policy: Default::default(),
     }
 }
 fn values(x: f64, a: f64) -> BTreeMap<String, f64> {

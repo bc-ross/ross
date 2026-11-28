@@ -12,8 +12,8 @@ Fixed credit values are integer units supplied under a common caller-validated s
 
 ## Validation performed
 
-- 14 Rust integration tests cover domain/oracle behavior and malformed solver witnesses.
-- 54 HiGHS WASM comparisons under Node match exhaustive feasibility and all three lexicographic objective values; every feasible final plan is decoded and independently audited.
+- Rust integration tests cover domain/oracle behavior, malformed solver witnesses, source coverage, gened policies, transfer selection, nested conditions, and reviewed program slices.
+- 65 HiGHS WASM comparisons under Node match exhaustive feasibility and all three lexicographic objective values; every feasible final plan is decoded and independently audited.
 - Clippy passed with warnings denied.
 - The workspace compiled for `wasm32-unknown-unknown`.
 

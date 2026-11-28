@@ -29,6 +29,8 @@ These decisions supersede earlier tentative discussion. They must remain disting
 | Electives within one major | A course may satisfy only one elective requirement within that major. |
 | Electives across majors | One course may satisfy an elective in each of two different majors. |
 | Required courses versus electives | Within a major, electives are always additional to its required courses. A required course in one major may satisfy an elective in another major. |
+| Core versus Foundations | Core courses cannot also satisfy Foundations, owner confirmed. Preserve this allocation restriction explicitly. PHIL-2100 and PHIL-2310 are not Foundation-eligible in the current category inventory; neither should acquire Philosophical Inquiry eligibility merely because its prefix is PHIL. |
+| Philosophy of Nature credit exclusion | PHIL-2100 and PHIL-2310 cannot both be taken for credit, confirmed by owner and both course descriptions. This is a credit exclusion, not merely an alternative for Core fulfillment. |
 | Minor electives | Same internal rules as majors: additional to required courses, with each course filling only one elective requirement within that minor. |
 | Mathematics minor alternatives | If both MATH-2500 and MATH-2550 are completed, one satisfies the required alternative and the unused option may count toward additional electives. This Math-specific clarification does not automatically apply to other programs. |
 | Elective credit thresholds | Stated elective credit amounts are minimums; exceeding them is allowed. Eligible courses and all distribution requirements still apply. |

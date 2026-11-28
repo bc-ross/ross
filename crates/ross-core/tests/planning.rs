@@ -28,6 +28,7 @@ fn problem(courses: Vec<Course>, requirements: Vec<Requirement>) -> Problem {
         courses,
         requirements,
         academic_maxima: vec![18, 18],
+        policy: Default::default(),
     }
 }
 

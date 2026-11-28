@@ -37,6 +37,47 @@ fn a(r: usize, i: usize) -> String {
     format!("a_{r}_{i}")
 }
 
+fn compile_condition(
+    c: &crate::conditions::Residual,
+    rows: &mut Vec<String>,
+    binary: &mut Vec<String>,
+) -> String {
+    use crate::conditions::Residual;
+    let name = format!("condition_{}", binary.len());
+    binary.push(name.clone());
+    match c {
+        Residual::Constant(value) => rows.push(format!("{name} = {}", usize::from(*value))),
+        Residual::Window(i, terms) => {
+            let mut expr = Expression::default();
+            expr.add(name.clone(), 1);
+            for &t in terms {
+                expr.add(x(*i, t), -1);
+            }
+            rows.push(format!("{} = 0", expr.text()));
+        }
+        Residual::All(children) | Residual::Any(children) => {
+            let all = matches!(c, Residual::All(_));
+            let names: Vec<_> = children
+                .iter()
+                .map(|c| compile_condition(c, rows, binary))
+                .collect();
+            let mut sum = Expression::default();
+            sum.add(name.clone(), 1);
+            for n in &names {
+                sum.add(n.clone(), -1);
+                rows.push(format!("{name} - {n} {} 0", if all { "<=" } else { ">=" }));
+            }
+            rows.push(format!(
+                "{} {} {}",
+                sum.text(),
+                if all { ">=" } else { "<=" },
+                if all { 1 - names.len() as i64 } else { 0 }
+            ));
+        }
+    }
+    name
+}
+
 /// Fixed objective values establish lexicographic stages; never use big weights.
 pub fn compile(
     problem: &Problem,
@@ -46,6 +87,7 @@ pub fn compile(
     fixed_peak: Option<u64>,
 ) -> Result<String, String> {
     problem.validate()?;
+    crate::conditions::preflight(problem, excluded)?;
     if excluded
         .iter()
         .any(|&i| i >= problem.courses.len() || problem.courses[i].completed)
@@ -129,6 +171,70 @@ pub fn compile(
     }
     for expression in scopes.values() {
         rows.push(format!("{} <= 1", expression.text()));
+    }
+    for rule in &problem.policy.enrollment_rules {
+        if problem.courses[rule.course].completed || excluded.contains(&rule.course) {
+            continue;
+        }
+        for &t in &problem.courses[rule.course].offered {
+            let residual = crate::conditions::specialize(problem, &rule.condition, t)?;
+            let truth = compile_condition(&residual, &mut rows, &mut binary);
+            rows.push(format!("{} - {truth} <= 0", x(rule.course, t)));
+        }
+    }
+    for rule in &problem.policy.allocation_rules {
+        if excluded.contains(&rule.course) {
+            continue;
+        }
+        for &t in &problem.courses[rule.course].offered {
+            let residual = crate::conditions::specialize(problem, &rule.condition, t)?;
+            let truth = compile_condition(&residual, &mut rows, &mut binary);
+            rows.push(format!(
+                "{} + {} - {truth} <= 1",
+                a(rule.requirement, rule.course),
+                x(rule.course, t)
+            ));
+        }
+    }
+    for limit in &problem.policy.allocation_limits {
+        for i in 0..problem.courses.len() {
+            let mut expression = Expression::default();
+            for &r in &limit.requirements {
+                if problem.requirements[r].eligible.contains(&i) {
+                    expression.add(a(r, i), 1);
+                }
+            }
+            rows.push(format!(
+                "{} <= {}",
+                expression.text(),
+                limit.maximum_per_instance
+            ));
+        }
+    }
+    for d in &problem.policy.distributions {
+        let mut groups: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+        for (&i, prefix) in &d.prefixes {
+            groups.entry(prefix).or_default().push(i);
+        }
+        let mut distinct = Expression::default();
+        for (j, indices) in groups.values().enumerate() {
+            let name = format!("prefix_{}_{}", d.requirement, j);
+            binary.push(name.clone());
+            distinct.add(name.clone(), 1);
+            let mut link = Expression::default();
+            link.add(name.clone(), 1);
+            for &i in indices {
+                link.add(a(d.requirement, i), -1);
+                rows.push(format!("{} - {name} <= 0", a(d.requirement, i)));
+            }
+            rows.push(format!("{} <= 0", link.text()));
+        }
+        rows.push(format!("{} >= {}", distinct.text(), d.minimum_prefixes));
+        let mut labs = Expression::default();
+        for &i in &d.labs {
+            labs.add(a(d.requirement, i), 1);
+        }
+        rows.push(format!("{} >= {}", labs.text(), d.minimum_labs));
     }
     for (t, load) in loads.iter().enumerate() {
         rows.push(format!("{} <= {}", load.text(), problem.academic_maxima[t]));

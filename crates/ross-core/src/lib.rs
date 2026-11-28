@@ -1,7 +1,12 @@
 //! Small rebuild kernel, MIP compiler, and exhaustive correctness oracle.
 //! This is not a complete catalog engine or a production optimizer.
+pub mod conditions;
+pub mod gened;
+pub mod gened_pools;
 pub mod mip;
 pub mod oracle;
+pub mod policy;
+pub mod programs;
 
 /// Exact integer credit units. The caller supplies one validated common scale.
 pub type Credits = u32;
@@ -38,10 +43,12 @@ pub struct Problem {
     pub courses: Vec<Course>,
     pub requirements: Vec<Requirement>,
     pub academic_maxima: Vec<Credits>,
+    pub policy: policy::Policy,
 }
 
 impl Problem {
     pub fn validate(&self) -> Result<(), String> {
+        self.policy.validate(self)?;
         if self.academic_maxima.is_empty() {
             return Err("At least one future term is required in this slice".into());
         }
@@ -167,6 +174,7 @@ pub fn audit(problem: &Problem, plan: &Plan) -> Result<(), String> {
             return Err(format!("Unmet requirement: {}", r.id));
         }
     }
+    policy::audit(problem, plan)?;
     Ok(())
 }
 

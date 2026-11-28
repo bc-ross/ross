@@ -2,7 +2,7 @@
 
 Run `npm ci --ignore-scripts` once, then `npm test` from the root. Requires Rust and Node. The lab builds the Rust example bridge offline and loads the exact npm-locked HiGHS 1.16.0 WASM package locally; there is no solver service.
 
-The Rust bridge creates 11 named edge cases plus 40 deterministic synthetic cases. Three additional exclusion queries distinguish equal-credit alternatives, increased minimum credits, and infeasibility. All 54 comparisons check feasibility against exhaustive search. Feasible cases compare minimum additional credits, minimum academic peak at that credit optimum, and minimum deviation with both previous optima fixed. Each final solver witness is strictly decoded and audited in Rust.
+The Rust bridge creates 22 named edge cases plus 40 deterministic synthetic cases. Three additional exclusion queries distinguish equal-credit alternatives, increased minimum credits, and infeasibility. All 65 comparisons check feasibility against exhaustive search. Feasible cases compare minimum additional credits, minimum academic peak at that credit optimum, and minimum deviation with both previous optima fixed. Each final solver witness is strictly decoded and audited in Rust. Added cases cover gened allocation limits, lab/prefix distributions, nested conditions, conditional permission, and course-specific gened completion.
 
 The compiled models cover the same narrow requirement model as the oracle. Synthetic fixture values are not imported catalog facts. The Math case is an isolated requirement allocation example, not a complete minor audit. The solver lab is testing infrastructure, not the production worker/API.
 

@@ -54,6 +54,8 @@ The overview permits satisfying Mathematical Reasoning with an AP Calculus AB or
 
 ### Overlap and allocation
 
+**Owner clarification:** Core courses cannot also satisfy Foundations. PHIL-2100 and PHIL-2310 are not listed in Philosophical Inquiry or any other Foundation category in the saved 2026-2027 inventory; the earlier question using PHIL-2100 as an overlap example did not establish eligibility. Both course descriptions prohibit receiving credit for both courses. Source: [Philosophy descriptions](https://coursecatalog.benedictine.edu/course-descriptions/phil/).
+
 The published rule permits a course to fulfill **at most one Foundation and up to three Skills/Perspectives**. These are simultaneous allowances, not a blanket maximum of three geneds.
 
 - Store all eligibility tags on a course.

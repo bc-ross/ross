@@ -6,6 +6,7 @@ Rebuilding a browser-based course planner around reviewed academic rules and min
 - [Authoritative owner decisions](./rebuild/decisions.md)
 - [Architecture and build proposal](./rebuild/build-plan.md)
 - [New Rust core](./crates/ross-core/)
+- [Catalog evidence and executable coverage](./catalog/README.md)
 
 ## Development
 
@@ -25,4 +26,6 @@ The Rust library has no runtime dependencies; its test bridge uses serde_json. T
 
 Fixed-credit course instances, completed history, reviewed offering terms, prior-only prerequisites, prior-or-same-term corequisites, per-term academic maxima, scoped allocation, credit/course/upper-subset minimums, a tiny joint exhaustive optimizer, an LP-format MIP compiler, strict result decoding/audit, and warning-only credit thresholds. The Node solver lab runs HiGHS WASM through minimum-credit, academic-peak, and deviation stages and compares all three objective values with the oracle. Peak/deviation is an experimental balancing metric pending review.
 
-Not implemented yet: a full catalog importer/schema, arbitrary nested requirements, gened allocation policies, source/transfer policy evaluation, standing/permission logic, variable credits, full repeat policies, upper-division capacity query, production solver orchestration, or browser UI. The Rust core can be compiled to WASM; JavaScript bindings are a later step. HiGHS WASM currently runs in Node tests, not a tested browser integration. Do not treat this slice as an authoritative degree audit.
+Added since the first slice: nested course conditions, scoped permission assumptions, explicit allocation limits/distributions, full/reduced Foundation and Skills builders, 531 source-backed gened memberships, the reduced-transfer eligibility trigger, and eight reviewed program course-selection slices. See [catalog coverage](./catalog/README.md) for exact scope.
+
+Not implemented yet: a complete reviewed executable catalog, all program requirements, Core/proficiency integration, automated standing computation, variable credits, full repeat policies, upper-division capacity query, production solver orchestration, or browser UI. The Rust core can be compiled to WASM; JavaScript bindings are a later step. HiGHS WASM currently runs in Node tests, not a tested browser integration. Do not treat this slice as an authoritative full-degree audit.

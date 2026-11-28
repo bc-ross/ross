@@ -13,6 +13,7 @@ This file is the entry point for the [rebuild research folder](./rebuild/). Impl
 | [Data model](./rebuild/data-model.md) | Proposed entities, requirement expressions, allocation/evidence model |
 | [Architecture and optimizer research](./rebuild/architecture-research.md) | Concrete model/audit proposal, solver shortlist, WASM deployment, evaluation sequence |
 | [Concrete build proposal](./rebuild/build-plan.md) | Recommended stack to evaluate, module boundaries, joint formulation, first working slice and gates |
+| [Executable catalog coverage](./catalog/README.md) | Saved course/program evidence, implemented rule slices, remaining review work |
 | [Worked schema and audit examples](./rebuild/schema-examples.md) | Declarative requirement sketch, allocation witnesses, validation, solver boundary |
 | [AP and equivalency integration — deferred](./rebuild/ap-and-equivalency.md) | Preserved AP and Transferology/TES extension research; D6 |
 | [Existing architecture](./rebuild/existing-architecture.md) | Current implementation and gaps |

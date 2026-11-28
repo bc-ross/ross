@@ -38,6 +38,7 @@ fn fixtures() -> Vec<(String, Problem)> {
                 courses,
                 requirements,
                 academic_maxima: vec![3, 3],
+                policy: Default::default(),
             },
         ));
     };
@@ -154,9 +155,132 @@ fn fixtures() -> Vec<(String, Problem)> {
                 courses,
                 requirements,
                 academic_maxima: vec![3 + (seed % 3) as u32, 4],
+                policy: Default::default(),
             },
         ));
     }
+    use ross_rebuild_core::{
+        conditions::{Condition, EnrollmentRule, Timing},
+        policy::{AllocationLimit, Distribution},
+    };
+    let mut overlap = Problem {
+        courses: vec![course("eligible", 3)],
+        requirements: (0..4)
+            .map(|i| req(&format!("r{i}"), &format!("s{i}"), &[0], 0))
+            .collect(),
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    overlap.policy.allocation_limits.push(AllocationLimit {
+        id: "skills".into(),
+        requirements: vec![1, 2, 3],
+        maximum_per_instance: 3,
+    });
+    cases.push(("foundation-plus-three-skills".into(), overlap.clone()));
+    overlap.policy.allocation_limits[0].requirements.push(0);
+    cases.push(("four-skills-infeasible".into(), overlap));
+    let mut nw = Problem {
+        courses: vec![course("lab", 4), course("other", 3)],
+        requirements: vec![req("NW", "NW", &[0, 1], 7)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    nw.policy.distributions.push(Distribution {
+        requirement: 0,
+        prefixes: BTreeMap::from([(0, "BIOL".into()), (1, "CHEM".into())]),
+        minimum_prefixes: 2,
+        labs: [0].into(),
+        minimum_labs: 1,
+    });
+    cases.push(("nw-two-prefix-lab".into(), nw.clone()));
+    nw.policy.distributions[0].prefixes.insert(1, "BIOL".into());
+    cases.push(("nw-same-prefix-infeasible".into(), nw));
+    let mut nested = Problem {
+        courses: vec![course("a", 3), course("b", 3), course("target", 3)],
+        requirements: vec![req("target", "p", &[2], 3)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    nested
+        .policy
+        .facts
+        .insert("ready".into(), vec![false, false]);
+    nested.policy.enrollment_rules.push(EnrollmentRule {
+        course: 2,
+        condition: Condition::Any(vec![
+            Condition::Course {
+                index: 0,
+                timing: Timing::Prior,
+                minimum_grade: Some("C".into()),
+            },
+            Condition::All(vec![
+                Condition::Fact("ready".into()),
+                Condition::Course {
+                    index: 1,
+                    timing: Timing::PriorOrSame,
+                    minimum_grade: None,
+                },
+            ]),
+        ]),
+    });
+    cases.push(("nested-course-or-condition".into(), nested.clone()));
+    nested.policy.facts.insert("ready".into(), vec![true, true]);
+    nested.courses[2].offered = vec![0];
+    cases.push(("nested-same-term-branch".into(), nested));
+    let mut permission = Problem {
+        courses: vec![course("target", 3)],
+        requirements: vec![req("r", "p", &[0], 3)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    permission
+        .policy
+        .facts
+        .insert("junior".into(), vec![true, true]);
+    permission.policy.enrollment_rules.push(EnrollmentRule {
+        course: 0,
+        condition: Condition::Any(vec![
+            Condition::Fact("junior".into()),
+            Condition::Permission {
+                id: "target-chair".into(),
+                authority: "Chair".into(),
+                reason: "standing exception".into(),
+            },
+        ]),
+    });
+    cases.push(("standing-no-permission".into(), permission.clone()));
+    permission
+        .policy
+        .facts
+        .insert("junior".into(), vec![false, false]);
+    cases.push(("permission-assumed".into(), permission.clone()));
+    permission.policy.allow_assumed_permission = false;
+    cases.push(("permission-disabled-infeasible".into(), permission));
+    let mut completion = Problem {
+        courses: vec![course("lab", 1), course("lecture", 3)],
+        requirements: vec![req("gened", "gened", &[0], 0)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    completion
+        .policy
+        .allocation_rules
+        .push(ross_rebuild_core::conditions::AllocationRule {
+            course: 0,
+            requirement: 0,
+            condition: Condition::Course {
+                index: 1,
+                timing: Timing::PriorOrSame,
+                minimum_grade: None,
+            },
+        });
+    cases.push((
+        "course-specific-gened-completion".into(),
+        completion.clone(),
+    ));
+    completion.courses[0].offered = vec![0];
+    completion.courses[1].offered = vec![1];
+    cases.push(("course-specific-gened-infeasible".into(), completion));
     cases
 }
 

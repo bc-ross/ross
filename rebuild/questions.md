@@ -67,6 +67,8 @@ Still unresolved or awaiting detailed verification:
 
 ### Architecture and AP follow-up
 
+- **RESOLVED — Core/Foundation reuse:** Owner confirms Core courses cannot also satisfy Foundations. The earlier PHIL-2100 example was misleading: neither PHIL-2100 nor PHIL-2310 appears in the current Foundation eligibility lists. Both descriptions also prohibit taking both for credit, as the owner confirms. Do not invent Foundation eligibility based on prefix.
+
 See [AP input and overlap questions](./ap-and-equivalency.md#questions-to-resolve-before-ap-implementation). Balancing academic/non-exempt credits only is owner-confirmed. The mathematical measure of unevenness, exact lock semantics, and whether upper-division completion can change base course choices as well as term placements remain design clarifications. Do not silently decide these while prototyping. [Architecture research](./architecture-research.md).
 
 ### Compact-plan capacity check
