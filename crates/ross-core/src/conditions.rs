@@ -3,6 +3,8 @@ use crate::{Placement, Plan, Problem};
 
 #[derive(Clone, Debug)]
 pub enum Condition {
+    /// Total credited units completed before the course's planned term.
+    CreditsAtLeast(u32),
     All(Vec<Condition>),
     Any(Vec<Condition>),
     Not(Box<Condition>),
@@ -97,6 +99,23 @@ pub fn validate(c: &Condition, course_count: usize) -> Result<(), String> {
 
 pub fn evaluate(p: &Problem, plan: &Plan, c: &Condition, term: usize) -> Evaluation {
     match c {
+        Condition::CreditsAtLeast(minimum) => {
+            let credits: u64 = p
+                .courses
+                .iter()
+                .zip(&plan.placements)
+                .filter(|(_, place)| {
+                    matches!(place, Placement::Completed)
+                        || matches!(place,Placement::Term(t) if *t<term)
+                })
+                .map(|(c, _)| u64::from(c.credits))
+                .sum();
+            Evaluation::new(if credits >= u64::from(*minimum) {
+                Status::Satisfied
+            } else {
+                Status::Unmet
+            })
+        }
         Condition::Not(child) => {
             let value = evaluate(p, plan, child, term);
             Evaluation {
@@ -250,6 +269,11 @@ pub fn evaluate(p: &Problem, plan: &Plan, c: &Condition, term: usize) -> Evaluat
 
 #[derive(Clone, Debug)]
 pub enum Residual {
+    CreditSum {
+        minimum: u64,
+        maximum: u64,
+        terms: Vec<(usize, Vec<usize>, u32)>,
+    },
     Constant(bool),
     Window(usize, Vec<usize>),
     All(Vec<Residual>),
@@ -264,6 +288,41 @@ pub enum Residual {
 /// Resolve contextual facts without assuming any future course selection.
 pub fn specialize(p: &Problem, c: &Condition, term: usize) -> Result<Residual, String> {
     match c {
+        Condition::CreditsAtLeast(minimum) => {
+            let completed: u64 = p
+                .courses
+                .iter()
+                .filter(|c| c.completed)
+                .map(|c| u64::from(c.credits))
+                .sum();
+            if completed >= u64::from(*minimum) {
+                return Ok(Residual::Constant(true));
+            }
+            let terms: Vec<_> = p
+                .courses
+                .iter()
+                .enumerate()
+                .filter(|(_, c)| !c.completed && c.credits > 0)
+                .filter_map(|(i, c)| {
+                    let prior: Vec<_> = c.offered.iter().copied().filter(|&t| t < term).collect();
+                    (!prior.is_empty()).then_some((i, prior, c.credits))
+                })
+                .collect();
+            let maximum = terms
+                .iter()
+                .map(|(_, _, credits)| u64::from(*credits))
+                .sum();
+            let minimum = u64::from(*minimum) - completed;
+            Ok(if maximum < minimum {
+                Residual::Constant(false)
+            } else {
+                Residual::CreditSum {
+                    minimum,
+                    maximum,
+                    terms,
+                }
+            })
+        }
         Condition::Not(child) => Ok(match specialize(p, child, term)? {
             Residual::Constant(v) => Residual::Constant(!v),
             v => Residual::Not(Box::new(v)),

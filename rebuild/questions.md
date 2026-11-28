@@ -10,6 +10,7 @@ This is the single authoritative list of questions the owner has explicitly put 
 
 | ID | Deferred question / topic | Reason and follow-up | Source evidence |
 | --- | --- | --- | --- |
+| D12 | ACCT-4200: does senior standing apply to Accounting majors as well as Finance majors/minors? | Owner says use senior standing for everyone provisionally, and explicitly requests future follow-up. Preserve the existing program eligibility and course prerequisites. | [Accounting descriptions](https://coursecatalog.benedictine.edu/course-descriptions/acct/) |
 | D11 | Florence participation, planning and associated course availability | Owner explicitly deferred Florence. Keep future introductory Italian unavailable pending this extension; accepted Italian credit remains supported. Do not display internal eligibility explanations in the student UI. | [QA coverage](../qa-web/gened-coverage.md) |
 | D10 | Secondary Education implementation and its student-teaching placement rules | Owner explicitly shelved Secondary Education entirely. Resume only when requested; do not infer which fields require EDUC-4496, EDUC-4492, or both, or their combined credits. | [Secondary Education BA](https://coursecatalog.benedictine.edu/courses-instruction/education/secondary-education-ba/) |
 | D1 | Which residency rule governs: final 30 credits at BC, or at least 16 of the final 30? Is there a distinct transfer-specific rule? Residency questions are on hold. | Owner explicitly said to “put a pin in the residency questions.” Suitable for Registrar/administration clarification; do not select either rule as authoritative meanwhile. | [Transfer Admission Policies](https://coursecatalog.benedictine.edu/undergraduate-transfer-policies/) versus [Academic Regulations](https://coursecatalog.benedictine.edu/academic-regulations-procedures/) |
@@ -33,7 +34,7 @@ The following decisions arrived during this split and supersede earlier pending-
 - Internship, exam-review, and research elective eligibility is provisionally allowed; follow-up is D4 above. Earlier statements that all such eligibility is simply unanswered are historical.
 - Chemistry BS plus Biochemistry BS remains unanswered and has not been resolved by the “same name” clarification.
 - The Math minor's unused MATH-2500/MATH-2550 option is confirmed usable as an additional elective. The owner subsequently generalized this: unused options count toward additional unspecified electives by default when eligible, unless explicitly excluded.
-- The reduced-pathway philosophy substitution is now resolved: PHIL-2310 can always replace PHIL-2100. Course/lab typos, Criminology allocation structure, missing SALE descriptions, and other catalog discrepancies remain open.
+- The reduced-pathway philosophy substitution is resolved: PHIL-2310 can always replace PHIL-2100. Physics lab typos are also resolved by direct correction. Other course discrepancies, Criminology allocation structure and missing SALE descriptions remain open where recorded below.
 - An exact per-course mapping for broad overload-exemption categories is still needed. The credit-accounting rules themselves are confirmed.
 
 No new academic rule is adopted by the outstanding questions below.
@@ -112,3 +113,36 @@ These are not explicit deferrals; resolved items are marked explicitly:
 - Are repeated enrollments in the same eligible course distinct fulfillments for course-count requirements such as Written Communication? Preserve repeatability evidence; do not assume a blanket rule.
 - **RESOLVED:** Six/eight/nine means total semesters **at BC**, including the continuing student's existing BC term/course history. It does not mean that many future semesters or semesters at another institution.
 - How should an approved non-course fulfillment/proficiency be supplied at the planner boundary when incoming courses otherwise arrive as accepted BC codes? Do not invent earned credits for proficiency.
+
+## Course normalization questions currently awaiting owner
+
+- **RESOLVED:** Engineering major group is exactly Chemical, Civil, Electrical and Mechanical Engineering.
+- **RESOLVED:** ENGR-2310 = ENGR-2300 AND (ENGR-2000 OR CIVL-2000); ENGR-3600 = (ENGR-3300 OR CENG-3300) AND (ENGR-3250 OR CENG-3250).
+- **RESOLVED:** ENGR-1001 requires prior MATH-1020 OR any MATH course above MATH-1120. No placement-only alternative was authorized.
+- **RESOLVED:** MENG-3180's ENGR-1520 reference is a prior-only prerequisite.
+- CIVL-4600 requires two Civil Technical Electives. Confirm the exact pool; do not substitute any two CIVL courses.
+- **RESOLVED:** ENGL-4140/4200 junior/senior wording is descriptive, with no standing restriction.
+- **RESOLVED:** The mixed Philosophy clause means PHIL-2010 AND (PHIL-2100 OR PHIL-2310). PHIL-3820 instead requires PHIL-2100 OR PHIL-2310, relying on PHIL-2310's recursive PHIL-2010 prerequisite. PHIL-3810 was an incidental code slip and stays unchanged.
+
+- **RESOLVED FOR CURRENT IMPLEMENTATION:** BIOL-2242/2243 career-interest wording is an IRR note only. Owner directs no solver restriction or student-facing message for now. Retain the wording in the internal review register; no declared-major restriction is inferred.
+- **RESOLVED:** FINC-4920 requires junior-or-higher standing and Finance/Accounting major status, in addition to prior FINC-3100 and FINC-4100.
+
+- **RESOLVED:** CHEM-1210 requires prior CHEM-1200 AND CHEM-1201, minimum C in both. Its CHEM-1211 corequisite remains.
+- **RESOLVED:** CHEM-3510 requires CHEM-3511 prior/concurrently for Chemistry/Biochemistry majors only.
+- **RESOLVED:** CENG-4850 = (CSCI-2300 OR ENGR-2000) AND CENG-3050 AND CENG-4210. CENG-4870 = (CSCI-2300 OR ENGR-2000) AND CHEM-3800 AND ENGR-3250. Owner confirms both groupings.
+
+- **RESOLVED:** MGMT-3660 and MGMT-4660 require MGMT-2250 AND (BUSI-2650 OR MATH-1220).
+- **RESOLVED:** School of Business majors are Accounting, Finance including Banking specialization, International Business, Management and Marketing (all BA); Economics is not in this group.
+- **RESOLVED:** School of Business faculty recommendations follow instructor-permission assumptions, action flags and toggle semantics.
+
+- **RESOLVED:** GPA requirements are student-verification flags, like minimum prerequisite grades; no GPA collection or verification claim.
+- **RESOLVED:** ART-3090 accepts Art BA, Art Education BA, Graphic Design BA, and Art BA with Art Therapy specialization as its Art and Design major group. Architecture is not in this confirmed set.
+- **RESOLVED:** CHEM-4903 course completion fulfills OC/VC; presentation is inherent in passing. No separate presentation task, flag or completion evidence.
+
+- **RESOLVED for BIOL-3312:** C or better applies to BIOL-1121 and BIOL-1122, not CHEM-1210. **RESOLVED for BIOL-3345:** minimum C applies only to CHEM-1210, not the Biology prerequisites. Other Biology descriptions still need their own scope confirmed; do not generalize either answer. Preserve confusing wording for later [internal review](./courses/internal-review.md), even after executable behavior is clarified.
+- **RESOLVED:** BIOL-3345's published BIOL-2212 prerequisite is a typo for BIOL-1121. ARCH-3100 and ARCH-3101 are retired relics; owner directs deletion, not replacement prerequisites.
+
+- **RESOLVED:** Owner confirms transfer students reach junior standing at 60 credits. Ordinary published standing thresholds remain sophomore 30, junior 62, senior 94. Standing is separate from reduced-gened eligibility.
+- **PROVISIONAL / DEFERRED D12:** ACCT-4200 requires senior standing for every eligible Accounting/Finance student for now. Owner explicitly requests follow-up on the source grouping; see the single deferral register.
+
+These are active unanswered questions, not explicit deferrals. See the course coverage register for the remaining raw review queue.

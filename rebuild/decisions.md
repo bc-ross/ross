@@ -6,6 +6,18 @@ This is the authoritative record of owner-confirmed rules. Catalog statements, d
 
 ## Project rules and current scope
 
+Latest course clarifications: GPA requirements are verification flags without collecting GPA. ART-3090's department-major group is Art BA, Art Education BA, Graphic Design BA and Art BA with Art Therapy specialization. CHEM-4903 course completion fulfills OC/VC without a separate presentation flag or evidence. See the correction log in [REBUILD.md](../REBUILD.md).
+
+BIOL-2242/2243 career-interest wording is internal review only, with no solver restriction or student-facing message for now. FINC-4920 requires Finance/Accounting major status and junior-or-higher standing alongside its two listed course prerequisites. These are owner-confirmed current implementation directions.
+
+Business clarifications: MGMT-3660/4660 use MGMT-2250 AND (BUSI-2650 OR MATH-1220). School of Business majors are Accounting, Finance (including Banking specialization), International Business, Management and Marketing, all BA. Faculty recommendations in that school follow instructor-permission handling. These are owner-confirmed; Economics is not part of that major group.
+
+Chemistry/Engineering clarifications: CHEM-1210 requires prior CHEM-1200 and CHEM-1201, minimum C in both; CHEM-3510's CHEM-3511 corequisite applies to Chemistry/Biochemistry majors. CENG-4850 and CENG-4870 each require CSCI-2300 or ENGR-2000, plus their other listed prerequisites in conjunction. Exact expressions are logged in [REBUILD.md](../REBUILD.md).
+
+Engineering continuation: the Engineering major group means Chemical, Civil, Electrical and Mechanical Engineering. ENGR-2310 requires ENGR-2300 AND (ENGR-2000 OR CIVL-2000); ENGR-3600 requires (ENGR-3300 OR CENG-3300) AND (ENGR-3250 OR CENG-3250). ENGR-1001 requires prior MATH-1020 OR any MATH course strictly above MATH-1120, with no inferred placement-only route.
+
+Latest prerequisite clarification: MENG-3180 requires prior ENGR-1520; ENGL-4140/4200's junior/senior-level wording imposes no standing restriction. The confirmed mixed Philosophy clause means PHIL-2010 AND (PHIL-2100 OR PHIL-2310). PHIL-3820 requires PHIL-2100 OR PHIL-2310, with PHIL-2010 arising recursively only on the PHIL-2310 branch. PHIL-3810 was an incidental code slip and stays unchanged.
+
 Implementation/review workflow: collect department questions and confirmations in bundles, then implement and validate once per bundle. Do not rebuild for every individual answer; owner explicitly requested this workflow.
 
 - **Ask whenever a rule is uncertain. Never invent a workaround, silently resolve a conflict, or treat missing information as permission.** This is the project owner's chief rule.
@@ -16,7 +28,7 @@ Implementation/review workflow: collect department questions and confirmations i
 - A student chooses their planning horizon: six, eight, nine, or another number of semesters. Suggested eight-semester plans are not graduation requirements or a fixed solver horizon.
 - Students may arrive with any courses already fulfilled. Preserve the source and nature of fulfillment, rather than representing everything as an indistinguishable course in semester zero.
 - Every applicable gened requirement must be satisfied. Conditional substitutions and exemptions must be explicitly supported by a confirmed policy or individual approval.
-- Eventual target: a single browser webapp with a WASM engine. No optimizer has been selected for the rebuild.
+- Eventual target: a single browser webapp with a WASM engine. HiGHS WASM is the current tested candidate in the QA prototype; a final production optimizer commitment remains open.
 
 ## Decisions confirmed by the project owner
 
@@ -159,3 +171,19 @@ Owner confirms the catalog contains Physics lab typos. Correct all project text 
 Florence is explicitly deferred (D11). Keep its implementation questions in the single deferral register; no internal Florence availability warning is needed in the UI.
 
 Honors-restricted courses should be unlocked internally by selection of Honors Program once non-major program support is added. Do not expose internal Honors-context exclusion messages or add a separate eligibility checkbox. This does not resume the deferred Honors curriculum research (D2) or fabricate an Honors declaration now.
+
+## Course-owned gened data
+
+Owner directs that courses declare their gened fulfillments instead of maintaining a separate authoritative list of courses for each gened. Course records now own gened memberships; the Rust build generates reverse indexes from those records. Global category requirements and sharing limits stay separate. Source snapshots remain evidence, not a second independently edited operative membership database. Additions to the course records update the reverse index on rebuild.
+
+## Standing and ACCT-4200
+
+Owner confirms junior standing at 60 credits for transfer students. Published ordinary thresholds are sophomore 30, junior 62, senior 94. Standing is separate from the reduced-gened pathway trigger.
+
+ACCT-4200 provisionally requires senior standing for all eligible Accounting majors and Finance majors/minors, plus its listed prior courses ACCT-2090 and FINC-3100. Revisit the source wording as explicitly deferred D12. Do not treat the provisional interpretation as a permanent institutional clarification.
+# Owner course corrections — November 28, 2026
+
+- BIOL-3312 requires prior CHEM-1210, BIOL-1121 and BIOL-1122. Minimum C applies only to the two Biology prerequisites.
+- BIOL-3345 requires BIOL-1121 in place of the published BIOL-2212 typo. Minimum C applies only to CHEM-1210, not the Biology prerequisites (subsequent owner clarification).
+- Keep every confusing catalog instance marked for later internal review, including wording whose operative interpretation the owner has resolved. The course coverage register retains unresolved clauses; the supplementary internal review register flags multi-course minimum-grade scope candidates without inventing their interpretation.
+- Remove ARCH-3100 and ARCH-3101 entirely: owner identifies both as retired, unavailable relics. ARCH-3101 was already absent from the saved inventory; ARCH-3100 has been removed from both the normalized inventory and saved extraction.

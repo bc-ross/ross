@@ -46,6 +46,24 @@ fn compile_condition(
     let name = format!("condition_{}", binary.len());
     binary.push(name.clone());
     match c {
+        Residual::CreditSum {
+            minimum,
+            maximum,
+            terms,
+        } => {
+            let mut lower = Expression::default();
+            let mut upper = Expression::default();
+            for (i, prior, credits) in terms {
+                for &t in prior {
+                    lower.add(x(*i, t), i64::from(*credits));
+                    upper.add(x(*i, t), i64::from(*credits));
+                }
+            }
+            lower.add(name.clone(), -(*minimum as i64));
+            upper.add(name.clone(), -((maximum - minimum + 1) as i64));
+            rows.push(format!("{} >= 0", lower.text()));
+            rows.push(format!("{} <= {}", upper.text(), minimum - 1));
+        }
         Residual::Not(child) => {
             let child = compile_condition(child, rows, binary);
             rows.push(format!("{name} + {child} = 1"));

@@ -91,7 +91,8 @@ fn category_inventory_is_complete_and_counts_eligibility_only() {
     .iter()
     .map(|cat| gened_pools::pool(cat).unwrap().len())
     .sum();
-    assert_eq!(count, 531);
+    // Owner-confirmed MKTG-3100/2100 correction collapses one duplicate OC membership.
+    assert_eq!(count, 530);
     for cat in ["AE", "HI", "GP", "WP", "WC"] {
         assert!(gened_pools::pool(cat).unwrap().contains(&"ENGL-1550"));
     }
@@ -383,7 +384,7 @@ fn saved_source_inventory_is_evidence_not_silently_normalized_policy() {
         "../../../catalog/2026-27/source-extraction.json"
     ))
     .unwrap();
-    assert_eq!(snapshot["courses"].as_array().unwrap().len(), 1648);
+    assert_eq!(snapshot["courses"].as_array().unwrap().len(), 1647);
     assert_eq!(snapshot["categories"].as_array().unwrap().len(), 13);
     assert_eq!(snapshot["status"], "source-extraction-not-reviewed-rules");
     let names = [
@@ -412,11 +413,15 @@ fn saved_source_inventory_is_evidence_not_silently_normalized_policy() {
             .as_array()
             .unwrap()
             .iter()
-            .map(|v| v.as_str().unwrap())
+            .map(|v| catalog::canonical_course_code(v.as_str().unwrap()))
             .collect();
         assert_eq!(
             recorded,
-            gened_pools::pool(id).unwrap().iter().copied().collect()
+            gened_pools::pool(id)
+                .unwrap()
+                .iter()
+                .map(|c| c.to_string())
+                .collect()
         );
     }
     let programs: serde_json::Value = serde_json::from_str(include_str!(

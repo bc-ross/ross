@@ -31,6 +31,30 @@ fn req(id: &str, scope: &str, pool: &[usize], credits: u32) -> Requirement {
 }
 fn fixtures() -> Vec<(String, Problem)> {
     let mut cases = vec![];
+    for (name, minimum, prior_term) in [
+        ("standing-transfer-60", 60, 0),
+        ("standing-ordinary-62", 62, 0),
+        ("standing-same-term-ineligible", 60, 1),
+    ] {
+        let mut history = course("history", 59);
+        history.completed = true;
+        let mut extra = course("exempt", 2);
+        extra.exempt = true;
+        extra.offered = vec![prior_term];
+        let mut target = course("standing", 0);
+        target.offered = vec![1];
+        let mut p = Problem {
+            courses: vec![history, extra, target],
+            requirements: vec![req("target", "program", &[2], 0)],
+            academic_maxima: vec![18, 18],
+            policy: Default::default(),
+        };
+        p.policy.enrollment_rules.push(conditions::EnrollmentRule {
+            course: 2,
+            condition: conditions::Condition::CreditsAtLeast(minimum),
+        });
+        cases.push((name.into(), p));
+    }
     let mut add = |name: &str, courses, requirements| {
         cases.push((
             name.into(),

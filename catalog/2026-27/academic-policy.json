@@ -1,0 +1,15 @@
+{
+  "edition": "2026-2027",
+  "standing_credits": {
+    "sophomore": 30,
+    "junior": 62,
+    "senior": 94,
+    "transfer_junior": 60
+  },
+  "source_url": "https://coursecatalog.benedictine.edu/academic-regulations-procedures/",
+  "owner_decisions": [
+    "Transfer students reach junior standing at 60 credits, owner confirmed.",
+    "ACCT-4200 requires senior standing for all eligible majors/minors provisionally; deferred follow-up D12.",
+    "Standing policy is separate from reduced-gened transfer eligibility."
+  ]
+}

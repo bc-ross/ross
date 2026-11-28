@@ -27,25 +27,8 @@ pub fn language_codes() -> &'static [&'static str] {
         "ITAL-1020",
     ]
 }
-fn lab(code: &str) -> bool {
-    // Integrated labs and separately registered labs, individually reviewed from source prose.
-    [
-        "ASTR-1300",
-        "ASTR-1400",
-        "BIOL-1105",
-        "BIOL-1107",
-        "BIOL-1121",
-        "BIOL-1122",
-        "BIOL-2243",
-        "CHEM-1011",
-        "CHEM-1201",
-        "CHEM-1211",
-        "PHYS-1100",
-        "PHYS-1200",
-        "PHYS-2101",
-        "PHYS-2111",
-    ]
-    .contains(&code)
+fn lab(code: &str) -> Option<bool> {
+    super::rules::record(code).and_then(|record| record["natural_world_lab"].as_bool())
 }
 pub(super) fn append(
     p: &mut Problem,
@@ -186,7 +169,7 @@ pub(super) fn append(
         .map(|code| CourseMetadata {
             code: code.clone(),
             prefix: code.split_once('-').map(|v| v.0).unwrap_or(code).into(),
-            has_lab: Some(lab(code)),
+            has_lab: lab(code),
         })
         .collect();
     let branch = if reduced {
@@ -206,25 +189,17 @@ pub(super) fn append(
         Pathway::Full
     };
     append_foundations_and_skills(p, &metadata, branch, 1, false)?;
-    let pairs: [(&str, &[&str]); 12] = [
-        ("PHYS-2000", &["PHYS-2101"]),
-        ("PHYS-2010", &["PHYS-2111"]),
-        ("CHEM-1010", &["CHEM-1011"]),
-        ("CHEM-1011", &["CHEM-1010"]),
-        ("CHEM-1200", &["CHEM-1201"]),
-        ("CHEM-1201", &["CHEM-1200"]),
-        ("CHEM-1210", &["CHEM-1211"]),
-        ("CHEM-1211", &["CHEM-1210"]),
-        ("PHYS-2100", &["PHYS-2101"]),
-        ("PHYS-2101", &["PHYS-2000", "PHYS-2100"]),
-        ("PHYS-2110", &["PHYS-2111"]),
-        ("PHYS-2111", &["PHYS-2010", "PHYS-2110"]),
-    ];
-    for (code, pool) in pairs {
-        if let Some(i) = index(code) {
+    for (i, code) in codes.iter().enumerate() {
+        if let Some(values) =
+            super::rules::record(code).and_then(|r| r["gened_companion_codes"].as_array())
+        {
+            let pool: Vec<_> = values.iter().filter_map(Value::as_str).collect();
+            if pool.len() != values.len() {
+                return Err(format!("Invalid gened companion metadata for {code}"));
+            }
             p.policy.enrollment_rules.push(EnrollmentRule {
                 course: i,
-                condition: condition(pool, Timing::PriorOrSame),
+                condition: condition(&pool, Timing::PriorOrSame),
             });
             for (r, req) in p
                 .requirements

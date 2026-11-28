@@ -1,11 +1,12 @@
 //! Deliberately restricted browser QA boundary, not a graduation audit.
 use crate::{mip, *};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 mod geneds;
+mod rules;
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct InputCourse {
     code: String,
@@ -26,10 +27,9 @@ struct InputCourse {
 
 pub fn request(input: Value) -> Result<Value, String> {
     if input["op"] == "catalog" {
-        let source: Value = serde_json::from_str(include_str!(
-            "../../../catalog/2026-27/source-extraction.json"
-        ))
-        .map_err(|e| e.to_string())?;
+        let source: Value =
+            serde_json::from_str(include_str!("../../../catalog/2026-27/courses.json"))
+                .map_err(|e| e.to_string())?;
         let definitions: Value =
             serde_json::from_str(include_str!("../../../catalog/2026-27/program-slices.json"))
                 .map_err(|e| e.to_string())?;
@@ -44,7 +44,7 @@ pub fn request(input: Value) -> Result<Value, String> {
                 if number.parse::<u32>().is_ok_and(|n| n >= 5000) {
                     return None;
                 }
-                let credits = catalog::source_credit_units(row["hours"].as_str()?, 1).ok()?;
+                let credits: u32 = row["credits"].as_u64()?.try_into().ok()?;
                 if !seen.insert(code.clone()) {
                     return None;
                 }
@@ -57,8 +57,20 @@ pub fn request(input: Value) -> Result<Value, String> {
             json!({"courses":courses,"programs":programs::REVIEWED,"definitions":definitions["programs"],"codeAliases":{"MKTG-3100":"MKTG-2100"}}),
         );
     }
-    let inputs: Vec<InputCourse> =
+    let mut inputs: Vec<InputCourse> =
         serde_json::from_value(input["courses"].clone()).map_err(|e| e.to_string())?;
+    let excluded_codes: BTreeSet<String> = serde_json::from_value::<Vec<String>>(
+        input.get("excludedCodes").cloned().unwrap_or(json!([])),
+    )
+    .map_err(|e| e.to_string())?
+    .into_iter()
+    .map(|c| catalog::canonical_course_code(&c))
+    .collect();
+    let added = if input["includeCourseRules"].as_bool().unwrap_or(true) {
+        rules::expand(&mut inputs, &excluded_codes)?
+    } else {
+        vec![]
+    };
     let maxima: Vec<u32> =
         serde_json::from_value(input["maxima"].clone()).map_err(|e| e.to_string())?;
     if inputs.len() > 2000 || maxima.is_empty() || maxima.len() > 20 {
@@ -89,6 +101,9 @@ pub fn request(input: Value) -> Result<Value, String> {
     };
     p.policy.allow_assumed_permission = input["allowPermission"].as_bool().unwrap_or(true);
     for (i, c) in inputs.iter().enumerate() {
+        if c.completed && excluded_codes.contains(&codes[i]) {
+            return Err("Cannot exclude accepted history".into());
+        }
         if c.completed && c.term.is_some() {
             return Err("Accepted history cannot be locked to a future term".into());
         }
@@ -107,6 +122,9 @@ pub fn request(input: Value) -> Result<Value, String> {
             prerequisites: lookup(&c.prerequisites)?,
             corequisites: lookup(&c.corequisites)?,
         });
+        if excluded_codes.contains(&codes[i]) {
+            p.courses[i].offered.clear();
+        }
     }
     let selected: Vec<String> =
         serde_json::from_value(input["programs"].clone()).map_err(|e| e.to_string())?;
@@ -117,13 +135,22 @@ pub fn request(input: Value) -> Result<Value, String> {
     for program in selected {
         programs::append(&mut p, &codes, &program, 1)?;
     }
+    let rule_report = if input["includeCourseRules"].as_bool().unwrap_or(true) {
+        rules::apply(&mut p, &codes, &input, &excluded_codes)?
+    } else {
+        BTreeMap::new()
+    };
     let gened_report = if input["includeGeneds"].as_bool().unwrap_or(true) {
         geneds::append(&mut p, &codes, &inputs, &input, nursing)?
     } else {
         json!({"pathway":"disabled","limitations":["Geneds explicitly disabled for this isolated QA case"]})
     };
     if input["op"] == "inspect" {
-        return Ok(gened_report);
+        let mut report = gened_report;
+        report["courses"] = json!(inputs);
+        report["addedPrerequisites"] = json!(added);
+        report["ruleGaps"] = json!(rule_report);
+        return Ok(report);
     }
     for (i, c) in inputs.iter().enumerate().filter(|(_, c)| c.term.is_some()) {
         let _ = c;
@@ -166,8 +193,10 @@ pub fn request(input: Value) -> Result<Value, String> {
             .zip(&plan.allocations)
             .map(|(r, a)| json!({"id":r.id,"courses":a}))
             .collect();
+        let mut flags = conditions::audit(&p, &plan)?;
+        flags.extend(rules::verification_flags(&codes, &plan));
         return Ok(
-            json!({"geneds":gened_report,"placements":placements,"allocations":allocations,"flags":conditions::audit(&p,&plan)?,"warnings":{"totalShortfall":warnings.total_shortfall,"upperShortfall":warnings.upper_shortfall,"belowFullTime":warnings.below_full_time_terms}}),
+            json!({"courses":inputs,"addedPrerequisites":added,"ruleGaps":rule_report.into_iter().filter(|(i,_)|plan.placements[*i]!=Placement::Omitted).map(|(i,reason)|format!("{}: {}",codes[i],reason)).collect::<Vec<_>>(),"geneds":gened_report,"placements":placements,"allocations":allocations,"flags":flags,"warnings":{"totalShortfall":warnings.total_shortfall,"upperShortfall":warnings.upper_shortfall,"belowFullTime":warnings.below_full_time_terms}}),
         );
     }
     let stage = match input["stage"].as_str().unwrap_or("credits") {

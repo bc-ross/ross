@@ -4,6 +4,12 @@
 
 Target edition: 2026-2027. Source extraction is deliberately separate from reviewed executable policy.
 
+## Current checkpoint — supersedes historical batch counts below
+
+See the [consolidated review](../rebuild/review-2026-11-28.md) and [course register](../rebuild/courses/coverage.md). The authoritative course inventory has 1,646 records: 1,551 undergraduate and 95 graduate evidence entries. Saved extraction has 1,647 entries after retired ARCH-3100 removal; the normalized Marketing-code consolidation accounts for the remaining difference. NULL credits are owner-confirmed zero; missing/variable credits are not zero. Course records own 530 distinct operative gened memberships; the 531 raw memberships include that Marketing duplication.
+
+There are 79 executable program course-selection profiles, not complete credentials. Browser QA compares all four reduced-gened branches, checks accepted-history companion fulfillment, expands reviewed course prerequisites and computes standing from prior credits. Remaining course clauses, offerings, repeats, proficiency input, residency, total-BC horizon orchestration and degree-capacity checks are incomplete. Earlier batch sections below document development history and do not override this checkpoint.
+
 ## Saved evidence
 
 First normalized department bundle: [Math/CS course rules](./2026-27/math-cs.json), 46 course definitions with source text, credits/offering evidence, code-referenced conditions, and owner corrections. The loader parses these declarative records, applies them to a restricted candidate universe, and reports uncertain offerings/external references. It does not yet compute prerequisite closure, placement/standing evidence, or all departmental administrative policies.

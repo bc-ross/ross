@@ -112,6 +112,9 @@ pub enum RepeatPolicy {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum NamedCondition {
+    CreditsAtLeast {
+        credits: u32,
+    },
     All {
         children: Vec<NamedCondition>,
     },
@@ -390,7 +393,7 @@ impl NamedCondition {
         }
         Ok(())
     }
-    fn bind(
+    pub(crate) fn bind(
         &self,
         by_code: &BTreeMap<&str, Vec<usize>>,
         definitions: &BTreeMap<&str, &CourseDefinition>,
@@ -430,6 +433,7 @@ impl NamedCondition {
             }
         };
         Ok(match self {
+            Self::CreditsAtLeast { credits } => Condition::CreditsAtLeast(*credits),
             Self::All { children } => Condition::All(
                 children
                     .iter()

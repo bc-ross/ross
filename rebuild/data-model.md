@@ -1,5 +1,11 @@
 # Proposed data model
 
+## Course-owned gened eligibility (owner direction)
+
+Each [course record](../catalog/2026-27/courses.json) owns its gened memberships and course-specific fulfillment conditions. The category-to-course index is derived at Rust build time; it is not separately hand-maintained. Adding a course with its gened tags updates the solver index on rebuild. Global category minima, full/reduced pathways, allocation limits, and program requirements remain separate policy. Do not duplicate membership authority in two independently edited lists.
+
+The initial conversion retains source evidence and explicitly distinguishes existing reviewed rules, exact explicit prerequisite grammar, prose needing review, and a scan finding no condition cue. See [course coverage](./courses/coverage.md). This is not a claim that every course prerequisite is already connected to the browser.
+
 ## Additional expression cases identified in research
 
 Owner-confirmed identity and horizon refinements: Special Topics enrollments need distinct instance IDs under their shared course definition; a code-only set must not collapse them. The chosen horizon counts total BC semesters, so store BC term history separately from transferred coursework and place future terms in the remainder. Student grades remain out of scope.
