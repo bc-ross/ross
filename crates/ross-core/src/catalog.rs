@@ -6,6 +6,67 @@ use crate::{
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 
+/// Owner-confirmed catalog spelling corrections. Raw snapshots retain provenance.
+pub fn canonical_course_code(code: &str) -> String {
+    if code == "MKTG-3100" {
+        return "MKTG-2100".into();
+    }
+    if let Some(number) = code.strip_prefix("MTKG-") {
+        return format!("MKTG-{number}");
+    }
+    code.into()
+}
+
+/// Fixed source credits in exact caller-scaled units. The owner confirms literal
+/// NULL and zero are interchangeable; absent/variable/invalid values still error.
+pub fn source_credit_units(hours: &str, scale: u32) -> Result<u32, String> {
+    if scale == 0 {
+        return Err("Credit scale must be positive".into());
+    }
+    let token = hours
+        .trim()
+        .trim_start_matches('(')
+        .split_whitespace()
+        .next()
+        .ok_or("Missing credit value")?
+        .trim_end_matches(')');
+    if token.eq_ignore_ascii_case("NULL") {
+        return Ok(0);
+    }
+    let (whole, fraction) = token.split_once('.').unwrap_or((token, ""));
+    if whole.is_empty()
+        || !whole.chars().all(|c| c.is_ascii_digit())
+        || !fraction.chars().all(|c| c.is_ascii_digit())
+    {
+        return Err(format!("Credit value is not fixed: {hours}"));
+    }
+    let denominator = 10u64
+        .checked_pow(
+            fraction
+                .len()
+                .try_into()
+                .map_err(|_| "Credit precision overflow")?,
+        )
+        .ok_or("Credit precision overflow")?;
+    let whole: u64 = whole.parse().map_err(|_| "Credit overflow")?;
+    let fractional: u64 = if fraction.is_empty() {
+        0
+    } else {
+        fraction.parse().map_err(|_| "Credit overflow")?
+    };
+    let numerator = whole
+        .checked_mul(denominator)
+        .and_then(|v| v.checked_add(fractional))
+        .and_then(|v| v.checked_mul(u64::from(scale)))
+        .ok_or("Credit overflow")?;
+    if numerator % denominator != 0 {
+        return Err("Credit value is not exact at chosen scale".into());
+    }
+    (numerator / denominator)
+        .try_into()
+        .map_err(|_| "Credit overflow".into())
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct DepartmentCatalog {
@@ -20,6 +81,7 @@ pub struct DepartmentCatalog {
 pub struct CourseDefinition {
     pub code: String,
     pub title: String,
+    #[serde(deserialize_with = "deserialize_fixed_credits")]
     pub credits: u32,
     pub credit_source: String,
     pub offering: Offering,
@@ -78,6 +140,42 @@ pub enum NamedCondition {
         reason: String,
     },
 }
+
+fn deserialize_fixed_credits<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> Result<u32, D::Error> {
+    let value = serde_json::Value::deserialize(deserializer)?;
+    match value {
+        serde_json::Value::Null => Ok(0),
+        serde_json::Value::String(s) => {
+            source_credit_units(&s, 1).map_err(serde::de::Error::custom)
+        }
+        serde_json::Value::Number(n) => n
+            .as_u64()
+            .and_then(|n| n.try_into().ok())
+            .ok_or_else(|| serde::de::Error::custom("Invalid fixed credit value")),
+        _ => Err(serde::de::Error::custom("Invalid fixed credit value")),
+    }
+}
+
+fn canonicalize_condition(condition: &mut NamedCondition) {
+    match condition {
+        NamedCondition::All { children } | NamedCondition::Any { children } => {
+            children.iter_mut().for_each(canonicalize_condition)
+        }
+        NamedCondition::Not { child } => canonicalize_condition(child),
+        NamedCondition::Course { code, .. } => *code = canonical_course_code(code),
+        NamedCondition::AtLeastCourses { pool, .. } => {
+            *pool = pool
+                .iter()
+                .map(|code| canonical_course_code(code))
+                .collect();
+            pool.sort();
+            pool.dedup();
+        }
+        _ => {}
+    }
+}
 #[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum NamedTiming {
@@ -109,7 +207,18 @@ pub struct ApplicationReport {
 
 impl DepartmentCatalog {
     pub fn parse(json: &str) -> Result<Self, String> {
-        let catalog: Self = serde_json::from_str(json).map_err(|e| e.to_string())?;
+        let mut catalog: Self = serde_json::from_str(json).map_err(|e| e.to_string())?;
+        for course in &mut catalog.courses {
+            course.code = canonical_course_code(&course.code);
+            course.credit_excludes = course
+                .credit_excludes
+                .iter()
+                .map(|c| canonical_course_code(c))
+                .collect();
+            if let Some(condition) = &mut course.condition {
+                canonicalize_condition(condition);
+            }
+        }
         if catalog.schema_version != 1 || catalog.edition != "2026-2027" {
             return Err("Unsupported catalog schema/edition".into());
         }
@@ -150,6 +259,11 @@ impl DepartmentCatalog {
         {
             return Err("Invalid course metadata, term calendar, or credit scale".into());
         }
+        let canonical_codes: Vec<_> = codes
+            .iter()
+            .map(|code| canonical_course_code(code))
+            .collect();
+        let codes = canonical_codes.as_slice();
         let definitions: BTreeMap<_, _> =
             self.courses.iter().map(|d| (d.code.as_str(), d)).collect();
         let mut by_code: BTreeMap<&str, Vec<usize>> = BTreeMap::new();

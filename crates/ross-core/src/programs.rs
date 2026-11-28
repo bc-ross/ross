@@ -2,6 +2,55 @@
 use crate::{Problem, Requirement};
 
 pub const REVIEWED: &[&str] = &[
+    "journalism-mass-communications-ba",
+    "chemical-engineering-bs",
+    "theatre-arts-ba",
+    "theatre-arts-management-ba",
+    "theatre-arts-minor",
+    "dance-minor",
+    "mechanical-engineering-bs",
+    "environmental-studies-minor",
+    "writing-minor",
+    "philosophy-ba",
+    "education-minor",
+    "constitutional-studies-minor",
+    "nonprofit-leadership-minor",
+    "military-science-minor",
+    "physics-ba",
+    "electrical-engineering-bs",
+    "evangelization-catechesis-ba-new-evangelization-studies-specialization",
+    "evangelization-catechesis-ba-youth-ministry-catechesis-specialization",
+    "psychology-ba",
+    "art-ba",
+    "classics-ba-latin",
+    "classics-ba-latin-greek",
+    "classics-ba-latin-greek-hebrew",
+    "social-science-noteach-ba",
+    "management-ba",
+    "graphic-design-ba",
+    "athletic-health-care-ba",
+    "philosophy-ba-professional-major",
+    "biology-minor",
+    "biology-bs",
+    "exercise-science-minor",
+    "teaching-physical-education-minor",
+    "strength-conditioning-ba",
+    "nursing-bsn",
+    "accounting-ba",
+    "finance-ba",
+    "marketing-ba",
+    "business-administration-minor",
+    "architecture-ba",
+    "political-science-ba",
+    "physics-bs",
+    "astronomy-bs",
+    "french-ba",
+    "spanish-ba",
+    "sociology-ba",
+    "english-ba",
+    "finance-minor",
+    "marketing-minor",
+    "theology-ba",
     "physics-minor",
     "french-minor",
     "spanish-minor",
@@ -42,12 +91,60 @@ pub fn append(p: &mut Problem, codes: &[String], program: &str, scale: u32) -> R
     if codes.len() != p.courses.len() || scale == 0 {
         return Err("Invalid code metadata/credit scale".into());
     }
+    let canonical_codes: Vec<_> = codes
+        .iter()
+        .map(|c| crate::catalog::canonical_course_code(c))
+        .collect();
+    let codes = canonical_codes.as_slice();
     if !REVIEWED.contains(&program) {
         return Err(format!(
             "Program has not been normalized/reviewed: {program}"
         ));
     }
     let scope = format!("program:{program}");
+    let politics = [
+        "political-science-ba",
+        "political-science-minor",
+        "political-science-ba-pre-law-specialization",
+    ];
+    if (program == "constitutional-studies-minor"
+        && politics.iter().any(|id| {
+            p.requirements
+                .iter()
+                .any(|r| r.scope == format!("program:{id}"))
+        }))
+        || (politics.contains(&program)
+            && p.requirements
+                .iter()
+                .any(|r| r.scope == "program:constitutional-studies-minor"))
+    {
+        return Err(
+            "Constitutional Studies minor cannot accompany Politics and Government major/minor"
+                .into(),
+        );
+    }
+    let business_majors = [
+        "accounting-ba",
+        "finance-ba",
+        "marketing-ba",
+        "management-ba",
+        "international-business-ba",
+    ];
+    if (program == "business-administration-minor"
+        && business_majors.iter().any(|id| {
+            p.requirements
+                .iter()
+                .any(|r| r.scope == format!("program:{id}"))
+        }))
+        || (business_majors.contains(&program)
+            && p.requirements
+                .iter()
+                .any(|r| r.scope == "program:business-administration-minor"))
+    {
+        return Err(
+            "Business Administration minor is unavailable to School of Business majors".into(),
+        );
+    }
     if program == "computer-science-minor" {
         let pool = [
             "CSCI-2560",
@@ -69,6 +166,15 @@ pub fn append(p: &mut Problem, codes: &[String], program: &str, scale: u32) -> R
         }
     }
     let subject = |name: &str| {
+        if name.starts_with("evangelization-catechesis-ba-") {
+            return "evangelization-catechesis".to_owned();
+        }
+        if name.starts_with("classics-ba-") {
+            return "classics".to_owned();
+        }
+        if name == "philosophy-ba-professional-major" {
+            return "philosophy".to_owned();
+        }
         name.strip_suffix("-minor")
             .or_else(|| name.strip_suffix("-ba"))
             .or_else(|| name.strip_suffix("-bs"))

@@ -6,8 +6,11 @@ This file is the entry point for the [rebuild research folder](./rebuild/). Impl
 
 | Document | Contents |
 | --- | --- |
+| [Program normalization progress](./rebuild/programs/normalization-progress.md) | Current program-by-program enabled/pending/deferred matrix; source capture is separate from executable coverage |
 | [Current implementation and conversation handoff](./rebuild/handoff-2026-11-28.md) | Reconciled November 28 checkpoint: confirmed rules, program coverage, open questions, tests, limitations, and next work |
 | [Additional program batches](./rebuild/programs/additional-minors.md) | Twenty declarative program profiles, reviewed pools, exclusions, and remaining questions |
+| [Program source records](./rebuild/programs/source-records.md) | Markdown transcriptions of all 126 saved program pages, explicitly separated from enabled rules |
+| [English literature proposal](./rebuild/programs/english-literature-proposal.md) | Proposed 32-course literature pool awaiting owner approval |
 | [Confirmed decisions and scope](./rebuild/decisions.md) | Owner-confirmed academic/planning rules, scope, latest corrections |
 | [Questions and explicit deferrals](./rebuild/questions.md) | Single authoritative deferred-question section, active questions, resolved-question history |
 | [General education](./rebuild/general-education.md) | Full/reduced pathways, overlap rules, category eligibility inventories |

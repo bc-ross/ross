@@ -10,6 +10,7 @@ This is the single authoritative list of questions the owner has explicitly put 
 
 | ID | Deferred question / topic | Reason and follow-up | Source evidence |
 | --- | --- | --- | --- |
+| D10 | Secondary Education implementation and its student-teaching placement rules | Owner explicitly shelved Secondary Education entirely. Resume only when requested; do not infer which fields require EDUC-4496, EDUC-4492, or both, or their combined credits. | [Secondary Education BA](https://coursecatalog.benedictine.edu/courses-instruction/education/secondary-education-ba/) |
 | D1 | Which residency rule governs: final 30 credits at BC, or at least 16 of the final 30? Is there a distinct transfer-specific rule? Residency questions are on hold. | Owner explicitly said to “put a pin in the residency questions.” Suitable for Registrar/administration clarification; do not select either rule as authoritative meanwhile. | [Transfer Admission Policies](https://coursecatalog.benedictine.edu/undergraduate-transfer-policies/) versus [Academic Regulations](https://coursecatalog.benedictine.edu/academic-regulations-procedures/) |
 | D2 | What are the accurate required courses, recommended courses, and participation obligations for programs of distinction, Fellows, and Honors? | Owner asked to add these later because the website may be incorrect and faculty consultation is needed. Program requirements remain out of current research/implementation scope; individual courses may still participate in undergraduate/gened requirements. | [Non-major directory](https://coursecatalog.benedictine.edu/courses-instruction/non-majors/) and [Honors](https://coursecatalog.benedictine.edu/courses-instruction/honors-program/) |
 | D3 | Summer planning: whether/how students add summer terms, how they interact with the fall/spring horizon, and summer-session load/availability rules. | Owner explicitly said “Summer: add to deferred.” Do not design or implement Summer behavior pending resumption. Previously collected summer policy evidence remains reference material only. | [Academic Regulations](https://coursecatalog.benedictine.edu/academic-regulations-procedures/), summer-session discussion under undergraduate course load |
@@ -18,6 +19,7 @@ This is the single authoritative list of questions the owner has explicitly put 
 | D6 | AP exam conversion and Transferology/TES integration | Owner subsequently deferred this extension to continue architecture research. D5 remains deferred too. Keep research for later; current planning receives already-accepted BC equivalents and source tags. | [Preserved extension research](./ap-and-equivalency.md) |
 | D7 | Can ASTR courses satisfy the Physics minor's two additional upper-level departmental courses? | Owner explicitly deferred ASTR eligibility. For now, use only PHYS main lecture courses; research and standalone labs do not qualify for this requirement. This restriction is specific to this elective requirement, not a general research exclusion. | [Physics minor](https://coursecatalog.benedictine.edu/courses-instruction/physics-astronomy/physics-minor/) |
 | D8 | Art minor: clarify the practical application of the rule that at least 50% of minor credits must not fulfill major requirements, including which major combinations it affects. | Owner explicitly deferred this question after reviewing the catalog wording. Preserve the published restriction; its interpretation/enforcement remains pending. Do not silently waive it or certify affected combinations. Studio eligibility exclusions are separately confirmed. | [Art minor](https://coursecatalog.benedictine.edu/courses-instruction/art-design/art-minor/) |
+| D9 | Confirm published Principles of Marketing code MKTG-3100 versus MKTG-2100. | Owner authorizes MKTG-2100 everywhere now and explicitly requests future follow-up. Preserve the typo as evidence. MTKG-to-MKTG is separately confirmed. | [Graphic Design BA](https://coursecatalog.benedictine.edu/courses-instruction/art-design/graphic-design-ba/) |
 
 Chemistry BS plus Biochemistry BS remains a tagged unanswered owner question below; it has not been explicitly deferred. Graduate programs are excluded from scope, not a deferred policy question. Great Books program scope remains unconfirmed rather than being labeled an explicit owner deferral.
 
@@ -45,7 +47,7 @@ Still unresolved or awaiting detailed verification:
 2. **RESOLVED:** PHIL-2310 can always replace PHIL-2100, including reduced geneds. Reduced language is first semester only; one eligible NW course suffices with no general lab or two-prefix condition. Full language progression stays within one language; two first-semester courses in different languages do not replace a second-semester course.
 3. Which college-earned transfer mechanisms qualify at entry, particularly dual enrollment, and how to represent approved block credit without a one-to-one BC course match? Preserve source and accepted credit values.
 4. The degree-level 30-upper-division-credit transfer exception includes associate status in the catalog. The owner revised gened eligibility, not this separate policy. Clarify separately.
-5. Chemical Engineering describes elective pools without a clear required CENG elective count in the table. Old comments are not sufficient authority.
+5. **RESOLVED:** Owner confirms Chemical Engineering has no additional CENG elective requirement. Only the advanced Chemistry elective is required beyond the listed fixed courses.
 6. Civil Engineering has a basic-science 4-credit placeholder versus a 3–5-credit option list, an ENG prefix, and EENG-2060/3060 notation. Ask how to interpret each.
 7. Molecular & Cell Biology repeats PHYS-2111 in Option 2 and has unclear chemistry-course references. No guessed typo repair.
 8. Criminology's allied/skills 15 credits and its Option 1/2 15-credit requirement need their exact relationship confirmed, including a required minor's actual credit total.
@@ -66,6 +68,17 @@ Still unresolved or awaiting detailed verification:
 23. **RESOLVED — per-semester overload cap:** Student chooses the academic-credit maximum separately for each semester with overload enabled. No additional ROSS upper cap. Exempt credits may always be added above that chosen academic maximum.
 
 ## Additional questions preserved from the conversation
+
+### Current normalization batch — awaiting owner answers
+
+- English minor literature pool: owner requested a proposed list for final approval. [The 32-course proposal](./programs/english-literature-proposal.md) is saved but not enabled. Extra ENGL-4910 enrollments are separately confirmed English BA electives.
+- **RESOLVED:** BIOL-COMP and all literal NULL credits mean zero, owner confirmed globally. The previous NULL-credit blocker is superseded.
+- **PROVISIONALLY RESOLVED / D9:** Principles of Marketing uses MKTG-2100 everywhere, with future follow-up on the published typo.
+- **RESOLVED:** Management's MTKG prefix means MKTG.
+- **RESOLVED:** Any four of all eight Psychology prep sessions; one PHYS class for EE Math/Science; EVCA elective is any listed EVCA course of three or more credits or THEO-3960.
+- Nursing lists both language semesters among prerequisites. Clarify whether that program-specific requirement persists for reduced-gened transfer students; do not infer that a reduced general-education rule waives a separate program requirement.
+
+Resolved during this batch: Physics BA additional electives are any unused 3000+ PHYS course or approved substitution. Extra ENGL-4910 enrollments may count as additional English BA electives. The earlier questions are retained as history, not ongoing blockers.
 
 ### Architecture and AP follow-up
 

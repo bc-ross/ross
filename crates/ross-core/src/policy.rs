@@ -4,6 +4,15 @@ use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Debug)]
 pub struct Policy {
+    pub approved_waivers: BTreeSet<String>,
+    pub program_upper_minima: Vec<ProgramUpperMinimum>,
+    /// Explicit reviewed enrollment classification; absence is unknown, not false.
+    pub course_classifications: BTreeMap<(usize, String), bool>,
+    pub allocation_companions: Vec<AllocationCompanion>,
+    pub program_dependencies: Vec<ProgramDependency>,
+    pub allocation_budgets: Vec<AllocationBudget>,
+    pub alternative_allocations: Vec<AlternativeAllocation>,
+    pub subset_limits: Vec<SubsetLimit>,
     pub allocation_limits: Vec<AllocationLimit>,
     pub distributions: Vec<Distribution>,
     /// Credited course instances that cannot both be present.
@@ -18,6 +27,14 @@ pub struct Policy {
 impl Default for Policy {
     fn default() -> Self {
         Self {
+            approved_waivers: BTreeSet::new(),
+            program_upper_minima: vec![],
+            course_classifications: BTreeMap::new(),
+            allocation_companions: vec![],
+            program_dependencies: vec![],
+            allocation_budgets: vec![],
+            alternative_allocations: vec![],
+            subset_limits: vec![],
             allocation_limits: vec![],
             distributions: vec![],
             credit_exclusions: vec![],
@@ -38,6 +55,82 @@ pub struct AllocationLimit {
     pub maximum_per_instance: usize,
 }
 
+/// Limit allocations from a reviewed subset, without forbidding enrollment or
+/// use of those courses in a different program.
+#[derive(Clone, Debug)]
+pub struct SubsetLimit {
+    pub requirement: usize,
+    pub courses: BTreeSet<usize>,
+    pub maximum_courses: usize,
+    pub minimum_courses: usize,
+    pub minimum_credits: u32,
+    pub maximum_credits: Option<u32>,
+}
+
+/// One complete alternative; each alternative contains one candidate pool per
+/// required course code. This preserves lecture-plus-lab bundles without
+/// inventing synthetic credited courses.
+#[derive(Clone, Debug)]
+pub struct AlternativeAllocation {
+    pub requirement: usize,
+    pub alternatives: Vec<Vec<Vec<usize>>>,
+}
+
+#[derive(Clone, Debug)]
+pub struct AllocationBudget {
+    /// (requirement, course) allocations counted toward this shared cap.
+    pub terms: Vec<(usize, usize)>,
+    pub maximum: usize,
+}
+
+#[derive(Clone, Debug)]
+pub struct ProgramDependency {
+    pub program: String,
+    pub any_of: Vec<String>,
+    pub any_other_major: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct AllocationCompanion {
+    pub requirement: usize,
+    /// Course-code pools that must be allocated in equal numbers, including zero.
+    pub pools: Vec<Vec<usize>>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ProgramUpperMinimum {
+    pub scope: String,
+    pub credits: u32,
+}
+
+/// Final selected-program validation is separate from appending programs, so
+/// either declaration order is supported. Missing declarations are input errors.
+pub fn validate_program_dependencies(p: &Problem) -> Result<(), String> {
+    let scopes: BTreeSet<_> = p.requirements.iter().map(|r| r.scope.as_str()).collect();
+    for dependency in &p.policy.program_dependencies {
+        let satisfied = dependency
+            .any_of
+            .iter()
+            .any(|id| scopes.contains(format!("program:{id}").as_str()))
+            || (dependency.any_other_major
+                && scopes.iter().any(|scope| {
+                    let Some(id) = scope.strip_prefix("program:") else {
+                        return false;
+                    };
+                    id != dependency.program
+                        && !id.ends_with("-minor")
+                        && (id.contains("-ba") || id.contains("-bs") || id.contains("-bme"))
+                }));
+        if !satisfied {
+            return Err(format!(
+                "Program {} requires a companion major/minor declaration",
+                dependency.program
+            ));
+        }
+    }
+    Ok(())
+}
+
 #[derive(Clone, Debug)]
 pub struct Distribution {
     pub requirement: usize,
@@ -51,6 +144,86 @@ pub struct Distribution {
 
 impl Policy {
     pub fn validate(&self, p: &Problem) -> Result<(), String> {
+        if self.approved_waivers.iter().any(|id| id.is_empty())
+            || self
+                .program_upper_minima
+                .iter()
+                .any(|m| !p.requirements.iter().any(|r| r.scope == m.scope))
+        {
+            return Err("Invalid program upper minimum or waiver evidence".into());
+        }
+        if self
+            .course_classifications
+            .keys()
+            .any(|(i, tag)| *i >= p.courses.len() || tag.is_empty())
+        {
+            return Err("Invalid course classification".into());
+        }
+        for companion in &self.allocation_companions {
+            let mut seen = BTreeSet::new();
+            if companion.requirement >= p.requirements.len()
+                || companion.pools.len() < 2
+                || companion.pools.iter().flatten().any(|i| {
+                    !p.requirements[companion.requirement].eligible.contains(i) || !seen.insert(*i)
+                })
+            {
+                return Err("Invalid allocation companion".into());
+            }
+        }
+        for dependency in &self.program_dependencies {
+            if !p
+                .requirements
+                .iter()
+                .any(|r| r.scope == format!("program:{}", dependency.program))
+                || (!dependency.any_other_major && dependency.any_of.is_empty())
+                || dependency.any_of.contains(&dependency.program)
+            {
+                return Err("Invalid program-dependency declaration".into());
+            }
+        }
+        for budget in &self.allocation_budgets {
+            let mut seen = BTreeSet::new();
+            if budget.terms.iter().any(|&(r, i)| {
+                r >= p.requirements.len()
+                    || !p.requirements[r].eligible.contains(&i)
+                    || !seen.insert((r, i))
+            }) {
+                return Err("Invalid allocation budget".into());
+            }
+        }
+        let mut choice_requirements = BTreeSet::new();
+        for choice in &self.alternative_allocations {
+            if choice.requirement >= p.requirements.len()
+                || choice.alternatives.is_empty()
+                || !choice_requirements.insert(choice.requirement)
+            {
+                return Err("Invalid alternative-allocation requirement".into());
+            }
+            for option in &choice.alternatives {
+                let mut seen = BTreeSet::new();
+                if option.is_empty()
+                    || option.iter().flatten().any(|i| {
+                        !p.requirements[choice.requirement].eligible.contains(i) || !seen.insert(*i)
+                    })
+                {
+                    return Err("Invalid alternative-allocation course pool".into());
+                }
+            }
+        }
+        for limit in &self.subset_limits {
+            if limit.requirement >= p.requirements.len()
+                || limit.minimum_courses > limit.maximum_courses
+                || limit
+                    .maximum_credits
+                    .is_some_and(|max| max < limit.minimum_credits)
+                || limit
+                    .courses
+                    .iter()
+                    .any(|i| !p.requirements[limit.requirement].eligible.contains(i))
+            {
+                return Err("Invalid subset-limit reference".into());
+            }
+        }
         let mut exclusions = BTreeSet::new();
         for &(a, b) in &self.credit_exclusions {
             if a == b
@@ -120,6 +293,90 @@ impl Policy {
 }
 
 pub fn audit(p: &Problem, plan: &Plan) -> Result<(), String> {
+    validate_program_dependencies(p)?;
+    for minimum in &p.policy.program_upper_minima {
+        let courses: BTreeSet<_> = p
+            .requirements
+            .iter()
+            .enumerate()
+            .filter(|(_, r)| r.scope == minimum.scope)
+            .flat_map(|(r, _)| plan.allocations[r].iter().copied())
+            .collect();
+        let credits: u64 = courses
+            .iter()
+            .filter(|&&i| p.courses[i].upper)
+            .map(|&i| u64::from(p.courses[i].credits))
+            .sum();
+        if credits < u64::from(minimum.credits) {
+            return Err(format!(
+                "Program upper-credit minimum unmet: {}",
+                minimum.scope
+            ));
+        }
+    }
+    for companion in &p.policy.allocation_companions {
+        let selected = &plan.allocations[companion.requirement];
+        let first = selected
+            .iter()
+            .filter(|i| companion.pools[0].contains(i))
+            .count();
+        if companion
+            .pools
+            .iter()
+            .skip(1)
+            .any(|pool| selected.iter().filter(|i| pool.contains(i)).count() != first)
+        {
+            return Err("Incomplete elective lecture/lab companion bundle".into());
+        }
+    }
+    for budget in &p.policy.allocation_budgets {
+        if budget
+            .terms
+            .iter()
+            .filter(|&&(r, i)| plan.allocations[r].contains(&i))
+            .count()
+            > budget.maximum
+        {
+            return Err("Shared allocation budget exceeded".into());
+        }
+    }
+    for choice in &p.policy.alternative_allocations {
+        let selected = &plan.allocations[choice.requirement];
+        if !choice.alternatives.iter().any(|option| {
+            selected.len() == option.len()
+                && option
+                    .iter()
+                    .all(|pool| selected.iter().filter(|i| pool.contains(i)).count() == 1)
+        }) {
+            return Err(format!(
+                "No complete allocation alternative: {}",
+                p.requirements[choice.requirement].id
+            ));
+        }
+    }
+    for limit in &p.policy.subset_limits {
+        let count = plan.allocations[limit.requirement]
+            .iter()
+            .filter(|i| limit.courses.contains(i))
+            .count();
+        let credits: u64 = plan.allocations[limit.requirement]
+            .iter()
+            .filter(|i| limit.courses.contains(i))
+            .map(|&i| u64::from(p.courses[i].credits))
+            .sum();
+        if count > limit.maximum_courses
+            || count < limit.minimum_courses
+            || credits < u64::from(limit.minimum_credits)
+            || limit
+                .maximum_credits
+                .is_some_and(|max| credits > u64::from(max))
+        {
+            return Err(format!(
+                "Allocation subset limit exceeded: {}",
+                p.requirements[limit.requirement].id
+            ));
+        }
+    }
     for &(a, b) in &p.policy.credit_exclusions {
         if plan.placements[a] != crate::Placement::Omitted
             && plan.placements[b] != crate::Placement::Omitted

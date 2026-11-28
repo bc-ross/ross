@@ -371,11 +371,15 @@ pub fn preflight(p: &Problem, excluded: &[usize]) -> Result<(), String> {
         if excluded.contains(&rule.course) {
             continue;
         }
-        if p.courses[rule.course].completed {
+        if p.courses[rule.course].completed && !permission_only(&rule.condition) {
             return Err(
                 "Historical gened-completion conditions require reviewed fulfillment evidence"
                     .into(),
             );
+        }
+        if p.courses[rule.course].completed {
+            specialize(p, &rule.condition, 0)?;
+            continue;
         }
         for &t in &p.courses[rule.course].offered {
             specialize(p, &rule.condition, t)?;
@@ -403,6 +407,7 @@ pub fn audit(p: &Problem, plan: &Plan) -> Result<Vec<String>, String> {
         if plan.allocations[rule.requirement].contains(&rule.course) {
             let term = match plan.placements[rule.course] {
                 Placement::Term(t) => t,
+                Placement::Completed if permission_only(&rule.condition) => 0,
                 // Historical fulfillment conditions require an explicit term/evidence context.
                 _ => return Err(
                     "Historical gened-completion conditions require reviewed fulfillment evidence"
@@ -419,4 +424,17 @@ pub fn audit(p: &Problem, plan: &Plan) -> Result<Vec<String>, String> {
     flags.sort();
     flags.dedup();
     Ok(flags)
+}
+
+/// Current allocation approval can be considered for an accepted historical
+/// course without asserting anything about its original enrollment timing.
+pub fn permission_only(condition: &Condition) -> bool {
+    match condition {
+        Condition::Permission { .. } => true,
+        Condition::All(children)
+        | Condition::Any(children)
+        | Condition::AtLeast { children, .. } => children.iter().all(permission_only),
+        Condition::Not(child) => permission_only(child),
+        _ => false,
+    }
 }

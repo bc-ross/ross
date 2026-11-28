@@ -40,3 +40,5 @@ The reduced Philosophy substitution is resolved. Physics lab identity, program-t
 Fourteen additional [data-backed minor profiles](./2026-27/program-slices.json) bring the total to 24 course-selection slices. See [scope and remaining questions](../rebuild/programs/additional-minors.md). Accepted-history allocation coverage does not certify future enrollment or a complete credential audit.
 
 The second batch adds Physics, History, French, Spanish, and Political Economy minors, plus Economics BA: **30 total course-selection slices**. Physics uses the owner-confirmed lecture pool; ASTR eligibility remains deferred. Economics uses the four-credit MATH-1220 definition, consistent with its program table.
+
+The third batch adds Finance minor, Marketing minor, and Theology BA: **33 total course-selection slices**. Allocation-subset limits enforce Marketing's at-most-one SALE elective and Theology's at-most-one EVCA elective in both the auditor and MIP solver. See [batch details](../rebuild/programs/additional-minors.md).

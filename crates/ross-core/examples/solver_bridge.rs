@@ -125,7 +125,109 @@ fn fixtures() -> Vec<(String, Problem)> {
         vec![course("a", 2), course("b", 2), course("c", 3)],
         vec![req("r", "p", &[0, 1, 2], 2)],
     );
+    for (name, maximum, pool) in [
+        ("subset-cap-forces-alternative", 1, vec![0, 1, 2]),
+        ("subset-cap-infeasible", 1, vec![0, 1]),
+        ("subset-cap-zero", 0, vec![0, 1, 2]),
+    ] {
+        let mut elective = req("elective", "program-a", &pool, 6);
+        elective.minimum_courses = 2;
+        let mut p = Problem {
+            courses: vec![
+                course("subset-a", 3),
+                course("subset-b", 3),
+                course("other", 3),
+            ],
+            requirements: vec![elective, req("other-program", "program-b", &[0], 3)],
+            academic_maxima: vec![6, 6],
+            policy: Default::default(),
+        };
+        p.policy.subset_limits.push(policy::SubsetLimit {
+            requirement: 0,
+            courses: [0, 1].into(),
+            maximum_courses: maximum,
+            minimum_courses: 0,
+            minimum_credits: 0,
+            maximum_credits: None,
+        });
+        cases.push((name.into(), p));
+    }
     // Deterministic synthetic fixtures exercise combinations, not new catalog rules.
+    for (name, alternatives) in [
+        (
+            "complete-bundle-or-single",
+            vec![vec![vec![0], vec![1]], vec![vec![2]]],
+        ),
+        ("complete-bundle-missing-half", vec![vec![vec![0], vec![]]]),
+        ("complete-bundle-required", vec![vec![vec![0], vec![1]]]),
+    ] {
+        let mut p = Problem {
+            courses: vec![
+                course("lecture", 2),
+                course("lab", 2),
+                course("integrated", 4),
+            ],
+            requirements: vec![req("choice", "program", &[0, 1, 2], 0)],
+            academic_maxima: vec![4, 4],
+            policy: Default::default(),
+        };
+        p.policy
+            .alternative_allocations
+            .push(policy::AlternativeAllocation {
+                requirement: 0,
+                alternatives,
+            });
+        cases.push((name.into(), p));
+    }
+    for maximum in [1, 2] {
+        let mut p = Problem {
+            courses: vec![
+                course("sub-a", 1),
+                course("original-a", 3),
+                course("sub-b", 1),
+                course("original-b", 3),
+            ],
+            requirements: vec![
+                req("a", "program", &[0, 1], 0),
+                req("b", "program", &[2, 3], 0),
+            ],
+            academic_maxima: vec![6, 6],
+            policy: Default::default(),
+        };
+        p.policy.allocation_budgets.push(policy::AllocationBudget {
+            terms: vec![(0, 0), (1, 2)],
+            maximum,
+        });
+        cases.push((format!("shared-substitution-budget-{maximum}"), p));
+    }
+    for (name, minimum_courses, minimum_credits, maximum_credits) in [
+        ("subset-minimum-course", 1, 0, None),
+        ("subset-minimum-credits", 0, 4, None),
+        ("subset-credit-cap", 0, 0, Some(3)),
+        ("subset-credit-infeasible", 0, 5, Some(5)),
+    ] {
+        let p = Problem {
+            courses: vec![
+                course("subset-four", 4),
+                course("subset-two", 2),
+                course("outside", 3),
+            ],
+            requirements: vec![req("electives", "program", &[0, 1, 2], 6)],
+            academic_maxima: vec![6, 6],
+            policy: policy::Policy {
+                subset_limits: vec![policy::SubsetLimit {
+                    requirement: 0,
+                    courses: [0, 1].into(),
+                    maximum_courses: usize::MAX,
+                    minimum_courses,
+                    minimum_credits,
+                    maximum_credits,
+                }],
+                ..Default::default()
+            },
+        };
+        cases.push((name.into(), p));
+    }
     cases
         .iter_mut()
         .find(|c| c.0 == "unused-math-option")

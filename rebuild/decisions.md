@@ -114,13 +114,33 @@ Examples discussed: CSCI-4790 (internship), CSCI-4900 (exam review), and PHYS-49
 - Every Special Topics enrollment is a separate course instance, even when enrollments share a catalog code. Distinct eligible enrollments may fill separate elective selections; retain topic/attempt identity instead of deduplicating by course code. Published repeat-enrollment conditions and explicit program restrictions remain applicable.
 - A selected six/eight/nine-semester horizon is the **total number of semesters at BC**, not additional future semesters and not semesters spent at a previous institution. A current BC student supplies their existing BC coursework, including freshman-year history, as part of that total. Preserve term history so completed BC terms consume the selected horizon.
 
-## Art minor studio eligibility
+## Journalism, Chemical Engineering, and Secondary Education
+
+- Journalism BA requires any two eligible practicums, including two one-credit Yearbook courses. No separate three-credit minimum; do not add filler to match the printed totals. The 15-credit elective requirement and maximum of one outside elective remain separate.
+- Chemical Engineering BS has no additional CENG elective requirement. Retain the listed fixed courses and the three-credit advanced Chemistry elective using unused CHEM-3000+ courses.
+- Secondary Education is entirely shelved by owner instruction; see D10 in [explicit deferrals](./questions.md). Preserve source evidence, but do not enable the unresolved program or assume placement rules.
+
+## Latest catalog corrections and pool confirmations
+
+- **NULL credits and zero credits are interchangeable**, owner confirmed. Literal NULL is zero in operative normalization. This supersedes earlier NULL-credit uncertainty. Absent, malformed, variable, or unrepresentable values remain distinct and must not silently become zero.
+- **MKTG-3100 Principles of Marketing means MKTG-2100** everywhere in operative rules and input normalization. Owner authorized the correction and requested future follow-up D9. Published snapshots/transcriptions retain the typo as provenance.
+- **MTKG means MKTG**, owner confirmed; normalize the prefix in operative rules and input metadata.
+- **Electrical Engineering Math/Science elective:** one class for the PHYS alternative, not combined smaller classes. The explicitly listed CHEM-1210+1211 sequence remains one complete alternative alongside MATH-2550.
+- **EVCA elective:** any listed EVCA course of three or more credits, or THEO-3960 American Catholic History. Selected required courses cannot be reused within the program.
+- **Psychology preparation:** all eight PSYC-4901 through PSYC-4908 sessions are eligible; any four required. The prose's “seven” is superseded.
+
+## Art studio pool
 
 - Owner confirmed: other ART classes count as studio courses, excluding **ART-2410**, **ART-3210**, art history, seminars, art therapy, and art education courses. Preserve these exclusions explicitly rather than equating studio eligibility with the ART prefix alone.
 - This is a studio-pool decision; the separately listed required art-history choice remains required and eligible for that requirement.
 - Source sharing restriction awaiting owner discussion: the [Art minor catalog page](https://coursecatalog.benedictine.edu/courses-instruction/art-design/art-minor/) states: “At least 50% of the credit hours for the minor must come from courses that are not fulfilling a student’s major requirements.”
 
-## Physics minor additional-course scope
+## Physics BA additional electives and English seminar repeats
+
+- Owner confirmed Physics BA additional electives may use any **unused PHYS course numbered 3000 or above**, or the approved substitutions. Do not infer ASTR eligibility for this selection from earlier catalog prose; owner specifically said PHYS.
+- Owner confirmed additional ENGL-4910 enrollments count toward English BA additional electives. Keep each enrollment as a separate instance. The enrollment assigned to the required seminar cannot also satisfy the additional-elective pool.
+
+## Physics minor provisional scope
 
 - The two additional upper-level departmental courses currently use **PHYS main lecture courses only**. Research and standalone labs do not count toward these two selections. This does not remove the minor's explicitly required laboratory courses or change research eligibility elsewhere.
 - Whether ASTR courses qualify is explicitly deferred as D7 in the [question register](./questions.md). Do not infer permanent ASTR ineligibility from the current provisional PHYS-only scope.

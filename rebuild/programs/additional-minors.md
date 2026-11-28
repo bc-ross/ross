@@ -45,12 +45,38 @@ their campus/study-abroad residency wording remains deferred under D1.
 
 ## Remaining work
 
+## Third program batch: subset limits
+
+Added Finance minor, Marketing minor, and Theology BA, bringing coverage to 33
+course-selection slices (23 declarative plus the original 10). Marketing requires
+three listed electives totaling at least nine credits, with at most one from the
+listed SALE pool. Theology BA has separate Old Testament, New Testament,
+Historical, Ecumenical, Christian Life, and Doctrinal choices; nine additional
+credits exclude THEO-2010 and allow at most one EVCA course. It requires either
+THEO-COMP or THEO-4950, preserving the zero-credit exam option. Finance minor has
+two independent required alternatives. Exact source URLs and notes are in the
+[program data](../../catalog/2026-27/program-slices.json).
+
+The kernel now supports an explicit maximum allocated course count from a subset
+of a requirement's eligible pool. This is enforced in the independent auditor and
+MIP compiler, and checked against the exhaustive oracle. It limits allocations,
+not enrollment or sharing with a different program. Three solver fixtures cover
+a forced alternative, insufficient eligible alternatives, and a zero subset cap.
+Profile tests also check attaching caps after other programs and invalid references.
+
+THEO-3680's PHIL-3670 prerequisite remains a source-backed note pending course-rule
+normalization; this addition is not a complete enrollment audit. Grades/GPA and
+residency limitations remain as described above. Latest validation: 50 Rust tests,
+84 HiGHS WASM comparisons, clippy warnings denied, and Rust WASM build.
+
+## Still pending
+
 - Business Administration minor excludes School of Business majors; model that restriction before enabling it.
 - Art studio pool resolved by owner: other ART classes qualify except ART-2410, ART-3210, art history, seminars, art therapy, and art education. The catalog's 50% non-major-sharing restriction is explicitly deferred as D8 in the [question register](../questions.md). Saved source examples: Architecture requires ART-1000/1010; Graphic Design requires multiple ART courses; Classics lists ART-3411 as an option. These examples do not settle the restriction's interpretation.
 - Biology minor needs an explicitly reviewed upper-level laboratory pool.
 - Physics minor: owner confirmed PHYS main lectures only for the two additional upper-level courses; research and standalone labs excluded. ASTR eligibility is explicitly deferred as D7 in the [question register](../questions.md).
 - English minor needs a reviewed literature pool and overlapping subset requirements.
-- Marketing minor needs an at-most-one Sales elective constraint.
+- Marketing minor's at-most-one Sales elective constraint is now implemented; course prerequisites and offerings still need normalization.
 - Education needs advisor/chair approval conditions; Writing needs approved writing-intensive special-topic instances.
 - Theatre/Dance/Music have existing table/prose or progression questions.
 

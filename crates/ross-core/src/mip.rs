@@ -107,6 +107,7 @@ pub fn compile(
     fixed_peak: Option<u64>,
 ) -> Result<String, String> {
     problem.validate()?;
+    crate::policy::validate_program_dependencies(problem)?;
     crate::conditions::preflight(problem, excluded)?;
     if excluded
         .iter()
@@ -220,6 +221,15 @@ pub fn compile(
         if excluded.contains(&rule.course) {
             continue;
         }
+        if problem.courses[rule.course].completed {
+            let residual = crate::conditions::specialize(problem, &rule.condition, 0)?;
+            let truth = compile_condition(&residual, &mut rows, &mut binary);
+            rows.push(format!(
+                "{} - {truth} <= 0",
+                a(rule.requirement, rule.course)
+            ));
+            continue;
+        }
         for &t in &problem.courses[rule.course].offered {
             let residual = crate::conditions::specialize(problem, &rule.condition, t)?;
             let truth = compile_condition(&residual, &mut rows, &mut binary);
@@ -269,6 +279,91 @@ pub fn compile(
             labs.add(a(d.requirement, i), 1);
         }
         rows.push(format!("{} >= {}", labs.text(), d.minimum_labs));
+    }
+    for limit in &problem.policy.subset_limits {
+        let mut selected = Expression::default();
+        let mut credits = Expression::default();
+        for &i in &limit.courses {
+            selected.add(a(limit.requirement, i), 1);
+            credits.add(
+                a(limit.requirement, i),
+                i64::from(problem.courses[i].credits),
+            );
+        }
+        if limit.maximum_courses != usize::MAX {
+            rows.push(format!("{} <= {}", selected.text(), limit.maximum_courses));
+        }
+        rows.push(format!("{} >= {}", selected.text(), limit.minimum_courses));
+        rows.push(format!("{} >= {}", credits.text(), limit.minimum_credits));
+        if let Some(max) = limit.maximum_credits {
+            rows.push(format!("{} <= {}", credits.text(), max));
+        }
+    }
+    for choice in &problem.policy.alternative_allocations {
+        let mut one = Expression::default();
+        let mut size = Expression::default();
+        for &i in &problem.requirements[choice.requirement].eligible {
+            size.add(a(choice.requirement, i), 1);
+        }
+        for (b, option) in choice.alternatives.iter().enumerate() {
+            let name = format!("option_{}_{}", choice.requirement, b);
+            binary.push(name.clone());
+            one.add(name.clone(), 1);
+            size.add(name.clone(), -(option.len() as i64));
+            for pool in option {
+                let mut required = Expression::default();
+                for &i in pool {
+                    required.add(a(choice.requirement, i), 1);
+                }
+                required.add(name.clone(), -1);
+                rows.push(format!("{} >= 0", required.text()));
+            }
+        }
+        rows.push(format!("{} = 1", one.text()));
+        rows.push(format!("{} = 0", size.text()));
+        for &i in &problem.requirements[choice.requirement].eligible {
+            let mut allowed = Expression::default();
+            allowed.add(a(choice.requirement, i), 1);
+            for (b, option) in choice.alternatives.iter().enumerate() {
+                if option.iter().any(|pool| pool.contains(&i)) {
+                    allowed.add(format!("option_{}_{}", choice.requirement, b), -1);
+                }
+            }
+            rows.push(format!("{} <= 0", allowed.text()));
+        }
+    }
+    for budget in &problem.policy.allocation_budgets {
+        let mut selected = Expression::default();
+        for &(r, i) in &budget.terms {
+            selected.add(a(r, i), 1);
+        }
+        rows.push(format!("{} <= {}", selected.text(), budget.maximum));
+    }
+    for companion in &problem.policy.allocation_companions {
+        for pool in companion.pools.iter().skip(1) {
+            let mut equal = Expression::default();
+            for &i in &companion.pools[0] {
+                equal.add(a(companion.requirement, i), 1);
+            }
+            for &i in pool {
+                equal.add(a(companion.requirement, i), -1);
+            }
+            rows.push(format!("{} = 0", equal.text()));
+        }
+    }
+    for minimum in &problem.policy.program_upper_minima {
+        let mut upper = Expression::default();
+        for (r, req) in problem
+            .requirements
+            .iter()
+            .enumerate()
+            .filter(|(_, r)| r.scope == minimum.scope)
+        {
+            for &i in req.eligible.iter().filter(|&&i| problem.courses[i].upper) {
+                upper.add(a(r, i), i64::from(problem.courses[i].credits));
+            }
+        }
+        rows.push(format!("{} >= {}", upper.text(), minimum.credits));
     }
     for (t, load) in loads.iter().enumerate() {
         rows.push(format!("{} <= {}", load.text(), problem.academic_maxima[t]));

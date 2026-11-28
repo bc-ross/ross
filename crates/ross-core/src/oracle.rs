@@ -32,6 +32,7 @@ fn objective(problem: &Problem, plan: &Plan) -> (u64, u64, u64) {
 /// Peak then absolute deviation is an experimental balancing metric, not policy.
 pub fn solve(problem: &Problem, excluded: &[usize]) -> Result<Option<Solution>, String> {
     problem.validate()?;
+    crate::policy::validate_program_dependencies(problem)?;
     crate::conditions::preflight(problem, excluded)?;
     if problem.courses.len() > 8
         || problem.requirements.len() > 8
