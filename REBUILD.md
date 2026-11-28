@@ -11,6 +11,10 @@ This file is now the entry point for the [rebuild research folder](./rebuild/). 
 | [General education](./rebuild/general-education.md) | Full/reduced pathways, overlap rules, category eligibility inventories |
 | [Degree rules and course load](./rebuild/degree-and-course-load.md) | Degree requirements, overload accounting, exemption research |
 | [Data model](./rebuild/data-model.md) | Proposed entities, requirement expressions, allocation/evidence model |
+| [Architecture and optimizer research](./rebuild/architecture-research.md) | Concrete model/audit proposal, solver shortlist, WASM deployment, evaluation sequence |
+| [Concrete build proposal](./rebuild/build-plan.md) | Recommended stack to evaluate, module boundaries, joint formulation, first working slice and gates |
+| [Worked schema and audit examples](./rebuild/schema-examples.md) | Declarative requirement sketch, allocation witnesses, validation, solver boundary |
+| [AP and equivalency integration — deferred](./rebuild/ap-and-equivalency.md) | Preserved AP and Transferology/TES extension research; D6 |
 | [Existing architecture](./rebuild/existing-architecture.md) | Current implementation and gaps |
 | [Program overview](./rebuild/programs/overview.md) | Major/minor research summaries and links to detailed profiles |
 | [History](./rebuild/programs/history.md) | Exact History BA pools |
@@ -28,4 +32,4 @@ This file is now the entry point for the [rebuild research folder](./rebuild/). 
 
 Confirmed rules have their authoritative home in the decisions document. Research examples may restate them for context and link back. Original unresolved/status wording is preserved as history where later confirmations supersede it; it must not override the latest decisions.
 
-Explicit deferrals are residency, distinction programs, Summer, and follow-up on provisionally eligible internship/review/research electives. Provisional use of that last group remains allowed while the follow-up is outstanding. Graduate programs are excluded. Other questions remain open rather than automatically deferred.
+Explicit deferrals are residency, distinction programs, Summer, follow-up on provisionally eligible internship/review/research electives, CLEP/other non-AP exam-equivalency expansion, and the AP-conversion/Transferology extension. Provisional use of the internship/review/research group remains allowed while its follow-up is outstanding. Graduate programs are excluded. Other questions remain open rather than automatically deferred.

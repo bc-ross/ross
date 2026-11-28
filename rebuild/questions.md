@@ -14,6 +14,8 @@ This is the single authoritative list of questions the owner has explicitly put 
 | D2 | What are the accurate required courses, recommended courses, and participation obligations for programs of distinction, Fellows, and Honors? | Owner asked to add these later because the website may be incorrect and faculty consultation is needed. Program requirements remain out of current research/implementation scope; individual courses may still participate in undergraduate/gened requirements. | [Non-major directory](https://coursecatalog.benedictine.edu/courses-instruction/non-majors/) and [Honors](https://coursecatalog.benedictine.edu/courses-instruction/honors-program/) |
 | D3 | Summer planning: whether/how students add summer terms, how they interact with the fall/spring horizon, and summer-session load/availability rules. | Owner explicitly said “Summer: add to deferred.” Do not design or implement Summer behavior pending resumption. Previously collected summer policy evidence remains reference material only. | [Academic Regulations](https://coursecatalog.benedictine.edu/academic-regulations-procedures/), summer-session discussion under undergraduate course load |
 | D4 | Revisit provisional elective eligibility for internships, comprehensive-exam-review courses, and research courses. | Owner authorized all three provisionally and requested a flag to return to them. This follow-up does not block their provisional use when the elective pool and other rules permit it. Any final institutional interpretation remains to be confirmed. | Examples: [CSCI-4790 / CSCI-4900](https://coursecatalog.benedictine.edu/course-descriptions/csci/), [PHYS-4910](https://coursecatalog.benedictine.edu/course-descriptions/phys/) |
+| D5 | CLEP and other non-AP exam-equivalency expansion | Owner said to defer CLEP etc. while adding already-earned pre-college AP support. Preserve accepted incoming source tags; this does not remove already-accepted awards from planner inputs. | [AP scope and research](./ap-and-equivalency.md) |
+| D6 | AP exam conversion and Transferology/TES integration | Owner subsequently deferred this extension to continue architecture research. D5 remains deferred too. Keep research for later; current planning receives already-accepted BC equivalents and source tags. | [Preserved extension research](./ap-and-equivalency.md) |
 
 Chemistry BS plus Biochemistry BS remains a tagged unanswered owner question below; it has not been explicitly deferred. Graduate programs are excluded from scope, not a deferred policy question. Great Books program scope remains unconfirmed rather than being labeled an explicit owner deferral.
 
@@ -63,8 +65,13 @@ Still unresolved or awaiting detailed verification:
 
 ## Additional questions preserved from the conversation
 
+### Architecture and AP follow-up
+
+See [AP input and overlap questions](./ap-and-equivalency.md#questions-to-resolve-before-ap-implementation). Balancing academic/non-exempt credits only is owner-confirmed. The mathematical measure of unevenness, exact lock semantics, and whether upper-division completion can change base course choices as well as term placements remain design clarifications. Do not silently decide these while prototyping. [Architecture research](./architecture-research.md).
+
 ### Compact-plan capacity check
 
+- **RESOLVED:** Rearrangement is allowed, including to make room for upper-division electives. Spread semester loads evenly where possible; balancing must not prevent a valid rearrangement that accommodates those electives. Exact balancing metric remains to be designed.
 - **RESOLVED:** Upper-division completion capacity uses each semester's chosen academic maximum, including a higher maximum selected with overload; 18 is the default.
 - Latest owner instruction supersedes earlier enforced 12-credit floor wording: below 12 is flagged, and 128 total / 40 upper-division thresholds do not generate filler courses. See [compact-plan decisions](./decisions.md#compact-plans-audit-warnings-and-ui-flexibility).
 

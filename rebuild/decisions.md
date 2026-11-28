@@ -65,6 +65,8 @@ Latest owner clarification supersedes any earlier enforced 12-credit floor or de
 
 - Optimize for the fewest additional credits needed to fulfill the selected programs and applicable geneds, leaving space for students to choose their own extra courses. Do not insert filler to reach 128 total credits, 12 credits each semester, or 40 upper-division credits.
 - Retain those institutional thresholds in the audit and flag shortfalls. A compact plan is not automatically a graduation-complete plan.
+- Rearranging planned courses is allowed. Spread courses across semesters to make loads even where possible, after minimizing needed credits; do not add credits merely to balance loads. Balance academic/non-exempt credits only; exempt credits do not affect the balancing objective. The exact mathematical measure of unevenness is not yet selected.
+- Upper-division completion capacity must consider valid rearrangements, not only gaps in the displayed arrangement. A less even arrangement is allowed when it makes room for the additional upper-division electives. Prerequisites, corequisites, offerings, and chosen semester maxima still apply.
 - An upper-division credit shortfall alone is a warning. Raise an error only if there is insufficient room to add the missing 3000+ elective credits within each semester's chosen academic maximum (18 by default, student-selected when overload is enabled). Owner explicitly confirmed using the chosen maximum. Preserve the separately unresolved catalog transfer exception to the upper-division threshold.
 - UI colors must express optimization flexibility, separately from catalog required/elective labels. A course is credit-essential in the owner's UI sense if excluding it increases the minimum needed credits. Distinguish courses with alternative choices that preserve that minimum. Evaluate across the whole selected plan, including prerequisite chains and permitted sharing, rather than comparing isolated course credit values.
 - Students may choose a higher-credit alternative even when a displayed course preserves the optimum; communicate the credit consequence rather than prohibit the choice.
@@ -82,6 +84,12 @@ These are the latest owner decisions and supersede earlier unresolved wording in
 | Existing allocation restrictions still apply | Provisional course-type eligibility does not permit reusing a required course as an elective within the same major/minor, filling two elective requirements with one course within that program, or ignoring an explicit program exclusion. |
 
 Examples discussed: CSCI-4790 (internship), CSCI-4900 (exam review), and PHYS-4910 (Physics & Astronomy Research). These examples do not imply that every program accepts every listed course. Exact subject/level, credit, approval, and program-specific rules still apply.
+
+## Already-earned AP scope
+
+- **Subsequently deferred as D6:** AP exam conversion and Transferology/TES integration are extensions for later. The earlier AP request was for already-earned pre-college credit, not future exams. Current planning continues to consume already-accepted BC equivalents with source tags.
+- Defer CLEP and other non-AP exam-equivalency expansion as D5. Existing accepted-equivalent inputs and their origin tags remain supported.
+- Transferology integration is an investigation request, not confirmation of access or a change to the accepted-equivalency boundary. See [AP and equivalency research](./ap-and-equivalency.md).
 
 ## Applied music and ensemble progression
 

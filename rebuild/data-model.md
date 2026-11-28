@@ -54,6 +54,8 @@ The owner's latest [compact-plan decisions](./decisions.md#compact-plans-audit-w
 
 Upper-division shortfalls need a separate capacity result: warning when additional 3000+ elective credits can fit, error only when they cannot fit within each semester's chosen academic maximum (18 by default, higher when selected with overload). A raw sum of unused capacity is not proof that eligible courses with their credit sizes, prerequisites, and offerings fit. Apply the confirmed exemption accounting when checking academic capacity.
 
+Owner confirms that capacity checking may rearrange planned courses across valid terms. Do not declare an error merely because the currently displayed arrangement lacks space. Load balancing is a secondary objective after minimum additional credits; a feasible upper-division completion may use a less balanced arrangement. Keep the compact base plan and the capacity-check completion evidence distinguishable so the check does not silently insert filler into the displayed plan. Owner confirms balancing uses academic/non-exempt credits only. The precise mathematical measure of unevenness remains a design question.
+
 Store catalog requirement roles separately from optimization flexibility. Proposed analysis compares the globally minimum additional-credit plan with a reoptimized plan excluding a displayed course, under the same student constraints. Report equal-credit alternatives, increased minimum credits, infeasible replacement, or unresolved analysis distinctly. Equal-credit alternatives can involve course bundles and changed allocations. Students may deliberately accept extra credits. This is a proposed mechanism to implement the owner's semantics, not a selected optimizer.
 
 ### Requirement expression algebra
