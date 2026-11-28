@@ -117,6 +117,19 @@ pub fn compile(
     }
     let mut binary = Vec::new();
     let mut rows = Vec::new();
+    for rule in &problem.policy.allocation_presence {
+        if rule.any_of.iter().any(|&i| problem.courses[i].completed) {
+            continue;
+        }
+        let mut relation = Expression::default();
+        relation.add(a(rule.requirement, rule.course), 1);
+        for &i in &rule.any_of {
+            for t in 0..problem.academic_maxima.len() {
+                relation.add(x(i, t), -1);
+            }
+        }
+        rows.push(format!("{} <= 0", relation.text()));
+    }
     let mut credits = Expression::default();
     for &(left, right) in &problem.policy.credit_exclusions {
         let mut present = Expression::default();

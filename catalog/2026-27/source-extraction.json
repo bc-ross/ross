@@ -12142,7 +12142,7 @@
       "hours": "(3 credits)",
       "term": "(Fall Semester)",
       "attributes": "Scientific Method, Understanding the Natural World",
-      "text": "PHYS-2000  College Physics I  (3 credits)  (Fall Semester)  This is an algebra-based physics course designed for biology, biochemistry, and other majors that do not require a calculus-based class. Mechanics, including Newton's laws of motion, work and energy, collisions, rotational motion, gravitation, fluid mechanics, and the laws of thermodynamics will be studied. Three lecture/discussions and one two-hour lab a week. Students must also take and successfully complete PHYS-2001 to fulfill the general education requirments. (NW, SM).Corequisite(s):  PHYS-2001.  General Education Categories: Scientific Method, Understanding the Natural World"
+      "text": "PHYS-2000  College Physics I  (3 credits)  (Fall Semester)  This is an algebra-based physics course designed for biology, biochemistry, and other majors that do not require a calculus-based class. Mechanics, including Newton's laws of motion, work and energy, collisions, rotational motion, gravitation, fluid mechanics, and the laws of thermodynamics will be studied. Three lecture/discussions and one two-hour lab a week. Students must also take and successfully complete PHYS-2101 to fulfill the general education requirments. (NW, SM).Corequisite(s):  PHYS-2101.  General Education Categories: Scientific Method, Understanding the Natural World"
     },
     {
       "path": "/course-descriptions/phys/",
@@ -12151,7 +12151,7 @@
       "hours": "(3 credits)",
       "term": "(Spring Semester)",
       "attributes": "",
-      "text": "PHYS-2010  College Physics II  (3 credits)  (Spring Semester)  This is an algebra-based physics course designed for biology, biochemistry, and other majors that do not require a calculus-based class. Electrostatics, DC circuits, magnetic fields and forces, electromagnetism, waves, sound, and geometrical and physical optics will be studied. Three lecture/discussions and one two-hour lab a week.Prerequisite(s):  PHYS-2000.  Corequisite(s):  PHYS-2011."
+      "text": "PHYS-2010  College Physics II  (3 credits)  (Spring Semester)  This is an algebra-based physics course designed for biology, biochemistry, and other majors that do not require a calculus-based class. Electrostatics, DC circuits, magnetic fields and forces, electromagnetism, waves, sound, and geometrical and physical optics will be studied. Three lecture/discussions and one two-hour lab a week.Prerequisite(s):  PHYS-2000.  Corequisite(s):  PHYS-2111."
     },
     {
       "path": "/course-descriptions/phys/",

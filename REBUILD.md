@@ -6,6 +6,7 @@ This file is the entry point for the [rebuild research folder](./rebuild/). Impl
 
 | Document | Contents |
 | --- | --- |
+| [Browser QA workbench](./qa-web/README.md) | Incomplete browser WASM test interface; catalog expansion paused for QA/QC. Explicit limitations and reproducible test cases. |
 | [Program normalization progress](./rebuild/programs/normalization-progress.md) | Current program-by-program enabled/pending/deferred matrix; source capture is separate from executable coverage |
 | [Current implementation and conversation handoff](./rebuild/handoff-2026-11-28.md) | Reconciled November 28 checkpoint: confirmed rules, program coverage, open questions, tests, limitations, and next work |
 | [Additional program batches](./rebuild/programs/additional-minors.md) | Twenty declarative program profiles, reviewed pools, exclusions, and remaining questions |

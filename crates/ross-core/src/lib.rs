@@ -10,6 +10,7 @@ pub mod oracle;
 pub mod policy;
 mod program_slices;
 pub mod programs;
+pub mod qa;
 
 /// Exact integer credit units. The caller supplies one validated common scale.
 pub type Credits = u32;

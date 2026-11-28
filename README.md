@@ -6,6 +6,7 @@ Rebuilding a browser-based course planner around reviewed academic rules and min
 - [Authoritative owner decisions](./rebuild/decisions.md)
 - [Architecture and build proposal](./rebuild/build-plan.md)
 - [New Rust core](./crates/ross-core/)
+- [Incomplete browser QA workbench](./qa-web/README.md) — run `npm run qa:build`, then `npm run qa`; open http://127.0.0.1:4173. Catalog expansion is paused for QA/QC.
 - [Catalog evidence and executable coverage](./catalog/README.md)
 
 ## Development

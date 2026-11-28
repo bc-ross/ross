@@ -149,3 +149,13 @@ Examples discussed: CSCI-4790 (internship), CSCI-4900 (exam review), and PHYS-49
 
 - CHEM-3511 (Biochemistry II Lab) requires prior completion of **CHEM-3500 (Biochemistry I) AND CHEM-3501 (Biochemistry I Lab)**. Retain the catalog's C-or-better requirement for both as a grade note/flag; student grades are not collected.
 - **CHEM-4980 is allowed in Chemistry BS's advanced elective pool.** The owner identified its omission as a catalog typo. Preserve the published omission as source history, not as an operative exclusion.
+
+## Physics lab-code correction (owner confirmed)
+
+Owner confirms the catalog contains Physics lab typos. Correct all project text directly: PHYS-2000 pairs with PHYS-2101, and PHYS-2010 pairs with PHYS-2111. No legacy alias handling or user-facing discrepancy warning. The PHYS-2000 QA block is removed; this question is resolved.
+
+## Honors eligibility and Florence scope
+
+Florence is explicitly deferred (D11). Keep its implementation questions in the single deferral register; no internal Florence availability warning is needed in the UI.
+
+Honors-restricted courses should be unlocked internally by selection of Honors Program once non-major program support is added. Do not expose internal Honors-context exclusion messages or add a separate eligibility checkbox. This does not resume the deferred Honors curriculum research (D2) or fabricate an Honors declaration now.

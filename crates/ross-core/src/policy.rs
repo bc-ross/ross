@@ -2,8 +2,17 @@
 use crate::{Plan, Problem};
 use std::collections::{BTreeMap, BTreeSet};
 
+/// Using a course for a requirement requires at least one credited companion.
+#[derive(Clone, Debug)]
+pub struct AllocationPresence {
+    pub requirement: usize,
+    pub course: usize,
+    pub any_of: Vec<usize>,
+}
+
 #[derive(Clone, Debug)]
 pub struct Policy {
+    pub allocation_presence: Vec<AllocationPresence>,
     pub approved_waivers: BTreeSet<String>,
     pub program_upper_minima: Vec<ProgramUpperMinimum>,
     /// Explicit reviewed enrollment classification; absence is unknown, not false.
@@ -27,6 +36,7 @@ pub struct Policy {
 impl Default for Policy {
     fn default() -> Self {
         Self {
+            allocation_presence: vec![],
             approved_waivers: BTreeSet::new(),
             program_upper_minima: vec![],
             course_classifications: BTreeMap::new(),
@@ -144,6 +154,19 @@ pub struct Distribution {
 
 impl Policy {
     pub fn validate(&self, p: &Problem) -> Result<(), String> {
+        for rule in &self.allocation_presence {
+            if rule.requirement >= p.requirements.len()
+                || !p.requirements[rule.requirement]
+                    .eligible
+                    .contains(&rule.course)
+                || rule
+                    .any_of
+                    .iter()
+                    .any(|&i| i >= p.courses.len() || i == rule.course)
+            {
+                return Err("Invalid allocation presence condition".into());
+            }
+        }
         if self.approved_waivers.iter().any(|id| id.is_empty())
             || self
                 .program_upper_minima
@@ -293,6 +316,16 @@ impl Policy {
 }
 
 pub fn audit(p: &Problem, plan: &Plan) -> Result<(), String> {
+    for rule in &p.policy.allocation_presence {
+        if plan.allocations[rule.requirement].contains(&rule.course)
+            && !rule
+                .any_of
+                .iter()
+                .any(|&i| plan.placements[i] != crate::Placement::Omitted)
+        {
+            return Err("Gened course lacks its required lecture/lab companion".into());
+        }
+    }
     validate_program_dependencies(p)?;
     for minimum in &p.policy.program_upper_minima {
         let courses: BTreeSet<_> = p
