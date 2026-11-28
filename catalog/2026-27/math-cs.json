@@ -1,0 +1,1088 @@
+{
+  "schema_version": 1,
+  "edition": "2026-2027",
+  "department": "Mathematics and Computer Science",
+  "scope": "Course-level rules. Department-wide admission, placement workflow, GPA and residency policies are recorded separately; this is not a full student audit.",
+  "courses": [
+    {
+      "code": "CSCI-COMP",
+      "title": "Senior Comprehensive Exam",
+      "credits": 0,
+      "credit_source": "/courses-instruction/mathematics-computer-science/computer-science-bs/",
+      "offering": "spring",
+      "condition": null,
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-COMP  Senior Comprehensive Exam  (NULL credits)  (Spring Semester)  Senior Comprehensive"
+    },
+    {
+      "code": "CSCI-1010",
+      "title": "Computer Science Fundamentals",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": null,
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-1010  Computer Science Fundamentals  (3 credits)  (Fall Semester)  This course provides an introduction to computer science and programming fundamentals for students who have had no previous programming experience. Topics include hardware, networks, databases, artificial intelligence, operating systems, and the Internet. The students will use a high-level programming language to learn about variables, conditional execution, user interaction, looping, and functions. There is an integral laboratory component."
+    },
+    {
+      "code": "CSCI-1050",
+      "title": "Web Programming",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "discretionary",
+      "condition": null,
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-1050  Web Programming  (3 credits)  (Discretion of Department)  This course serves as an introductory programming course with a focus on using JavaScript to create interactive web pages. The topics covered include: virtual machines; web servers; server-side and client-side programming models; fundamental programming techniques; fundamental HTML; interactive HTML forms; cookies; and working with the browser's object models."
+    },
+    {
+      "code": "CSCI-1140",
+      "title": "Introduction to Computer Science I",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "fact",
+        "id": "readiness:precalculus-or-higher"
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-1140  Introduction to Computer Science I  (4 credits)  (Both Fall & Spring Semesters)  This course introduces the fundamental concepts of computer programming from an object-oriented perspective. Topics covered include simple data types and some simple data structures, message passing, subclasses, inheritance, polymorphism, and conditional and iterative control structures. Through study of object design, this course also introduces the basics of software engineering. A closed lab is an integral part of this course.Prerequisite(s):  Ready to take Pre-calculus or higher."
+    },
+    {
+      "code": "CSCI-2000",
+      "title": "Programming Short Course",
+      "credits": 2,
+      "credit_source": "course-description",
+      "offering": "discretionary",
+      "condition": {
+        "kind": "permission",
+        "id": "CSCI-2000:permission",
+        "authority": "instructor",
+        "reason": "Programming short course requires instructor permission"
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "different_programming_language",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-2000  Programming Short Course  (2 credits)  (Discretion of Department)  This course is designed to provide the student with a working knowledge of a particular programming language. Students write programs of moderate complexity in the given language. May be taken more than once if the programming language is different.Prerequisite(s):  Permission of instructor."
+    },
+    {
+      "code": "CSCI-2150",
+      "title": "Introduction to Computer Science II",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "course",
+        "code": "CSCI-1140",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-2150  Introduction to Computer Science II  (4 credits)  (Spring Semester)  This course continues the introduction of object-oriented programming begun in CSCI-1140, with an emphasis on algorithms, data structures, software engineering, and the social context of computing. A closed lab is an integral part of the course.Prerequisite(s):  CSCI-1140."
+    },
+    {
+      "code": "CSCI-2300",
+      "title": "Programming for Scientists & Engineers",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-1300",
+            "timing": "prior_or_same",
+            "minimum_grade": null
+          },
+          {
+            "kind": "any",
+            "children": [
+              {
+                "kind": "not",
+                "child": {
+                  "kind": "course",
+                  "code": "CSCI-2150",
+                  "timing": "prior",
+                  "minimum_grade": null
+                }
+              },
+              {
+                "kind": "permission",
+                "id": "CSCI-2300:permission",
+                "authority": "instructor",
+                "reason": "Required if CSCI-2150 credit was already received"
+              }
+            ]
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-2300  Programming for Scientists & Engineers  (3 credits)  (Spring Semester)  This course introduces the fundamentals of computer programming using C++. The focus of the course is programming for scientific and engineering needs. Topics include basic data types and data structures, pointers, expressions, iterative and conditional control structures, visualization, and object-oriented programming. Students who have received credit for CSCI-2150 may not take this course without permission of instructor.Corequisite(s):  MATH-1300."
+    },
+    {
+      "code": "CSCI-2560",
+      "title": "Discrete Mathematical Structures II",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "CSCI-1140",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-2560  Discrete Mathematical Structures II  (3 credits)  (Spring Semester)  This course continues the discussion of discrete mathematical structures introduced in MATH-2550, focusing particularly on topics that contribute to further study of computer science as a discipline. Topics include relations, matrices, computational complexity, elementary computability, discrete probability, recurrence relations, and a continuation of the study of graph theory begun in the previous course.Prerequisite(s):  MATH-2550 and CSCI-1140."
+    },
+    {
+      "code": "CSCI-3100",
+      "title": "Database Systems",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "CSCI-2150",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-3100  Database Systems  (4 credits)  (Fall Semester)  This course uses the idea of information as a unifying theme to investigate a range of issues focusing on database systems design and management. Topics include ER modeling, relational algebra and calculus, SQL, functional dependency theory, normalization techniques, query processing and optimization, and other issues, such as concurrency and security. A closed lab is an integral part of the course.Prerequisite(s):  CSCI-2150 and MATH-2550."
+    },
+    {
+      "code": "CSCI-3500",
+      "title": "Algorithm Design & Analysis",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "CSCI-2150",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "CSCI-2560",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-3500  Algorithm Design & Analysis  (4 credits)  (Spring Semester)  This course introduces formal techniques to support the design and analysis of algorithms, focusing on both the underlying mathematics theory and practical considerations of efficiency. Topics include asymptotic complexity bounds, techniques of analysis, and algorithmic strategies. A closed lab is an integral part of the course.Prerequisite(s):  CSCI-2150 and CSCI-2560."
+    },
+    {
+      "code": "CSCI-3570",
+      "title": "Theory of Automata",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "CSCI-2150",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "CSCI-2560",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-3570  Theory of Automata  (3 credits)  (Fall Semester)  This course covers computer science theory through the study of formal languages and their corresponding automata, including: regular languages and finite-state automata, context-free languages and pushdown automata, and recursively enumerable languages and Turing Machines. The relationship between these languages/ automata and the classes P, NP, and NP-complete are also studied.Prerequisite(s):  CSCI-2150 and CSCI-2560."
+    },
+    {
+      "code": "CSCI-3600",
+      "title": "Concepts of Programming Languages",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "course",
+        "code": "CSCI-2150",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-3600  Concepts of Programming Languages  (4 credits)  (Fall Semester)  Syntax and semantics of programming languages are studied in this course. Grammars, parsing, data types, control flow, parameter passing, run-time storage management, binding times, data abstraction, scripting, concurrency, exception handling, language design, and evaluation are also discussed. Programming paradigms to be studied include object-oriented, imperative (procedural), functional, and logic-based.Prerequisite(s):  CSCI-2150."
+    },
+    {
+      "code": "CSCI-3800",
+      "title": "Artificial Intelligence",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "discretionary",
+      "condition": {
+        "kind": "course",
+        "code": "CSCI-2150",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-3800  Artificial Intelligence  (4 credits)  (Discretion of Department)  This course provides an investigation into how to model and implement intelligent behavior using computers. Topics include search algorithms, reasoning, heuristics, game trees, knowledge representation, and machine learning. A closed lab is an integral part of the course.Prerequisite(s):  CSCI-2150."
+    },
+    {
+      "code": "CSCI-3920",
+      "title": "Directed Software Projects",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "permission",
+        "id": "CSCI-3920:permission",
+        "authority": "instructor",
+        "reason": "Directed software project requires instructor permission"
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-3920  Directed Software Projects  (3 credits)  (Both Fall & Spring Semesters)  This course provides student experience in the development or maintenance/enhancement of one or more software projects of a size and scope smaller to those encountered in the senior capstone. Permission of Instructor."
+    },
+    {
+      "code": "CSCI-4200",
+      "title": "Computer Architecture",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "CSCI-2150",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-4200  Computer Architecture  (4 credits)  (Fall Semester)  This course introduces students to the organization and architecture of computer systems, beginning with the standard von Neumann model and then moving forward to more recent architectural concepts. Topics include digital logic, data representations, as well as multiprocessors and alternate and contemporary architectures. A closed lab is an integral part of the course.Prerequisite(s):  CSCI-2150 and MATH-2550."
+    },
+    {
+      "code": "CSCI-4400",
+      "title": "Operating Systems & Networking",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "CSCI-2150",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-4400  Operating Systems & Networking  (4 credits)  (Spring Semester)  This course introduces the fundamentals of operating systems together with the basics of networking and communications. The main topics include basic operating systems principles, concurrency, scheduling, memory management, security, and basics of networking and communications including World Wide Web technologies. A closed lab is an integral part of the course.Prerequisite(s): CSCI-2150 and MATH-2550."
+    },
+    {
+      "code": "CSCI-4790",
+      "title": "Computer Science Internship",
+      "credits": 1,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "permission",
+        "id": "CSCI-4790:permission",
+        "authority": "department chair",
+        "reason": "Computer Science internship requires chair permission"
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-4790  Computer Science Internship  (1 credit)  (Both Fall & Spring Semesters)  This program offers the student an opportunity for hands-on experience. It involves practical application of course work on a project in a computer science discipline. This is usually done off campus. The student will have a qualified supervisor at the site of the experience in addition to a faculty advisor.Prerequisite(s):  Permission of chair of the department."
+    },
+    {
+      "code": "CSCI-4900",
+      "title": "Computer Sci Comprehensive Exam Review",
+      "credits": 1,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "course",
+        "code": "CSCI-COMP",
+        "timing": "prior_or_same",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-4900  Computer Sci Comprehensive Exam Review  (1 credit)  (Spring Semester)  This course is intended to help students prepare for taking the Computer Science Comprehensive Exam given late in the semester. It will review concepts from relevant courses with practice problems. Concepts covered include discrete structures, programming, algorithms & complexity, architecture, operating systems, information management, software engineering, and others as applicable to the current test.Corequisite(s):  CSCI-COMP."
+    },
+    {
+      "code": "CSCI-4920",
+      "title": "Software Engineering",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "fact",
+            "id": "standing:senior"
+          },
+          {
+            "kind": "fact",
+            "id": "program:computer-science-major"
+          },
+          {
+            "kind": "at_least_courses",
+            "count": 2,
+            "pool": [
+              "CSCI-3100",
+              "CSCI-3500",
+              "CSCI-3570",
+              "CSCI-3600",
+              "CSCI-3800",
+              "CSCI-3920",
+              "CSCI-4200",
+              "CSCI-4400",
+              "CSCI-4790",
+              "CSCI-4900",
+              "CSCI-4920",
+              "CSCI-4930"
+            ],
+            "timing": "prior"
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-4920  Software Engineering  (3 credits)  (Fall Semester)  This course combines a range of topics integral to the design, implementation, and testing of a medium-scale software system with the practical experience of implementing such a project as a member of a programming team. This course also treats material on professionalism and ethical responsibilities in software development and human-computer interaction.Prerequisite(s):  Senior computer science major and two upper-division computer science courses."
+    },
+    {
+      "code": "CSCI-4930",
+      "title": "Computer Science Senior Capstone",
+      "credits": 2,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "course",
+        "code": "CSCI-4920",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/csci/",
+      "source_text": "CSCI-4930  Computer Science Senior Capstone  (2 credits)  (Spring Semester)  This course, a continuation of CSCI-4920, provides a structured opportunity for the students to complete the software project they designed and began implementing in CSCI-4920. Formal presentations, both oral and written, of the students' work are integral components. (OC, VC, WC)Prerequisite(s):  CSCI-4920.  General Education Categories: Oral Communication, Visual Communication, Written Communication"
+    },
+    {
+      "code": "MATH-COMP",
+      "title": "Senior Comprehensive Exam",
+      "credits": 0,
+      "credit_source": "/courses-instruction/mathematics-computer-science/mathematics-ba/",
+      "offering": "both",
+      "condition": null,
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-COMP  Senior Comprehensive Exam  (NULL credits)  (Both Fall & Spring Semesters)  NULL"
+    },
+    {
+      "code": "MATH-1020",
+      "owner_decisions": ["../../rebuild/decisions.md: MATH-1020 restriction is order-dependent; higher mathematics may follow MATH-1020"],
+      "title": "Mathematics As a Liberal Art",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "not",
+        "child": {
+          "kind": "at_least_courses",
+          "count": 1,
+          "pool": [
+            "MATH-1130",
+            "MATH-1220",
+            "MATH-1250",
+            "MATH-1300",
+            "MATH-1350",
+            "MATH-2300",
+            "MATH-2500",
+            "MATH-2550",
+            "MATH-2900",
+            "MATH-3100",
+            "MATH-3200",
+            "MATH-3300",
+            "MATH-3400",
+            "MATH-3600",
+            "MATH-3610",
+            "MATH-4457",
+            "MATH-4600",
+            "MATH-4700",
+            "MATH-4800",
+            "MATH-4900",
+            "MATH-4930"
+          ],
+          "timing": "prior"
+        }
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1020  Mathematics As a Liberal Art  (3 credits)  (Both Fall & Spring Semesters)  This course is an exploration of the mathematical techniques that can be used to solve problems in society involving quantitative reasoning. Specific topics chosen from: voting and power; division and apportionment; graph theory; and financial mathematics. Students who have successfully completed any course in mathematics above MATH-1120 cannot receive credit for MATH-1020. (MR)General Education Categories: Mathematical Reasoning"
+    },
+    {
+      "code": "MATH-1040",
+      "title": "College Algebra",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "discretionary",
+      "condition": {
+        "kind": "fact",
+        "id": "placement:college-algebra-approved"
+      },
+      "credit_excludes": [
+        "BUSI-1650"
+      ],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1040  College Algebra  (3 credits)  (Discretion of Department)  This course covers analytical geometry and elementary functions, namely polynomial, rational, logarithmic, and exponential functions. Credit is not given for both MATH-1040 and BUSI-1650.Prerequisite(s):  Approval through placement."
+    },
+    {
+      "code": "MATH-1110",
+      "title": "Mathematics for Elem Teachers I",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "fact",
+        "id": "intent:elementary-education"
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1110  Mathematics for Elem Teachers I  (4 credits)  (Both Fall & Spring Semesters)  The course examines the structures and properties of mathematics while focusing on the development of problem-solving skills. Emphasis is placed on acquiring an understanding of basic mathematics including the base ten number system, fractions, decimals, arithmetic operations, and different ways to represent these numbers and operations.Prerequisite(s):  Intend to major in Elementary Education."
+    },
+    {
+      "code": "MATH-1120",
+      "title": "Mathematics for Elem Teachers II",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-1110",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1120  Mathematics for Elem Teachers II  (3 credits)  (Both Fall & Spring Semesters)  This course, a continuation of MATH-1110, examines the structures and properties of mathematics while focusing on the development of problem-solving skills. Emphasis is placed on acquiring an understanding of basic mathematical concepts including proportional reasoning, algebra, geometry, measurement, probability, and statistics, and different ways to represent relevant concepts and procedures. (MR)Prerequisite(s):  MATH-1110.  General Education Categories: Mathematical Reasoning"
+    },
+    {
+      "code": "MATH-1130",
+      "title": "Math for Middle School Teachers",
+      "credits": 1,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-1110",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1130  Math for Middle School Teachers  (1 credit)  (Both Fall & Spring Semesters)  This course, a continuation of MATH-1120, examines the structures and properties of mathematics while focusing on the development of problem-solving skills. Emphasis is placed on acquiring an understanding of intermediate mathematical concepts including real numbers, algebra, functions, similarity, congruence, probability, and statistics, and different ways to represent relevant concepts and procedures.Prerequisite(s):  MATH-1110."
+    },
+    {
+      "code": "MATH-1220",
+      "owner_decisions": ["../../rebuild/decisions.md: only one of MATH-1220 and BUSI-2650 may receive credit, independent of order"],
+      "title": "Introductory Statistics",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": null,
+      "credit_excludes": [
+        "BUSI-2650"
+      ],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1220  Introductory Statistics  (4 credits)  (Both Fall & Spring Semesters)  This course is designed to acquaint students with how statistics is applied in a wide variety of disciplines.  Students are introduced to fundamental concepts and tools for collecting, analyzing, and drawing conclusions from data. Topics discussed include displaying and describing data, the normal distribution, regression, probability, statistical inference, confidence intervals, and hypothesis tests with applications in the real world. Note: Credit will not be given if the student has taken BUSI-2650. (MR)General Education Categories: Mathematical Reasoning"
+    },
+    {
+      "code": "MATH-1250",
+      "title": "Pre-Calculus",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "fact",
+            "id": "intent:calculus-i"
+          },
+          {
+            "kind": "fact",
+            "id": "placement:precalculus-appropriate"
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1250  Pre-Calculus  (4 credits)  (Both Fall & Spring Semesters)  This course is designed for the student with good algebra skills but lacking adequate preparation to enter calculus. The course focus is on functions modeling change. Stress is placed on conceptual understanding and multiple ways of representing mathematical ideas. The goal is to provide the students with a clear understanding of the function concept and the use of functional notation. Exponential, logarithmic, trigonometric, polynomial, and rational functions are covered. (MR)Prerequisite(s):  Intend to take MATH-1300, but lack necessary skills.  General Education Categories: Mathematical Reasoning"
+    },
+    {
+      "code": "MATH-1300",
+      "title": "Calculus I",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "any",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-1250",
+            "timing": "prior",
+            "minimum_grade": "C"
+          },
+          {
+            "kind": "fact",
+            "id": "equivalent:precalculus"
+          },
+          {
+            "kind": "fact",
+            "id": "placement:calculus-i-approved"
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1300  Calculus I  (4 credits)  (Both Fall & Spring Semesters)  This course covers functions, analytical geometry, limits and continuity, differential and integral calculus of algebraic and transcendental functions, and applications of differential calculus. (MR)Prerequisite(s):  Grade of C or better in PreCalculus or equivalent or placement exam.  General Education Categories: Mathematical Reasoning"
+    },
+    {
+      "code": "MATH-1350",
+      "title": "Calculus II",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-1300",
+        "timing": "prior",
+        "minimum_grade": "C"
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-1350  Calculus II  (4 credits)  (Both Fall & Spring Semesters)  This course covers further integration techniques and applications, limits and approximations, sequences, series and improper integrals, and parametric equations. (MR)Prerequisite(s):  MATH-1300 with grade of C or better.  General Education Categories: Mathematical Reasoning"
+    },
+    {
+      "code": "MATH-2300",
+      "title": "Calculus III",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-1350",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-2300  Calculus III  (4 credits)  (Both Fall & Spring Semesters)  This course covers geometry of n-space, functions of several variables, limits and continuity, differential and integral calculus of functions of several variables, and vector analysis.Prerequisite(s):  MATH-1350."
+    },
+    {
+      "code": "MATH-2500",
+      "title": "Linear Algebra",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-1300",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-2500  Linear Algebra  (3 credits)  (Spring Semester)  This course covers linear equations and matrices, vector spaces, determinants, linear transformations and matrices, characteristic equations, eigenvectors and eigenvalues, and related topics.Prerequisite(s):  MATH-1300."
+    },
+    {
+      "code": "MATH-2550",
+      "owner_decisions": ["../../rebuild/decisions.md: approval means instructor permission"],
+      "title": "Discrete Mathematical Structures I",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "permission",
+        "id": "MATH-2550:permission",
+        "authority": "instructor",
+        "reason": "Instructor permission required for placement into Discrete Mathematical Structures I"
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-2550  Discrete Mathematical Structures I  (3 credits)  (Fall Semester)  This course introduces students to non-continuous models that are important in the application of mathematics to various disciplines. The principal topics treated are mathematical logic and set language, functions, Boolean expressions and combinational circuitry, counting principles, graph theory, and an introduction to elementary number theory. Attention is given to various methods of proof, in particular to mathematical induction. Placement into this class is by approval. (MR)General Education Categories: Mathematical Reasoning"
+    },
+    {
+      "code": "MATH-2900",
+      "title": "History of Mathematics",
+      "credits": 2,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "fact",
+            "id": "standing:sophomore-eligible"
+          },
+          {
+            "kind": "course",
+            "code": "MATH-1300",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-2900  History of Mathematics  (2 credits)  (Spring Semester)  This course is an introduction to the history of mathematics designed for mathematics and mathematics education majors. Emphasis is placed on the historical development of those topics in mathematics that appear in the high school and undergraduate curriculum.Prerequisite(s):  Sophomore standing and MATH-1300."
+    },
+    {
+      "code": "MATH-3100",
+      "title": "Differential Equations",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "both",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-2300",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-3100  Differential Equations  (3 credits)  (Both Fall & Spring Semesters)  This course covers first- and second-order differential equations, including linear and nonlinear equations, Laplace transforms, series solutions, and numerical techniques.Prerequisite(s):  MATH-2300."
+    },
+    {
+      "code": "MATH-3200",
+      "title": "Probability & Statistics",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-2300",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-3200  Probability & Statistics  (3 credits)  (Fall Semester)  This course covers probability and statistical inference, discrete and continuous random variables, distributions, hypothesis testing, correlation and regression, testing for goodness of fit.Prerequisite(s):  MATH-2300."
+    },
+    {
+      "code": "MATH-3300",
+      "title": "Numerical Computation",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "discretionary",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-1350",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "any",
+            "children": [
+              {
+                "kind": "course",
+                "code": "CSCI-1140",
+                "timing": "prior",
+                "minimum_grade": null
+              },
+              {
+                "kind": "course",
+                "code": "CSCI-2300",
+                "timing": "prior",
+                "minimum_grade": null
+              },
+              {
+                "kind": "course",
+                "code": "ENGR-2000",
+                "timing": "prior",
+                "minimum_grade": null
+              }
+            ]
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-3300  Numerical Computation  (3 credits)  (Discretion of Department)  This course covers finite differences, numerical differentiation and integration, linear systems and matrices, difference equations, error analysis and related topics.Prerequisite(s):  MATH-1350, and one of CSCI-1140, CSCI-2300 or ENGR-2000."
+    },
+    {
+      "code": "MATH-3400",
+      "title": "Introduction to Cryptography",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "any",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "permission",
+            "id": "MATH-3400:permission",
+            "authority": "instructor",
+            "reason": "Alternative to prior MATH-2550"
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-3400  Introduction to Cryptography  (3 credits)  (Spring Semester)  This course provides students with an introduction to the mathematical theory of cryptography, the practice of encoding information for the purpose of keeping it secret. Topics include classical, stream, and block ciphers, the Data Encryption Standard (DES), the Advanced Encryption Standard (AES), public-key cryptography, and methods of cryptanalysis. The course will touch on multiple areas of mathematics as needed, including matrix algebra, modular arithmetic, finite fields, and elementary probability theory.Prerequisite(s):  MATH-2550 or permission of instructor."
+    },
+    {
+      "code": "MATH-3600",
+      "title": "Modern Algebra I",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-2500",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-3600  Modern Algebra I  (3 credits)  (Fall Semester)  This course introduces algebraic structures with binary operations, such as groups, rings, and fields. This course includes such topics as modular arithmetic, isomorphisms, cosets, quotient structures, and polynomial rings. Emphasis will be on theory and proof writing.Prerequisite(s):  MATH-2500 and MATH-2550."
+    },
+    {
+      "code": "MATH-3610",
+      "title": "Modern Algebra II",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-2500",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-3610  Modern Algebra II  (3 credits)  (Spring Semester)  This course is a continuation of the study of groups, rings, and fields. Topics include ideals, geometric constructions, and constructability. Other topics may include Gröbner Bases and Galois Theory.Prerequisite(s):  MATH-2500 and MATH-2550."
+    },
+    {
+      "code": "MATH-4457",
+      "title": "Secondary School Math Curr & Materials",
+      "credits": 4,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "fact",
+            "id": "program:secondary-mathematics-education"
+          },
+          {
+            "kind": "course",
+            "code": "EDUC-3332",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-4457  Secondary School Math Curr & Materials  (4 credits)  (Fall Semester)  This course is designed to acquaint the future mathematics teacher with an overview of the methodology of teaching mathematics at the middle and secondary school level. Topics include but are not limited to planning and teaching effective lessons, assessment, and the use of technology in instruction. Available resources are examined in an effort to generate an enthusiastic and creative approach to teaching. Application of concepts in twenty hours of field experience is required.Prerequisite(s):  Enrollment in Secondary Mathematics Education and EDUC-3332."
+    },
+    {
+      "code": "MATH-4600",
+      "title": "Modern Geometries",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-2500",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-4600  Modern Geometries  (3 credits)  (Fall Semester)  This course covers foundations and axiomatics, Euclidean and non-Euclidean geometries, transformation geometry, projective geometry, and the geometry of inversion.Prerequisite(s):  MATH-2500 and MATH-2550."
+    },
+    {
+      "code": "MATH-4700",
+      "title": "Complex Analysis",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-2300",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-4700  Complex Analysis  (3 credits)  (Spring Semester)  This course studies functions involving complex numbers and mappings in the complex plane. The topics include computation of limits, derivatives, line integrals, and possibly residues of complex functions, including complex exponential and logarithmic functions.  Non­ computational concepts include analyticity and branch cuts.  Optional topics include sequences and series of complex numbers, conformal mappings, and applications outside pure mathematics.Prerequisite(s):  MATH-2300."
+    },
+    {
+      "code": "MATH-4800",
+      "title": "Introduction to Real Analysis",
+      "credits": 3,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "MATH-2300",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "course",
+            "code": "MATH-2550",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-4800  Introduction to Real Analysis  (3 credits)  (Spring Semester)  This course covers the real number system, metric spaces, continuity, sequences and series, differentiation, integration, sequences and series of functions.Prerequisite(s):  MATH-2300 and MATH-2550."
+    },
+    {
+      "code": "MATH-4900",
+      "title": "Mathematics Comprehensive Exam Review",
+      "credits": 1,
+      "credit_source": "course-description",
+      "offering": "spring",
+      "condition": {
+        "kind": "course",
+        "code": "MATH-COMP",
+        "timing": "prior_or_same",
+        "minimum_grade": null
+      },
+      "credit_excludes": [],
+      "overload_exempt": false,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-4900  Mathematics Comprehensive Exam Review  (1 credit)  (Spring Semester)  This course is intended to help students prepare for the comprehensive examination in mathematics, given late in the semester.Corequisite(s):  MATH-COMP."
+    },
+    {
+      "code": "MATH-4930",
+      "title": "Directed Research",
+      "credits": 2,
+      "credit_source": "course-description",
+      "offering": "fall",
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "fact",
+            "id": "standing:junior-or-senior"
+          },
+          {
+            "kind": "fact",
+            "id": "program:mathematics-major"
+          },
+          {
+            "kind": "permission",
+            "id": "MATH-4930:permission",
+            "authority": "department chair",
+            "reason": "Directed Mathematics research requires chair permission"
+          }
+        ]
+      },
+      "credit_excludes": [],
+      "overload_exempt": true,
+      "repeat_policy": "not_specified",
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/math/",
+      "source_text": "MATH-4930  Directed Research  (2 credits)  (Fall Semester)  This course is an introduction to conducting research in mathematics under the supervision of a faculty advisor.  Students will conduct research and produce a professional style research talk and journal style article. (OC, VC, WC)Prerequisite(s):  Junior or senior mathematics major and permission of the department chair.  General Education Categories: Oral Communication, Visual Communication, Written Communication"
+    }
+  ]
+}

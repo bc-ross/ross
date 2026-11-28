@@ -90,7 +90,7 @@ Count accepted college-earned transfer credit once. Exclude AP, IB, CLEP, and pl
 | Composition | ENGL-1000 or ENGL-1010; published table also lists HONR-1030 |
 | Theology core | THEO-1100 |
 | Wellness | EXSC-1115; applicability of the Nursing substitution to this pathway should remain tied to its sourced condition |
-| Philosophy core | PHIL-2100 in the reduced table; PHIL-2310 substitution scope needs confirmation for this pathway |
+| Philosophy core | PHIL-2100 or PHIL-2310; owner confirms PHIL-2310 can always replace PHIL-2100, including reduced geneds, despite the reduced table omitting it |
 | Fitness | One approved class, owner confirmed |
 | AE | 3 credits |
 | MR | 3–4 credits |

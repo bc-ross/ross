@@ -27,8 +27,8 @@ The following decisions arrived during this split and supersede earlier pending-
 - “Associated major” means the same subject/name; Physics BA, Physics BS, and Physics minor are mutually exclusive. No ban on merely related subjects has been inferred.
 - Internship, exam-review, and research elective eligibility is provisionally allowed; follow-up is D4 above. Earlier statements that all such eligibility is simply unanswered are historical.
 - Chemistry BS plus Biochemistry BS remains unanswered and has not been resolved by the “same name” clarification.
-- The Math minor's unused MATH-2500/MATH-2550 option is confirmed usable as an additional elective. A general rule for unused alternatives in other programs is still unconfirmed.
-- The reduced-pathway philosophy substitution, course/lab typos, Criminology allocation structure, missing SALE descriptions, and other catalog discrepancies remain open.
+- The Math minor's unused MATH-2500/MATH-2550 option is confirmed usable as an additional elective. The owner subsequently generalized this: unused options count toward additional unspecified electives by default when eligible, unless explicitly excluded.
+- The reduced-pathway philosophy substitution is now resolved: PHIL-2310 can always replace PHIL-2100. Course/lab typos, Criminology allocation structure, missing SALE descriptions, and other catalog discrepancies remain open.
 - An exact per-course mapping for broad overload-exemption categories is still needed. The credit-accounting rules themselves are confirmed.
 
 No new academic rule is adopted by the outstanding questions below.
@@ -40,7 +40,7 @@ Already resolved by owner: catalog edition; separate Fitness; transfer Fitness; 
 Still unresolved or awaiting detailed verification:
 
 1. **RESOLVED:** Minor electives follow major-elective rules: additional to required courses, each course filling only one elective requirement within that minor. Cross-program reuse is confirmed except within itself / its associated major and where explicitly prohibited.
-2. Reduced transfer philosophy substitution remains unconfirmed. Language is first semester only; one eligible NW course suffices with no lab or two-prefix condition. Those questions are resolved.
+2. **RESOLVED:** PHIL-2310 can always replace PHIL-2100, including reduced geneds. Reduced language is first semester only; one eligible NW course suffices with no general lab or two-prefix condition. Full language progression stays within one language; two first-semester courses in different languages do not replace a second-semester course.
 3. Which college-earned transfer mechanisms qualify at entry, particularly dual enrollment, and how to represent approved block credit without a one-to-one BC course match? Preserve source and accepted credit values.
 4. The degree-level 30-upper-division-credit transfer exception includes associate status in the catalog. The owner revised gened eligibility, not this separate policy. Clarify separately.
 5. Chemical Engineering describes elective pools without a clear required CENG elective count in the table. Old comments are not sufficient authority.
@@ -90,9 +90,9 @@ See [AP input and overlap questions](./ap-and-equivalency.md#questions-to-resolv
 
 ### Earlier conversation questions
 
-These are not explicit deferrals and have no adopted answer:
+These are not explicit deferrals; resolved items are marked explicitly:
 
-- Does the Math unused-option rule extend to other programs' required alternatives? Only Math has been confirmed.
+- **RESOLVED:** Unused options count toward additional unspecified electives by default when eligible, unless explicitly excluded. Owner generalized the earlier Math-specific decision. Keep the chosen required option excluded from that program's electives.
 - Are repeated enrollments in the same eligible course distinct fulfillments for course-count requirements such as Written Communication? Preserve repeatability evidence; do not assume a blanket rule.
 - **RESOLVED:** Six/eight/nine means total semesters **at BC**, including the continuing student's existing BC term/course history. It does not mean that many future semesters or semesters at another institution.
 - How should an approved non-course fulfillment/proficiency be supplied at the planner boundary when incoming courses otherwise arrive as accepted BC codes? Do not invent earned credits for proficiency.

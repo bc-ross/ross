@@ -6,6 +6,8 @@ This is the authoritative record of owner-confirmed rules. Catalog statements, d
 
 ## Project rules and current scope
 
+Implementation/review workflow: collect department questions and confirmations in bundles, then implement and validate once per bundle. Do not rebuild for every individual answer; owner explicitly requested this workflow.
+
 - **Ask whenever a rule is uncertain. Never invent a workaround, silently resolve a conflict, or treat missing information as permission.** This is the project owner's chief rule.
 - First build an accurate, expressive catalog and student-data model. Optimize only after its semantics are established.
 - Cover every major, minor, specialization, course, prerequisite, corequisite, and general education requirement in the target edition.
@@ -31,8 +33,15 @@ These decisions supersede earlier tentative discussion. They must remain disting
 | Required courses versus electives | Within a major, electives are always additional to its required courses. A required course in one major may satisfy an elective in another major. |
 | Core versus Foundations | Core courses cannot also satisfy Foundations, owner confirmed. Preserve this allocation restriction explicitly. PHIL-2100 and PHIL-2310 are not Foundation-eligible in the current category inventory; neither should acquire Philosophical Inquiry eligibility merely because its prefix is PHIL. |
 | Philosophy of Nature credit exclusion | PHIL-2100 and PHIL-2310 cannot both be taken for credit, confirmed by owner and both course descriptions. This is a credit exclusion, not merely an alternative for Core fulfillment. |
+| Philosophy substitution | PHIL-2310 can always replace PHIL-2100, owner confirmed, including the reduced transfer pathway. The reduced table's omission does not forbid the substitution. |
+| Language progression | Accepted first-semester transfer credit carries forward; a full-pathway student then needs only the second-semester course in that language. First-semester credits in two different languages do not combine to meet second-semester competence: the student must finish one language through the required level. |
 | Minor electives | Same internal rules as majors: additional to required courses, with each course filling only one elective requirement within that minor. |
-| Mathematics minor alternatives | If both MATH-2500 and MATH-2550 are completed, one satisfies the required alternative and the unused option may count toward additional electives. This Math-specific clarification does not automatically apply to other programs. |
+| Mathematics minor alternatives | If both MATH-2500 and MATH-2550 are completed, one satisfies the required alternative and the unused option may count toward additional electives. The later general default below supersedes the earlier Math-only scope. |
+| Unused required options — latest general default | Unused options may count toward additional unspecified electives by default when eligible for that pool, unless explicitly excluded. The option actually allocated to the required choice cannot also fill that program's elective. |
+| MATH-1020 restriction | Order-dependent: a student may receive credit for MATH-1020 first, then take higher mathematics later. Prior completed mathematics above MATH-1120 prevents later MATH-1020 credit. Do not encode as a global mutual exclusion. |
+| Statistics credit exclusion | Students can receive credit for only one of BUSI-2650 and MATH-1220, independent of order. |
+| MATH-2550 approval | Instructor permission, using the confirmed default permission assumption, required-action flag, and exclusion toggle. |
+| Mathematics BA programming alternative | An eligible CSCI-2300 selection is valid at its actual 3 credits; no filler credit is required to match the printed total assuming 4-credit CSCI-1140. |
 | Elective credit thresholds | Stated elective credit amounts are minimums; exceeding them is allowed. Eligible courses and all distribution requirements still apply. |
 | Prerequisite timing | Must be completed previously; same-semester enrollment does not satisfy a prerequisite. |
 | Corequisite timing | May be completed previously or taken in the same semester. |

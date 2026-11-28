@@ -77,6 +77,8 @@ pub enum FaithOrInquiry {
 pub enum PerspectiveOrLanguage {
     GlobalPerspective,
     ApprovedFirstSemesterLanguage,
+    /// A matching core:language course requirement is attached separately.
+    PlannedFirstSemesterLanguage,
 }
 #[derive(Clone, Copy, Debug)]
 pub enum Pathway {
@@ -157,6 +159,13 @@ pub fn append_foundations_and_skills(
                     "Reduced language branch requires approved proficiency evidence".into(),
                 );
             }
+            PerspectiveOrLanguage::PlannedFirstSemesterLanguage
+                if !p.requirements.iter().any(|r| r.id == "core:language") =>
+            {
+                return Err(
+                    "Planned language alternative requires an attached language requirement".into(),
+                );
+            }
             _ => {}
         }
     }
@@ -234,6 +243,7 @@ pub fn append_foundations_and_skills(
         requirements: skill_indices,
         maximum_per_instance: 3,
     });
+    crate::core_requirements::install_core_foundation_exclusions(&mut updated)?;
     updated.validate()?;
     *p = updated;
     Ok(())

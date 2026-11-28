@@ -1,6 +1,8 @@
 //! Small rebuild kernel, MIP compiler, and exhaustive correctness oracle.
 //! This is not a complete catalog engine or a production optimizer.
+pub mod catalog;
 pub mod conditions;
+pub mod core_requirements;
 pub mod gened;
 pub mod gened_pools;
 pub mod mip;

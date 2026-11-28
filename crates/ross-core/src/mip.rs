@@ -46,6 +46,26 @@ fn compile_condition(
     let name = format!("condition_{}", binary.len());
     binary.push(name.clone());
     match c {
+        Residual::Not(child) => {
+            let child = compile_condition(child, rows, binary);
+            rows.push(format!("{name} + {child} = 1"));
+        }
+        Residual::AtLeast { count, children } => {
+            let names: Vec<_> = children
+                .iter()
+                .map(|c| compile_condition(c, rows, binary))
+                .collect();
+            let mut lower = Expression::default();
+            let mut upper = Expression::default();
+            for n in &names {
+                lower.add(n.clone(), 1);
+                upper.add(n.clone(), 1);
+            }
+            lower.add(name.clone(), -(*count as i64));
+            upper.add(name.clone(), -(names.len() as i64 - *count as i64 + 1));
+            rows.push(format!("{} >= 0", lower.text()));
+            rows.push(format!("{} <= {}", upper.text(), *count as i64 - 1));
+        }
         Residual::Constant(value) => rows.push(format!("{name} = {}", usize::from(*value))),
         Residual::Window(i, terms) => {
             let mut expr = Expression::default();
@@ -97,6 +117,20 @@ pub fn compile(
     let mut binary = Vec::new();
     let mut rows = Vec::new();
     let mut credits = Expression::default();
+    for &(left, right) in &problem.policy.credit_exclusions {
+        let mut present = Expression::default();
+        let mut completed = 0;
+        for i in [left, right] {
+            if problem.courses[i].completed {
+                completed += 1;
+            } else {
+                for t in 0..problem.academic_maxima.len() {
+                    present.add(x(i, t), 1);
+                }
+            }
+        }
+        rows.push(format!("{} <= {}", present.text(), 1 - completed));
+    }
     let mut loads: Vec<_> = problem
         .academic_maxima
         .iter()

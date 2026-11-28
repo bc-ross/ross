@@ -2,7 +2,7 @@
 
 [Project commands and scope](../../README.md) · [Build design](../../rebuild/build-plan.md)
 
-The library contains typed course instances, a small requirement representation, an independent allocation/schedule witness checker, credit warnings, a joint exhaustive reference optimizer, an LP-format MIP compiler, and strict result decoding. There are no runtime dependencies. A dev-only serde_json dependency supports the test bridge.
+The library contains typed course instances, a small requirement representation, an independent allocation/schedule witness checker, credit warnings, a joint exhaustive reference optimizer, an LP-format MIP compiler, and strict result decoding. The declarative catalog loader uses serde/serde_json; there is no native solver dependency.
 
 The requirement slice allows each instance at most one allocation within a program scope. It is intentionally limited to disjoint required/elective selections like the Math fixture; it is not a complete encoding of every possible overlapping requirement within a program. Gened allocation must use its own policy implementation later, not this program-scope restriction.
 
@@ -13,7 +13,7 @@ Fixed credit values are integer units supplied under a common caller-validated s
 ## Validation performed
 
 - Rust integration tests cover domain/oracle behavior, malformed solver witnesses, source coverage, gened policies, transfer selection, nested conditions, and reviewed program slices.
-- 65 HiGHS WASM comparisons under Node match exhaustive feasibility and all three lexicographic objective values; every feasible final plan is decoded and independently audited.
+- 80 HiGHS WASM comparisons under Node match exhaustive feasibility and all three lexicographic objective values; every feasible final plan is decoded and independently audited.
 - Clippy passed with warnings denied.
 - The workspace compiled for `wasm32-unknown-unknown`.
 

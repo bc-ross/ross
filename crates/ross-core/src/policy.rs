@@ -6,6 +6,8 @@ use std::collections::{BTreeMap, BTreeSet};
 pub struct Policy {
     pub allocation_limits: Vec<AllocationLimit>,
     pub distributions: Vec<Distribution>,
+    /// Credited course instances that cannot both be present.
+    pub credit_exclusions: Vec<(usize, usize)>,
     pub enrollment_rules: Vec<crate::conditions::EnrollmentRule>,
     pub allocation_rules: Vec<crate::conditions::AllocationRule>,
     pub facts: BTreeMap<String, Vec<bool>>,
@@ -18,6 +20,7 @@ impl Default for Policy {
         Self {
             allocation_limits: vec![],
             distributions: vec![],
+            credit_exclusions: vec![],
             enrollment_rules: vec![],
             allocation_rules: vec![],
             facts: BTreeMap::new(),
@@ -48,6 +51,16 @@ pub struct Distribution {
 
 impl Policy {
     pub fn validate(&self, p: &Problem) -> Result<(), String> {
+        let mut exclusions = BTreeSet::new();
+        for &(a, b) in &self.credit_exclusions {
+            if a == b
+                || a >= p.courses.len()
+                || b >= p.courses.len()
+                || !exclusions.insert((a.min(b), a.max(b)))
+            {
+                return Err("Invalid/duplicate course credit exclusion".into());
+            }
+        }
         for r in &self.enrollment_rules {
             if r.course >= p.courses.len() {
                 return Err("Unknown enrollment-rule course".into());
@@ -107,6 +120,16 @@ impl Policy {
 }
 
 pub fn audit(p: &Problem, plan: &Plan) -> Result<(), String> {
+    for &(a, b) in &p.policy.credit_exclusions {
+        if plan.placements[a] != crate::Placement::Omitted
+            && plan.placements[b] != crate::Placement::Omitted
+        {
+            return Err(format!(
+                "Cannot receive credit for both {} and {}",
+                p.courses[a].id, p.courses[b].id
+            ));
+        }
+    }
     crate::conditions::audit(p, plan)?;
     for limit in &p.policy.allocation_limits {
         for i in 0..p.courses.len() {

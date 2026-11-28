@@ -5,6 +5,8 @@ pub const REVIEWED: &[&str] = &[
     "mathematics-minor",
     "computer-science-minor",
     "computer-science-bs",
+    "computer-science-ba",
+    "mathematics-ba",
     "history-ba",
     "chemistry-ba",
     "chemistry-bs",
@@ -98,6 +100,30 @@ pub fn append(p: &mut Problem, codes: &[String], program: &str, scale: u32) -> R
         Ok(())
     };
     let fixed: Vec<&str> = match program {
+        "mathematics-ba" => vec![
+            "MATH-1300",
+            "MATH-1350",
+            "MATH-2300",
+            "MATH-2500",
+            "MATH-2550",
+            "MATH-3200",
+            "MATH-3600",
+            "MATH-4930",
+            "MATH-COMP",
+        ],
+        "computer-science-ba" => vec![
+            "CSCI-1140",
+            "CSCI-2150",
+            "MATH-2550",
+            "CSCI-2560",
+            "CSCI-3100",
+            "CSCI-3500",
+            "CSCI-4200",
+            "CSCI-4400",
+            "CSCI-4920",
+            "CSCI-4930",
+            "CSCI-COMP",
+        ],
         "mathematics-minor" => vec!["MATH-1300", "MATH-1350"],
         "computer-science-minor" => vec!["CSCI-1140", "CSCI-2150", "MATH-2550"],
         "computer-science-bs" => vec![
@@ -187,6 +213,42 @@ pub fn append(p: &mut Problem, codes: &[String], program: &str, scale: u32) -> R
         add(code, &[code], 1, 0, 0, Some(1))?;
     }
     match program {
+        "mathematics-ba" => {
+            add(
+                "advanced-choice",
+                &["MATH-3610", "MATH-4700", "MATH-4800"],
+                1,
+                0,
+                0,
+                Some(1),
+            )?;
+            add(
+                "programming-choice",
+                &["CSCI-1140", "CSCI-2300"],
+                1,
+                0,
+                0,
+                Some(1),
+            )?;
+            let pool: Vec<_> = codes
+                .iter()
+                .filter(|code| {
+                    code.strip_prefix("MATH-")
+                        .and_then(|n| n.parse::<u32>().ok())
+                        .is_some_and(|n| (3000..5000).contains(&n))
+                })
+                .map(String::as_str)
+                .collect();
+            add("additional-upper-math", &pool, 1, 6, 6, None)?;
+        }
+        "computer-science-ba" => add(
+            "mathematics-choice",
+            &["MATH-1220", "MATH-1300"],
+            1,
+            0,
+            0,
+            Some(1),
+        )?,
         "mathematics-minor" => {
             add(
                 "required-choice",
@@ -370,6 +432,18 @@ pub fn append(p: &mut Problem, codes: &[String], program: &str, scale: u32) -> R
             };
             add("advanced", pool, count, 3 * count as u32, 0, None)?;
         }
+    }
+    if matches!(program, "computer-science-ba" | "computer-science-bs") {
+        updated.policy.facts.insert(
+            "program:computer-science-major".into(),
+            vec![true; updated.academic_maxima.len()],
+        );
+    }
+    if program == "mathematics-ba" {
+        updated.policy.facts.insert(
+            "program:mathematics-major".into(),
+            vec![true; updated.academic_maxima.len()],
+        );
     }
     updated.validate()?;
     *p = updated;

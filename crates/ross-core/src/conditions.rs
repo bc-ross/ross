@@ -5,6 +5,11 @@ use crate::{Placement, Plan, Problem};
 pub enum Condition {
     All(Vec<Condition>),
     Any(Vec<Condition>),
+    Not(Box<Condition>),
+    AtLeast {
+        count: usize,
+        children: Vec<Condition>,
+    },
     Course {
         index: usize,
         timing: Timing,
@@ -58,6 +63,12 @@ impl Evaluation {
 
 pub fn validate(c: &Condition, course_count: usize) -> Result<(), String> {
     match c {
+        Condition::Not(child) => validate(child, course_count)?,
+        Condition::AtLeast { children, .. } => {
+            for child in children {
+                validate(child, course_count)?;
+            }
+        }
         Condition::All(children) | Condition::Any(children) => {
             if children.is_empty() {
                 return Err("Empty logical condition must be explicit".into());
@@ -86,6 +97,46 @@ pub fn validate(c: &Condition, course_count: usize) -> Result<(), String> {
 
 pub fn evaluate(p: &Problem, plan: &Plan, c: &Condition, term: usize) -> Evaluation {
     match c {
+        Condition::Not(child) => {
+            let value = evaluate(p, plan, child, term);
+            Evaluation {
+                status: match value.status {
+                    Status::Satisfied => Status::Unmet,
+                    Status::Unmet => Status::Satisfied,
+                    Status::Unresolved => Status::Unresolved,
+                },
+                flags: value.flags,
+            }
+        }
+        Condition::AtLeast { count, children } => {
+            let mut values: Vec<_> = children
+                .iter()
+                .map(|child| evaluate(p, plan, child, term))
+                .collect();
+            let satisfied = values
+                .iter()
+                .filter(|v| v.status == Status::Satisfied)
+                .count();
+            let possible = values.iter().filter(|v| v.status != Status::Unmet).count();
+            if satisfied >= *count {
+                values.retain(|v| v.status == Status::Satisfied);
+                values.sort_by_key(|v| v.flags.len());
+                Evaluation {
+                    status: Status::Satisfied,
+                    flags: values
+                        .into_iter()
+                        .take(*count)
+                        .flat_map(|v| v.flags)
+                        .collect(),
+                }
+            } else {
+                Evaluation::new(if possible >= *count {
+                    Status::Unresolved
+                } else {
+                    Status::Unmet
+                })
+            }
+        }
         Condition::All(children) | Condition::Any(children) => {
             let all = matches!(c, Condition::All(_));
             let values: Vec<_> = children
@@ -203,11 +254,48 @@ pub enum Residual {
     Window(usize, Vec<usize>),
     All(Vec<Residual>),
     Any(Vec<Residual>),
+    Not(Box<Residual>),
+    AtLeast {
+        count: usize,
+        children: Vec<Residual>,
+    },
 }
 
 /// Resolve contextual facts without assuming any future course selection.
 pub fn specialize(p: &Problem, c: &Condition, term: usize) -> Result<Residual, String> {
     match c {
+        Condition::Not(child) => Ok(match specialize(p, child, term)? {
+            Residual::Constant(v) => Residual::Constant(!v),
+            v => Residual::Not(Box::new(v)),
+        }),
+        Condition::AtLeast { count, children } => {
+            let values: Vec<_> = children.iter().map(|c| specialize(p, c, term)).collect();
+            let known = values
+                .iter()
+                .filter(|v| matches!(v, Ok(Residual::Constant(true))))
+                .count();
+            if known >= *count {
+                return Ok(Residual::Constant(true));
+            }
+            let possible = values
+                .iter()
+                .filter(|v| !matches!(v, Ok(Residual::Constant(false))))
+                .count();
+            if possible < *count {
+                return Ok(Residual::Constant(false));
+            }
+            let mut rest = vec![];
+            for value in values {
+                match value? {
+                    Residual::Constant(_) => {}
+                    v => rest.push(v),
+                }
+            }
+            Ok(Residual::AtLeast {
+                count: *count - known,
+                children: rest,
+            })
+        }
         Condition::All(children) | Condition::Any(children) => {
             let all = matches!(c, Condition::All(_));
             let values: Vec<_> = children.iter().map(|c| specialize(p, c, term)).collect();

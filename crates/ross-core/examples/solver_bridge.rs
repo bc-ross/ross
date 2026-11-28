@@ -281,6 +281,182 @@ fn fixtures() -> Vec<(String, Problem)> {
     completion.courses[0].offered = vec![0];
     completion.courses[1].offered = vec![1];
     cases.push(("course-specific-gened-infeasible".into(), completion));
+    use ross_rebuild_core::core_requirements::{self, LanguageCourse, LanguageLevel};
+    let mut languages = Problem {
+        courses: vec![course("SPAN-1000", 4), course("FREN-1000", 4)],
+        requirements: vec![],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    languages.courses[0].completed = true;
+    languages.courses[1].completed = true;
+    let mut language_courses = vec![
+        LanguageCourse {
+            course: 0,
+            language: "Spanish".into(),
+            level: LanguageLevel::FirstSemester,
+        },
+        LanguageCourse {
+            course: 1,
+            language: "French".into(),
+            level: LanguageLevel::FirstSemester,
+        },
+    ];
+    core_requirements::append_language(
+        &mut languages,
+        &language_courses,
+        LanguageLevel::SecondSemester,
+        &[],
+    )
+    .unwrap();
+    cases.push(("two-first-languages-insufficient".into(), languages.clone()));
+    languages.requirements.clear();
+    let mut spanish_second = course("SPAN-1020", 4);
+    spanish_second.prerequisites = vec![0];
+    languages.courses.push(spanish_second);
+    language_courses.push(LanguageCourse {
+        course: 2,
+        language: "Spanish".into(),
+        level: LanguageLevel::SecondSemester,
+    });
+    core_requirements::append_language(
+        &mut languages,
+        &language_courses,
+        LanguageLevel::SecondSemester,
+        &[],
+    )
+    .unwrap();
+    cases.push(("transfer-language-finish-one".into(), languages));
+    let mut excluded_phi = Problem {
+        courses: vec![course("PHIL-2100", 3), course("PHIL-2310", 3)],
+        requirements: vec![req("a", "a", &[0], 3), req("b", "b", &[1], 3)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    excluded_phi.policy.credit_exclusions.push((0, 1));
+    cases.push((
+        "philosophy-both-credit-infeasible".into(),
+        excluded_phi.clone(),
+    ));
+    excluded_phi.courses[1].completed = true;
+    cases.push(("philosophy-completed-credit-exclusion".into(), excluded_phi));
+    let core_codes: Vec<String> = [
+        "ENGL-1010",
+        "THEO-1100",
+        "NURS-3200",
+        "PHIL-2310",
+        "EXSC-1100",
+    ]
+    .iter()
+    .map(|s| s.to_string())
+    .collect();
+    let mut core = Problem {
+        courses: core_codes.iter().map(|code| course(code, 3)).collect(),
+        requirements: vec![],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    core_requirements::append_course_components(&mut core, &core_codes, true).unwrap();
+    cases.push(("core-nursing-and-phil-substitution".into(), core.clone()));
+    core.requirements.clear();
+    core.policy = Default::default();
+    core_requirements::append_course_components(&mut core, &core_codes, false).unwrap();
+    cases.push(("core-nursing-substitution-ineligible".into(), core));
+    use ross_rebuild_core::catalog::{DepartmentCatalog, Season};
+    let catalog = DepartmentCatalog::math_cs().unwrap();
+    let apply_catalog = |p: &mut Problem, codes: &[&str]| {
+        catalog
+            .apply_to_existing_candidates(
+                p,
+                &codes.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+                &[Season::Fall, Season::Spring],
+                1,
+                true,
+            )
+            .unwrap();
+    };
+    let mut ordered_math = Problem {
+        courses: vec![course("MATH-1020", 3), course("MATH-1300", 4)],
+        requirements: vec![req("a", "a", &[0], 0), req("b", "b", &[1], 0)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    apply_catalog(&mut ordered_math, &["MATH-1020", "MATH-1300"]);
+    ordered_math
+        .policy
+        .facts
+        .insert("placement:calculus-i-approved".into(), vec![true, true]);
+    cases.push(("math-1020-before-higher-math".into(), ordered_math.clone()));
+    ordered_math.courses[1].completed = true;
+    cases.push(("math-1020-after-higher-infeasible".into(), ordered_math));
+    let mut stats = Problem {
+        courses: vec![course("MATH-1220", 4), course("BUSI-2650", 3)],
+        requirements: vec![req("r", "p", &[0], 0)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    stats.courses[1].completed = true;
+    apply_catalog(&mut stats, &["MATH-1220", "BUSI-2650"]);
+    cases.push(("math-business-statistics-exclusion".into(), stats));
+    let mut discrete = Problem {
+        courses: vec![course("MATH-2550", 3)],
+        requirements: vec![req("r", "p", &[0], 0)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    apply_catalog(&mut discrete, &["MATH-2550"]);
+    cases.push(("math-2550-instructor-permission".into(), discrete.clone()));
+    discrete.policy.allow_assumed_permission = false;
+    cases.push(("math-2550-permission-disabled".into(), discrete));
+    let mut upper = Problem {
+        courses: vec![
+            course("CSCI-4920", 3),
+            course("CSCI-3800", 4),
+            course("CSCI-3100", 4),
+        ],
+        requirements: vec![req("r", "p", &[0], 0)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    upper.courses[1].completed = true;
+    upper.courses[2].completed = true;
+    apply_catalog(&mut upper, &["CSCI-4920", "CSCI-3800", "CSCI-3100"]);
+    upper
+        .policy
+        .facts
+        .insert("standing:senior".into(), vec![true, true]);
+    upper
+        .policy
+        .facts
+        .insert("program:computer-science-major".into(), vec![true, true]);
+    cases.push(("cs-senior-two-prior-upper-courses".into(), upper.clone()));
+    upper
+        .policy
+        .facts
+        .insert("standing:senior".into(), vec![false, false]);
+    cases.push(("cs-senior-standing-required".into(), upper));
+    let mut scientific = Problem {
+        courses: vec![
+            course("CSCI-2300", 3),
+            course("CSCI-2150", 4),
+            course("MATH-1300", 4),
+        ],
+        requirements: vec![req("r", "p", &[0], 0)],
+        academic_maxima: vec![18, 18],
+        policy: Default::default(),
+    };
+    scientific.courses[1].completed = true;
+    scientific.courses[2].completed = true;
+    apply_catalog(&mut scientific, &["CSCI-2300", "CSCI-2150", "MATH-1300"]);
+    cases.push((
+        "cs-scientific-programming-permission".into(),
+        scientific.clone(),
+    ));
+    scientific.policy.allow_assumed_permission = false;
+    cases.push((
+        "cs-scientific-programming-permission-disabled".into(),
+        scientific,
+    ));
     cases
 }
 
