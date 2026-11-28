@@ -1,0 +1,19 @@
+__pycache__
+
+/scraped_programs
+/current_programs
+/env
+
+*.xml
+*.pkl
+*.zip
+*.db
+*.xlsx
+*.sqlite
+
+# From pysat branch
+rust_cpsat
+
+# Added by cargo
+
+/target

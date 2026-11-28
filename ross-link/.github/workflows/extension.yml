@@ -1,0 +1,53 @@
+name: Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ">3.8"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Create virtual environment
+        run: python -m venv .venv
+
+      - name: Activate virtual environment and install maturin
+        run: |
+          source .venv/bin/activate
+          pip install --upgrade pip
+          pip install maturin
+
+      - name: Run maturin develop
+        run: |
+          source .venv/bin/activate
+          maturin develop
+
+      - name: Install test dependencies
+        run: |
+          source .venv/bin/activate
+          pip install pytest
+
+      - name: Run Python test script
+        run: |
+          source .venv/bin/activate
+          python -m pytest
