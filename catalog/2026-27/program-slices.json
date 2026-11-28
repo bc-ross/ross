@@ -1,0 +1,664 @@
+{
+  "edition": "2026-2027",
+  "status": "reviewed-course-selection-slices",
+  "programs": [
+    {
+      "id": "accounting-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/business/accounting-minor/",
+      "fixed": [
+        "ACCT-2090",
+        "ACCT-2100",
+        "ACCT-3270",
+        "ACCT-3280",
+        "ACCT-3730"
+      ],
+      "groups": [
+        {
+          "id": "tax-or-information-systems",
+          "codes": [
+            "ACCT-3630",
+            "ACCT-3820"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Course-selection slice only. Accounting sequence and prerequisite rules remain to be normalized."
+      ]
+    },
+    {
+      "id": "entrepreneurship-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/business/entrepreneurship-minor/",
+      "fixed": [
+        "ENTR-2100",
+        "ENTR-3100",
+        "ENTR-3110",
+        "ENTR-3120",
+        "ENTR-4100",
+        "ENTR-4900"
+      ],
+      "groups": [],
+      "notes": [
+        "Catalog minimum minor GPA 2.0; grades are not collected by this planner."
+      ]
+    },
+    {
+      "id": "sales-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/business/sales-minor/",
+      "fixed": [
+        "MKTG-2100",
+        "SALE-3250",
+        "SALE-3260",
+        "SALE-4250",
+        "SALE-4260",
+        "SALE-4290"
+      ],
+      "groups": [],
+      "notes": []
+    },
+    {
+      "id": "astronomy-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/physics-astronomy/astronomy-minor/",
+      "fixed": [
+        "ASTR-1300",
+        "ASTR-1400",
+        "ASTR-3000",
+        "PHYS-2100",
+        "PHYS-2101",
+        "PHYS-2110",
+        "PHYS-2111"
+      ],
+      "groups": [
+        {
+          "id": "advanced-astronomy",
+          "codes": [
+            "ASTR-4100",
+            "ASTR-4200",
+            "ASTR-4300"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "classics-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/classics/classics-minor/",
+      "fixed": [
+        "LATN-1010",
+        "LATN-1030",
+        "GREK-1010",
+        "GREK-1030"
+      ],
+      "groups": [
+        {
+          "id": "upper-languages",
+          "codes": [],
+          "prefixes": [
+            "LATN",
+            "GREK"
+          ],
+          "minimum_credits": 9,
+          "minimum_courses": 1,
+          "minimum_number": 3000,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Placement permits upper-division entry with chair approval; no automatic waiver of listed courses is inferred."
+      ]
+    },
+    {
+      "id": "latin-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/classics/latin-minor/",
+      "fixed": [
+        "LATN-1010",
+        "LATN-1030"
+      ],
+      "groups": [
+        {
+          "id": "upper-latin",
+          "codes": [],
+          "prefixes": [
+            "LATN"
+          ],
+          "minimum_credits": 15,
+          "minimum_courses": 1,
+          "minimum_number": 3000,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Placement permits upper-division entry with chair approval; no automatic waiver of listed courses is inferred."
+      ]
+    },
+    {
+      "id": "criminology-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/sociology-criminology/criminology-minor/",
+      "fixed": [
+        "CRIM-1000",
+        "CRIM-3100"
+      ],
+      "groups": [
+        {
+          "id": "additional",
+          "codes": [],
+          "prefixes": [
+            "CRIM"
+          ],
+          "minimum_credits": 12,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Minimum course grade C-minus; residency deferred."
+      ]
+    },
+    {
+      "id": "sociology-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/sociology-criminology/sociology-minor/",
+      "fixed": [
+        "SOCI-1000",
+        "SOCI-3105"
+      ],
+      "groups": [
+        {
+          "id": "additional",
+          "codes": [],
+          "prefixes": [
+            "SOCI"
+          ],
+          "minimum_credits": 12,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Minimum course grade C-minus, minor GPA 2.0; residency deferred."
+      ]
+    },
+    {
+      "id": "economics-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/economics/economics-minor/",
+      "fixed": [
+        "ECON-2090",
+        "ECON-2100",
+        "ECON-3100"
+      ],
+      "groups": [
+        {
+          "id": "intermediate-choice",
+          "codes": [
+            "ECON-3090",
+            "ECON-3060"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        },
+        {
+          "id": "additional-upper",
+          "codes": [],
+          "prefixes": [
+            "ECON"
+          ],
+          "minimum_credits": 6,
+          "minimum_courses": 2,
+          "minimum_number": 3000,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "MATH-1220 recommended, not required. Residency deferred. Unselected intermediate option may count as an additional elective."
+      ]
+    },
+    {
+      "id": "psychology-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/psychological-sciences/psychology-minor/",
+      "fixed": [
+        "PSYC-1000"
+      ],
+      "groups": [
+        {
+          "id": "additional",
+          "codes": [],
+          "prefixes": [
+            "PSYC"
+          ],
+          "minimum_credits": 15,
+          "minimum_courses": 5,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Residency deferred."
+      ]
+    },
+    {
+      "id": "political-science-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/political-science/political-science-minor/",
+      "fixed": [
+        "POLS-1100",
+        "POLS-1800"
+      ],
+      "groups": [
+        {
+          "id": "additional",
+          "codes": [],
+          "prefixes": [
+            "POLS"
+          ],
+          "minimum_credits": 12,
+          "minimum_courses": 4,
+          "minimum_number": 0,
+          "minimum_upper_credits": 9,
+          "course_credits": 3
+        }
+      ],
+      "notes": [
+        "Four additional 3-credit courses, at least three upper-division. Minimum grade C-minus and minor GPA 2.0; residency deferred."
+      ]
+    },
+    {
+      "id": "theology-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/theology/theology-minor/",
+      "fixed": [
+        "THEO-1100",
+        "THEO-2000"
+      ],
+      "groups": [
+        {
+          "id": "biblical-studies",
+          "codes": [
+            "THEO-2100",
+            "THEO-3100",
+            "THEO-3110",
+            "THEO-2150",
+            "THEO-3150",
+            "THEO-3160"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        },
+        {
+          "id": "additional",
+          "codes": [],
+          "prefixes": [
+            "THEO"
+          ],
+          "minimum_credits": 9,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null,
+          "excluded_codes": [
+            "THEO-2010"
+          ]
+        }
+      ],
+      "notes": [
+        "THEO-2010 explicitly excluded from elective pool. Residency deferred."
+      ]
+    },
+    {
+      "id": "philosophy-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/philosophy/philosophy-minor/",
+      "fixed": [
+        "PHIL-2010"
+      ],
+      "groups": [
+        {
+          "id": "nature",
+          "codes": [
+            "PHIL-2310",
+            "PHIL-2100"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        },
+        {
+          "id": "additional",
+          "codes": [],
+          "prefixes": [
+            "PHIL"
+          ],
+          "minimum_credits": 12,
+          "minimum_courses": 4,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": 3
+        }
+      ],
+      "notes": [
+        "Source explicitly allows PHIL-2100 instead of PHIL-2310. Residency deferred."
+      ]
+    },
+    {
+      "id": "journalism-mass-communications-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/journalism-mass-communications/journalism-mass-communications-minor/",
+      "fixed": [
+        "MCOM-1100",
+        "MCOM-2000",
+        "JOUR-2620"
+      ],
+      "groups": [
+        {
+          "id": "design-choice",
+          "codes": [
+            "MCOM-1500",
+            "MCOM-1610"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        },
+        {
+          "id": "additional",
+          "codes": [],
+          "prefixes": [
+            "JOUR",
+            "MCOM"
+          ],
+          "minimum_credits": 6,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Minimum course grade C-minus and GPA 2.0. All courses from Journalism and Mass Communications curriculum."
+      ]
+    },
+    {
+      "id": "physics-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/physics-astronomy/physics-minor/",
+      "fixed": [
+        "PHYS-2100",
+        "PHYS-2101",
+        "PHYS-2110",
+        "PHYS-2111",
+        "PHYS-3200",
+        "PHYS-3201",
+        "PHYS-3210",
+        "PHYS-3211"
+      ],
+      "groups": [
+        {
+          "id": "additional-lectures",
+          "codes": [
+            "PHYS-3400",
+            "PHYS-3500",
+            "PHYS-4100",
+            "PHYS-4110",
+            "PHYS-4200",
+            "PHYS-4300",
+            "PHYS-4400",
+            "PHYS-4457",
+            "PHYS-4600",
+            "PHYS-4610",
+            "PHYS-4620",
+            "PHYS-4700",
+            "PHYS-4800"
+          ],
+          "prefixes": [],
+          "minimum_credits": 6,
+          "minimum_courses": 2,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Owner: PHYS main lectures only; no research or standalone labs. ASTR eligibility deferred D7. Lecture courses are identified from saved descriptions, including Electronics with integrated experimental work and teaching methods explicitly described as lecture."
+      ]
+    },
+    {
+      "id": "french-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/world-languages-cultures/french-minor/",
+      "fixed": [
+        "FREN-1000",
+        "FREN-1020",
+        "FREN-2010"
+      ],
+      "groups": [
+        {
+          "id": "additional-upper",
+          "codes": [],
+          "prefixes": [
+            "FREN"
+          ],
+          "minimum_credits": 12,
+          "minimum_courses": 1,
+          "minimum_number": 3000,
+          "minimum_upper_credits": 12,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Conflicting campus/study-abroad residency wording retained in source; residency deferred."
+      ]
+    },
+    {
+      "id": "spanish-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/world-languages-cultures/spanish-minor/",
+      "fixed": [
+        "SPAN-1000",
+        "SPAN-1020",
+        "SPAN-2010",
+        "SPAN-3040"
+      ],
+      "groups": [
+        {
+          "id": "additional-upper",
+          "codes": [],
+          "prefixes": [
+            "SPAN"
+          ],
+          "minimum_credits": 12,
+          "minimum_courses": 1,
+          "minimum_number": 3000,
+          "minimum_upper_credits": 12,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Conflicting campus/study-abroad residency wording retained in source; residency deferred."
+      ]
+    },
+    {
+      "id": "economics-politics-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/economics/economics-politics-minor/",
+      "fixed": [
+        "POLS-1100",
+        "POLS-1800",
+        "ECON-2090",
+        "ECON-2100",
+        "ECON-3140"
+      ],
+      "groups": [
+        {
+          "id": "international-or-comparative",
+          "codes": [
+            "POLS-4010",
+            "POLS-3000"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Catalog title: Political Economy Minor. Stable ID follows catalog URL."
+      ]
+    },
+    {
+      "id": "history-minor",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/history/history-minor/",
+      "fixed": [
+        "HIST-2000"
+      ],
+      "groups": [
+        {
+          "id": "ancient-medieval",
+          "codes": [
+            "HIST-3140",
+            "HIST-3141",
+            "HIST-3520",
+            "HIST-3521",
+            "HIST-3522",
+            "HIST-3540",
+            "HIST-3541",
+            "HIST-3542",
+            "HIST-3543",
+            "HIST-3544",
+            "HIST-3720"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        },
+        {
+          "id": "modern-europe",
+          "codes": [
+            "HIST-3660",
+            "HIST-3661",
+            "HIST-3680",
+            "HIST-3681",
+            "HIST-3682",
+            "HIST-3684",
+            "HIST-3685",
+            "HIST-3686",
+            "HIST-3687"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        },
+        {
+          "id": "united-states",
+          "codes": [
+            "HIST-3100",
+            "HIST-3300",
+            "HIST-3301",
+            "HIST-3302",
+            "HIST-3360",
+            "HIST-3380",
+            "HIST-3381",
+            "HIST-3382",
+            "HIST-3383",
+            "HIST-3384",
+            "HIST-3385"
+          ],
+          "prefixes": [],
+          "minimum_credits": 0,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        },
+        {
+          "id": "additional",
+          "codes": [],
+          "prefixes": [
+            "HIST"
+          ],
+          "minimum_credits": 6,
+          "minimum_courses": 1,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "Introductory surveys are examples, not the exclusive elective pool. Eligible unused distribution options may count as additional electives."
+      ]
+    },
+    {
+      "id": "economics-ba",
+      "source_url": "https://coursecatalog.benedictine.edu/courses-instruction/economics/economics-ba/",
+      "fixed": [
+        "ACCT-2090",
+        "ECON-2090",
+        "ECON-2100",
+        "ECON-3090",
+        "ECON-3100",
+        "ECON-3140",
+        "ECON-4130",
+        "ECON-4140",
+        "ECON-COMP",
+        "MATH-1220"
+      ],
+      "groups": [
+        {
+          "id": "additional",
+          "codes": [
+            "ECON-3060",
+            "ECON-3120",
+            "ECON-3150",
+            "ECON-3200",
+            "ECON-3260",
+            "ECON-3980",
+            "ECON-4000",
+            "ECON-4010",
+            "ECON-4030",
+            "ECON-4160",
+            "ECON-4990"
+          ],
+          "prefixes": [],
+          "minimum_credits": 9,
+          "minimum_courses": 3,
+          "minimum_number": 0,
+          "minimum_upper_credits": 0,
+          "course_credits": null
+        }
+      ],
+      "notes": [
+        "MATH-1220 is four credits in both the program table and reviewed course definition; use actual course credits. Graduate-school mathematics recommendations are optional. Minimum C in introductory/intermediate courses is a grade note, not verified. Residency deferred."
+      ]
+    }
+  ]
+}

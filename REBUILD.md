@@ -6,6 +6,8 @@ This file is the entry point for the [rebuild research folder](./rebuild/). Impl
 
 | Document | Contents |
 | --- | --- |
+| [Current implementation and conversation handoff](./rebuild/handoff-2026-11-28.md) | Reconciled November 28 checkpoint: confirmed rules, program coverage, open questions, tests, limitations, and next work |
+| [Additional program batches](./rebuild/programs/additional-minors.md) | Twenty declarative program profiles, reviewed pools, exclusions, and remaining questions |
 | [Confirmed decisions and scope](./rebuild/decisions.md) | Owner-confirmed academic/planning rules, scope, latest corrections |
 | [Questions and explicit deferrals](./rebuild/questions.md) | Single authoritative deferred-question section, active questions, resolved-question history |
 | [General education](./rebuild/general-education.md) | Full/reduced pathways, overlap rules, category eligibility inventories |
@@ -33,4 +35,4 @@ This file is the entry point for the [rebuild research folder](./rebuild/). Impl
 
 Confirmed rules have their authoritative home in the decisions document. Research examples may restate them for context and link back. Original unresolved/status wording is preserved as history where later confirmations supersede it; it must not override the latest decisions.
 
-Explicit deferrals are residency, distinction programs, Summer, follow-up on provisionally eligible internship/review/research electives, CLEP/other non-AP exam-equivalency expansion, and the AP-conversion/Transferology extension. Provisional use of the internship/review/research group remains allowed while its follow-up is outstanding. Graduate programs are excluded. Other questions remain open rather than automatically deferred.
+Explicit deferrals are D1 residency, D2 distinction programs, D3 Summer, D4 follow-up on provisionally eligible internship/review/research electives, D5 CLEP/other non-AP exam-equivalency expansion, D6 AP-conversion/Transferology, D7 ASTR eligibility for the Physics minor, and D8 Art minor sharing interpretation. See the authoritative [deferred-question register](./rebuild/questions.md). D4 provisional eligibility and D7's owner-confirmed provisional PHYS-only scope remain usable. Graduate programs are excluded. Other unanswered questions are not automatically deferred.

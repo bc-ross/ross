@@ -4,7 +4,7 @@
 
 ## Purpose and authorization
 
-The original instruction was to understand the existing project without editing it. The owner subsequently authorized a root Markdown research document, then this split into linked research documents. Current work remains documentation and research, not a scheduler implementation or optimizer replacement. The target is a ground-up rebuild around a better data structure, eventually packaged into a single WASM webapp. Implementation language, serialized data format, framework, and optimizer are not selected merely because examples use Rust-shaped types.
+The original instruction was to understand the existing project without editing it. The owner subsequently authorized a root Markdown research document, this split into linked documents, and then implementation and testing of the rebuild. The owner explicitly permitted replacing the old app. Current work includes a Rust planning kernel, declarative JSON catalog slices, and HiGHS WASM evaluation; these are implemented prototypes, not a completed production webapp. The target remains a ground-up rebuild around a better data structure, eventually packaged into a single WASM webapp. See the [current handoff](./handoff-2026-11-28.md) for implementation status and confidence boundaries.
 
 The owner is the catalog expert and wants questions whenever interpretation is uncertain. Faculty/administration consultation is the owner's follow-up; no messages have been sent to them.
 

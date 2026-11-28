@@ -2,6 +2,26 @@
 use crate::{Problem, Requirement};
 
 pub const REVIEWED: &[&str] = &[
+    "physics-minor",
+    "french-minor",
+    "spanish-minor",
+    "economics-politics-minor",
+    "history-minor",
+    "economics-ba",
+    "accounting-minor",
+    "entrepreneurship-minor",
+    "sales-minor",
+    "astronomy-minor",
+    "classics-minor",
+    "latin-minor",
+    "criminology-minor",
+    "sociology-minor",
+    "economics-minor",
+    "psychology-minor",
+    "political-science-minor",
+    "theology-minor",
+    "philosophy-minor",
+    "journalism-mass-communications-minor",
     "mathematics-minor",
     "computer-science-minor",
     "computer-science-bs",
@@ -76,6 +96,10 @@ pub fn append(p: &mut Problem, codes: &[String], program: &str, scale: u32) -> R
         return Err("Program already attached".into());
     }
     let mut updated = p.clone();
+    if crate::program_slices::append(&mut updated, codes, program, scale)? {
+        *p = updated;
+        return Ok(());
+    }
     let mut add = |label: &str,
                    pool: &[&str],
                    count: usize,

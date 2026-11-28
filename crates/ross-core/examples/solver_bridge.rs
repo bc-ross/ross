@@ -52,6 +52,20 @@ fn fixtures() -> Vec<(String, Problem)> {
         vec![course("shared", 3)],
         vec![req("a", "a", &[0], 3), req("b", "a", &[0], 3)],
     );
+    add(
+        "two-program-electives-plus-gened",
+        vec![
+            course("required-a-elective-b", 3),
+            course("elective-a-required-b", 3),
+        ],
+        vec![
+            req("required-a", "a", &[0], 3),
+            req("elective-a", "a", &[0, 1], 3),
+            req("required-b", "b", &[1], 3),
+            req("elective-b", "b", &[0, 1], 3),
+            req("gened", "gened", &[0, 1], 3),
+        ],
+    );
     let mut dependent = course("next", 3);
     dependent.offered = vec![0];
     dependent.prerequisites = vec![0];

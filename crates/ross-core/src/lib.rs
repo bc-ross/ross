@@ -8,6 +8,7 @@ pub mod gened_pools;
 pub mod mip;
 pub mod oracle;
 pub mod policy;
+mod program_slices;
 pub mod programs;
 
 /// Exact integer credit units. The caller supplies one validated common scale.

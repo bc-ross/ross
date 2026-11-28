@@ -114,7 +114,18 @@ Examples discussed: CSCI-4790 (internship), CSCI-4900 (exam review), and PHYS-49
 - Every Special Topics enrollment is a separate course instance, even when enrollments share a catalog code. Distinct eligible enrollments may fill separate elective selections; retain topic/attempt identity instead of deduplicating by course code. Published repeat-enrollment conditions and explicit program restrictions remain applicable.
 - A selected six/eight/nine-semester horizon is the **total number of semesters at BC**, not additional future semesters and not semesters spent at a previous institution. A current BC student supplies their existing BC coursework, including freshman-year history, as part of that total. Preserve term history so completed BC terms consume the selected horizon.
 
-## Chemistry corrections confirmed by the owner (course details)
+## Art minor studio eligibility
+
+- Owner confirmed: other ART classes count as studio courses, excluding **ART-2410**, **ART-3210**, art history, seminars, art therapy, and art education courses. Preserve these exclusions explicitly rather than equating studio eligibility with the ART prefix alone.
+- This is a studio-pool decision; the separately listed required art-history choice remains required and eligible for that requirement.
+- Source sharing restriction awaiting owner discussion: the [Art minor catalog page](https://coursecatalog.benedictine.edu/courses-instruction/art-design/art-minor/) states: “At least 50% of the credit hours for the minor must come from courses that are not fulfilling a student’s major requirements.”
+
+## Physics minor additional-course scope
+
+- The two additional upper-level departmental courses currently use **PHYS main lecture courses only**. Research and standalone labs do not count toward these two selections. This does not remove the minor's explicitly required laboratory courses or change research eligibility elsewhere.
+- Whether ASTR courses qualify is explicitly deferred as D7 in the [question register](./questions.md). Do not infer permanent ASTR ineligibility from the current provisional PHYS-only scope.
+
+## Chemistry course corrections
 
 - CHEM-3511 (Biochemistry II Lab) requires prior completion of **CHEM-3500 (Biochemistry I) AND CHEM-3501 (Biochemistry I Lab)**. Retain the catalog's C-or-better requirement for both as a grade note/flag; student grades are not collected.
 - **CHEM-4980 is allowed in Chemistry BS's advanced elective pool.** The owner identified its omission as a catalog typo. Preserve the published omission as source history, not as an operative exclusion.

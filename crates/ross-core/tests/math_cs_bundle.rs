@@ -52,6 +52,76 @@ fn required(p: &mut Problem, i: usize) {
 }
 
 #[test]
+fn two_reviewed_minors_share_math_without_reusing_it_inside_either_program() {
+    // Accepted history isolates program allocation from enrollment/standing rules.
+    let codes = [
+        "MATH-1300",
+        "MATH-1350",
+        "MATH-2500",
+        "MATH-2550",
+        "MATH-3200",
+        "CSCI-1140",
+        "CSCI-2150",
+        "CSCI-3100",
+        "CSCI-3500",
+    ];
+    let mut p = problem(&codes, &(0..codes.len()).collect::<Vec<_>>());
+    let catalog = DepartmentCatalog::math_cs().unwrap();
+    for (course, code) in p.courses.iter_mut().zip(codes) {
+        let definition = catalog.courses.iter().find(|c| c.code == code).unwrap();
+        course.credits = definition.credits;
+        course.upper = code.starts_with("MATH-3") || code.starts_with("CSCI-3");
+    }
+    let metadata = codes.map(String::from);
+    for program in ["mathematics-minor", "computer-science-minor"] {
+        programs::append(&mut p, &metadata, program, 1).unwrap();
+    }
+    let allocations = p
+        .requirements
+        .iter()
+        .map(|r| {
+            if r.id.ends_with(":required-choice") {
+                vec![2]
+            } else if r.id.ends_with(":additional") {
+                vec![3, 4]
+            } else if r.id.ends_with(":electives") {
+                vec![7, 8]
+            } else {
+                vec![r.eligible[0]]
+            }
+        })
+        .collect();
+    let plan = Plan {
+        placements: vec![Placement::Completed; codes.len()],
+        allocations,
+    };
+    audit(&p, &plan).unwrap();
+    // MATH-2550 is additional math and required CS, but credits accrue only once.
+    assert_eq!(
+        plan.allocations.iter().filter(|a| a.contains(&3)).count(),
+        2
+    );
+    let earned: u32 = p.courses.iter().map(|c| c.credits).sum();
+    assert_eq!(
+        credit_warnings(&p, &plan, 128, 40, 12)
+            .unwrap()
+            .total_shortfall,
+        128 - u64::from(earned)
+    );
+    let mut invalid = plan.clone();
+    let additional = p
+        .requirements
+        .iter()
+        .position(|r| r.id.ends_with(":additional"))
+        .unwrap();
+    invalid.allocations[additional].push(2);
+    assert!(audit(&p, &invalid).is_err());
+    let before = p.requirements.len();
+    assert!(programs::append(&mut p, &metadata, "mathematics-ba", 1).is_err());
+    assert_eq!(p.requirements.len(), before);
+}
+
+#[test]
 fn all_math_cs_records_have_source_backed_credits_and_named_rules() {
     let catalog = DepartmentCatalog::math_cs().unwrap();
     assert_eq!(catalog.courses.len(), 46);

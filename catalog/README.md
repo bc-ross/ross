@@ -24,7 +24,7 @@ Both files were saved from the shared catalog browser extraction during the curr
 | Reduced transfer selection | Transfer-entry AND 60 college-earned credits; AP/IB/CLEP/placement excluded; unresolved origins remain unresolved | Integration with full accepted-award/student input model |
 | Nested course conditions | AND/OR, prerequisite timing, corequisite timing, immediately-previous term, contextual facts, scoped permission, grade notes, unresolved nodes | Normalize/review all 1,648 source descriptions; compute standing/proficiency facts from full student model |
 | Course-specific gened conditions | Explicit allocation conditions compiled and audited for planned courses | Reviewed historical fulfillment-evidence contract; do not treat missing historical evidence as automatic satisfaction |
-| Programs | Course/selection slices for Math BA/minor, CS BA/BS/minor, History BA, Chemistry BA/BS, Biochemistry BA/BS | All other program normalizations, including the combined Math/Secondary Education program; administrative/residency/other non-course rules remain separate and unimplemented |
+| Programs | 30 course-selection slices: original 10 plus 20 declarative profiles listed in the additional-program batches below | Remaining program normalizations, including combined Math/Secondary Education; administrative/residency/other non-course rules remain separate and incomplete |
 | Source contradictions | Preserved as evidence; explicit unresolved nodes refuse authoritative solving | Owner/faculty resolution of outstanding questions |
 
 `programs::append` is a course-selection slice, not certification of a complete credential audit. Source extraction and candidate eligibility must never silently enable unreviewed rules. The existing limited program allocation scopes are not a universal model of all internal overlapping requirements.
@@ -34,3 +34,9 @@ Both files were saved from the shared catalog browser extraction during the curr
 Owner has confirmed that Core courses cannot also satisfy Foundations. PHIL-2100 and PHIL-2310 are not Foundation-eligible in the saved lists, and their descriptions prohibit taking both for credit. The Core builder now installs both exclusions explicitly. PHIL-2310 can always replace PHIL-2100, including reduced geneds. No Foundation eligibility is inferred from the philosophy prefix.
 
 The reduced Philosophy substitution is resolved. Physics lab identity, program-table discrepancies, and explicit deferrals remain in the question register. AP conversion, external transfer-equivalency integration, distinction-program requirements, residency interpretation, and Summer remain deferred as recorded there.
+
+## Additional minor bundle
+
+Fourteen additional [data-backed minor profiles](./2026-27/program-slices.json) bring the total to 24 course-selection slices. See [scope and remaining questions](../rebuild/programs/additional-minors.md). Accepted-history allocation coverage does not certify future enrollment or a complete credential audit.
+
+The second batch adds Physics, History, French, Spanish, and Political Economy minors, plus Economics BA: **30 total course-selection slices**. Physics uses the owner-confirmed lecture pool; ASTR eligibility remains deferred. Economics uses the four-credit MATH-1220 definition, consistent with its program table.
