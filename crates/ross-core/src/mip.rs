@@ -41,8 +41,12 @@ fn compile_condition(
     c: &crate::conditions::Residual,
     rows: &mut Vec<String>,
     binary: &mut Vec<String>,
+    cache: &mut BTreeMap<crate::conditions::Residual, String>,
 ) -> String {
     use crate::conditions::Residual;
+    if let Some(name) = cache.get(c) {
+        return name.clone();
+    }
     let name = format!("condition_{}", binary.len());
     binary.push(name.clone());
     match c {
@@ -65,13 +69,13 @@ fn compile_condition(
             rows.push(format!("{} <= {}", upper.text(), minimum - 1));
         }
         Residual::Not(child) => {
-            let child = compile_condition(child, rows, binary);
+            let child = compile_condition(child, rows, binary, cache);
             rows.push(format!("{name} + {child} = 1"));
         }
         Residual::AtLeast { count, children } => {
             let names: Vec<_> = children
                 .iter()
-                .map(|c| compile_condition(c, rows, binary))
+                .map(|c| compile_condition(c, rows, binary, cache))
                 .collect();
             let mut lower = Expression::default();
             let mut upper = Expression::default();
@@ -97,7 +101,7 @@ fn compile_condition(
             let all = matches!(c, Residual::All(_));
             let names: Vec<_> = children
                 .iter()
-                .map(|c| compile_condition(c, rows, binary))
+                .map(|c| compile_condition(c, rows, binary, cache))
                 .collect();
             let mut sum = Expression::default();
             sum.add(name.clone(), 1);
@@ -113,6 +117,7 @@ fn compile_condition(
             ));
         }
     }
+    cache.insert(c.clone(), name.clone());
     name
 }
 
@@ -135,6 +140,7 @@ pub fn compile(
     }
     let mut binary = Vec::new();
     let mut rows = Vec::new();
+    let mut condition_cache = BTreeMap::new();
     for rule in &problem.policy.allocation_presence {
         if rule.any_of.iter().any(|&i| problem.courses[i].completed) {
             continue;
@@ -244,7 +250,7 @@ pub fn compile(
         }
         for &t in &problem.courses[rule.course].offered {
             let residual = crate::conditions::specialize(problem, &rule.condition, t)?;
-            let truth = compile_condition(&residual, &mut rows, &mut binary);
+            let truth = compile_condition(&residual, &mut rows, &mut binary, &mut condition_cache);
             rows.push(format!("{} - {truth} <= 0", x(rule.course, t)));
         }
     }
@@ -254,7 +260,7 @@ pub fn compile(
         }
         if problem.courses[rule.course].completed {
             let residual = crate::conditions::specialize(problem, &rule.condition, 0)?;
-            let truth = compile_condition(&residual, &mut rows, &mut binary);
+            let truth = compile_condition(&residual, &mut rows, &mut binary, &mut condition_cache);
             rows.push(format!(
                 "{} - {truth} <= 0",
                 a(rule.requirement, rule.course)
@@ -263,7 +269,7 @@ pub fn compile(
         }
         for &t in &problem.courses[rule.course].offered {
             let residual = crate::conditions::specialize(problem, &rule.condition, t)?;
-            let truth = compile_condition(&residual, &mut rows, &mut binary);
+            let truth = compile_condition(&residual, &mut rows, &mut binary, &mut condition_cache);
             rows.push(format!(
                 "{} + {} - {truth} <= 1",
                 a(rule.requirement, rule.course),

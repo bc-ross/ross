@@ -267,7 +267,7 @@ pub fn evaluate(p: &Problem, plan: &Plan, c: &Condition, term: usize) -> Evaluat
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Residual {
     CreditSum {
         minimum: u64,
@@ -308,10 +308,26 @@ pub fn specialize(p: &Problem, c: &Condition, term: usize) -> Result<Residual, S
                     (!prior.is_empty()).then_some((i, prior, c.credits))
                 })
                 .collect();
-            let maximum = terms
+            // Academic credits cannot exceed prior-term capacity. Exempt credits
+            // still contribute to standing and may be added above that capacity.
+            // This is a bound on the existing rule, not an enrollment restriction.
+            let (academic, exempt) =
+                terms
+                    .iter()
+                    .fold((0_u64, 0_u64), |(a, e), (i, _, credits)| {
+                        if p.courses[*i].exempt {
+                            (a, e + u64::from(*credits))
+                        } else {
+                            (a + u64::from(*credits), e)
+                        }
+                    });
+            let capacity: u64 = p
+                .academic_maxima
                 .iter()
-                .map(|(_, _, credits)| u64::from(*credits))
+                .take(term)
+                .map(|v| u64::from(*v))
                 .sum();
+            let maximum = academic.min(capacity) + exempt;
             let minimum = u64::from(*minimum) - completed;
             Ok(if maximum < minimum {
                 Residual::Constant(false)

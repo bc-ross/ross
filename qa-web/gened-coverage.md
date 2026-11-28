@@ -4,6 +4,8 @@ Core/geneds are enabled by default in the browser QA workbench. This supersedes 
 
 ## Executable coverage
 
+- Accepted 1000P/1020P placement records fulfill the matching Core language level with zero earned credits. 1000P plus regular 1020 is valid; languages remain separate. Awards are incoming-only, never auto-planned or auto-seeded. Native-language input now controls explicit French/Spanish enrollment prohibitions. Automatic ESL proficiency fulfillment still requires separate review; native-language input alone does not establish it.
+
 - Core: composition, introductory Theology, Wellness (with the Nursing-only substitute), Philosophy (2100 or 2310), and Fitness in both pathways. Full language requires second-semester proficiency; reduced language is an alternative to GP and requires first semester only.
 - Full Foundations and Skills/Perspectives use the reviewed category pools. One Foundation per course, up to three Skills/Perspectives per course, two WC course fulfillments, and Core/Foundation exclusion remain simultaneous allocation constraints. Sharing with program requirements remains allowed.
 - Full NW requires at least seven credits, two course prefixes, and one integrated/separate lab. Reduced NW uses one eligible course and no general lab/prefix requirement.

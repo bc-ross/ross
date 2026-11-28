@@ -34,6 +34,33 @@ fn values(x: f64, a: f64) -> BTreeMap<String, f64> {
 }
 
 #[test]
+fn identical_conditions_share_truth_variables_across_courses() {
+    let mut p = problem();
+    p.courses.push(p.courses[0].clone());
+    p.courses[1].id = "other".into();
+    for course in 0..2 {
+        p.policy.enrollment_rules.push(conditions::EnrollmentRule {
+            course,
+            condition: conditions::Condition::Permission {
+                id: "same-approval".into(),
+                authority: "chair".into(),
+                reason: "approval".into(),
+            },
+        });
+    }
+    p.policy.allow_assumed_permission = true;
+    let lp = mip::compile(&p, &[], Objective::Credits, None, None).unwrap();
+    let binaries = lp.split("Binary\n").nth(1).unwrap();
+    assert_eq!(
+        binaries
+            .lines()
+            .filter(|line| line.trim().starts_with("condition_"))
+            .count(),
+        1
+    );
+}
+
+#[test]
 fn decoder_rejects_missing_fractional_and_nonfinite_values() {
     let p = problem();
     assert!(mip::decode(&p, &BTreeMap::new()).is_err());

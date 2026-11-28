@@ -27,6 +27,9 @@ fn records() -> &'static BTreeMap<String, Value> {
 pub(super) fn record(code: &str) -> Option<&'static Value> {
     records().get(code)
 }
+pub(super) fn prerequisite_equivalent(code: &str) -> Option<&'static str> {
+    record(code)?.get("prerequisite_equivalent_to")?.as_str()
+}
 pub(super) fn verification_flags(codes: &[String], plan: &Plan) -> Vec<String> {
     codes
         .iter()
@@ -220,11 +223,33 @@ pub(super) fn apply(
     let mut report = BTreeMap::new();
     let selected: Vec<String> =
         serde_json::from_value(input["programs"].clone()).map_err(|e| e.to_string())?;
-    let by_code: BTreeMap<&str, Vec<usize>> = codes
+    let mut by_code: BTreeMap<&str, Vec<usize>> = codes
         .iter()
         .enumerate()
         .map(|(i, c)| (c.as_str(), vec![i]))
         .collect();
+    for (i, code) in codes.iter().enumerate() {
+        if p.courses[i].completed
+            && let Some(base) = prerequisite_equivalent(code)
+        {
+            by_code.entry(base).or_default().push(i);
+        }
+    }
+    if let Some(languages) = input.get("nativeLanguages") {
+        let languages: Vec<String> =
+            serde_json::from_value(languages.clone()).map_err(|e| e.to_string())?;
+        for language in ["french", "spanish", "english"] {
+            p.policy.facts.insert(
+                format!("native:{language}"),
+                vec![
+                    languages
+                        .iter()
+                        .any(|value| value.trim().eq_ignore_ascii_case(language));
+                    p.academic_maxima.len()
+                ],
+            );
+        }
+    }
     let mut application = ApplicationReport::default();
     for (i, code) in codes.iter().enumerate() {
         if let Some(excludes) = records().get(code).and_then(|r| {
@@ -235,6 +260,9 @@ pub(super) fn apply(
             for other in excludes.iter().filter_map(Value::as_str) {
                 if let Some(indices) = by_code.get(catalog::canonical_course_code(other).as_str()) {
                     for &j in indices {
+                        if codes[j] != catalog::canonical_course_code(other) {
+                            continue;
+                        }
                         if !p
                             .policy
                             .credit_exclusions
@@ -269,7 +297,16 @@ pub(super) fn apply(
             &mut value,
             input["transferredFromCollege"].as_bool().unwrap_or(false),
         )?;
-        exclude_references(&mut value, excluded);
+        let effective_exclusions: BTreeSet<_> = excluded
+            .iter()
+            .filter(|base| {
+                !codes.iter().enumerate().any(|(j, code)| {
+                    p.courses[j].completed && prerequisite_equivalent(code) == Some(base.as_str())
+                })
+            })
+            .cloned()
+            .collect();
+        exclude_references(&mut value, &effective_exclusions);
         let mut refs = BTreeSet::new();
         references(&value, false, &mut refs);
         if refs.iter().any(|c| !by_code.contains_key(c.as_str())) {
@@ -304,7 +341,9 @@ pub(super) fn apply(
                     .facts
                     .insert(id.clone(), vec![active; p.academic_maxima.len()]);
             }
-            if let Some(value) = input["facts"][&id].as_bool() {
+            if !id.starts_with("native:")
+                && let Some(value) = input["facts"][&id].as_bool()
+            {
                 p.policy
                     .facts
                     .insert(id, vec![value; p.academic_maxima.len()]);

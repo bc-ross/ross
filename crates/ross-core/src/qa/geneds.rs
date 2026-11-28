@@ -71,12 +71,19 @@ pub(super) fn append(
             count: 1,
             children: pool
                 .iter()
-                .filter_map(|code| {
-                    index(code).map(|i| Condition::Course {
-                        index: i,
-                        timing,
-                        minimum_grade: None,
-                    })
+                .flat_map(|code| {
+                    codes
+                        .iter()
+                        .enumerate()
+                        .filter(move |(_, candidate)| {
+                            candidate.as_str() == *code
+                                || super::rules::prerequisite_equivalent(candidate) == Some(*code)
+                        })
+                        .map(|(i, _)| Condition::Course {
+                            index: i,
+                            timing,
+                            minimum_grade: None,
+                        })
                 })
                 .collect(),
         }
@@ -99,12 +106,7 @@ pub(super) fn append(
         }
     }
     for (code, dependency, timing, minimum_grade) in [
-        (
-            "CHEM-1210",
-            "CHEM-1201",
-            Timing::Prior,
-            Some("C or better; the source's other prerequisite reference remains unresolved"),
-        ),
+        ("CHEM-1210", "CHEM-1201", Timing::Prior, Some("C")),
         ("PHYS-2100", "MATH-1300", Timing::PriorOrSame, None),
         ("PHYS-2110", "PHYS-2100", Timing::Prior, None),
         ("PSYC-4050", "PSYC-2010", Timing::Prior, None),
@@ -133,7 +135,13 @@ pub(super) fn append(
         ["LATN-1000", "LATN-1010"],
         ["LATN-1020", "LATN-1030"],
     ] {
-        if let (Some(a), Some(b)) = (index(pair[0]), index(pair[1])) {
+        if let (Some(a), Some(b)) = (index(pair[0]), index(pair[1]))
+            && !p
+                .policy
+                .credit_exclusions
+                .iter()
+                .any(|&(left, right)| (left == a && right == b) || (left == b && right == a))
+        {
             p.policy.credit_exclusions.push((a, b));
         }
     }
@@ -141,11 +149,14 @@ pub(super) fn append(
     let languages: Vec<_> = codes
         .iter()
         .enumerate()
-        .filter(|(_, c)| language_codes().contains(&c.as_str()))
+        .filter(|(_, c)| {
+            language_codes().contains(&c.as_str())
+                || super::rules::record(c).is_some_and(|r| !r["core_language"].is_null())
+        })
         .map(|(i, c)| LanguageCourse {
             course: i,
             language: c.split_once('-').unwrap().0.into(),
-            level: if c.ends_with("1000") || c.ends_with("1010") {
+            level: if c.trim_end_matches('P').ends_with("1000") || c.ends_with("1010") {
                 LanguageLevel::FirstSemester
             } else {
                 LanguageLevel::SecondSemester

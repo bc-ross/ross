@@ -49,7 +49,7 @@ fn uncertain_course_prose_is_preserved_as_unresolved_evidence() {
             .iter()
             .filter(|c| c["scope"] == "undergraduate")
             .count(),
-        1551
+        1561
     );
     assert!(
         !courses

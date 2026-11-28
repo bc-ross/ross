@@ -32,6 +32,8 @@ Implementation/review workflow: collect department questions and confirmations i
 
 ## Decisions confirmed by the project owner
 
+Language placement clarification: accepted 1000P/1020P records carry zero credits, substitute for corresponding 1000/1020 prerequisites and fulfill the corresponding Core language level. 1000P followed by ordinary 1020 suffices for the sequence. Supply them only when the student reports already receiving placement. Automatic future placement exam handling is a later extension. Collect native languages through a multiselect at the start and use them for explicit native-speaker restrictions; do not infer an ESL waiver from native-language data alone.
+
 These decisions supersede earlier tentative discussion. They must remain distinguishable from statements found on the website.
 
 | Topic | Confirmed rule |
@@ -187,3 +189,8 @@ ACCT-4200 provisionally requires senior standing for all eligible Accounting maj
 - BIOL-3345 requires BIOL-1121 in place of the published BIOL-2212 typo. Minimum C applies only to CHEM-1210, not the Biology prerequisites (subsequent owner clarification).
 - Keep every confusing catalog instance marked for later internal review, including wording whose operative interpretation the owner has resolved. The course coverage register retains unresolved clauses; the supplementary internal review register flags multi-course minimum-grade scope candidates without inventing their interpretation.
 - Remove ARCH-3100 and ARCH-3101 entirely: owner identifies both as retired, unavailable relics. ARCH-3101 was already absent from the saved inventory; ARCH-3100 has been removed from both the normalized inventory and saved extraction.
+
+
+## General solver improvements only (owner, 2026-11-28)
+
+The owner explicitly requires general solver architecture and formulation improvements informed by concrete test cases. Do not add program-combination-specific solver branches, hardcoded schedules, or case-specific workarounds. Academic differences must come from the documented catalog/owner rules. Performance benefits may vary across cases; do not claim a universal speedup from one benchmark.

@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import loadHighs from 'highs';
+import {solveSchedule} from './solve.mjs';
 
 const {instance:{exports:core}}=await WebAssembly.instantiate(await readFile(new URL('../target/wasm32-unknown-unknown/debug/ross_rebuild_core.wasm',import.meta.url)),{});
 const highs=await loadHighs();
@@ -9,6 +10,11 @@ function call(input){const bytes=new TextEncoder().encode(JSON.stringify(input))
 const data=call({op:'catalog'});
 const codes=['ACCT-2090','ACCT-2100','ACCT-3270','ACCT-3280','ACCT-3630','ACCT-3730','ACCT-3820','ACCT-4200','ECON-2100','FINC-3100','FINC-4100','FINC-4650','FINC-4900','FINC-4910','FINC-4950'];
 const fixture=()=>({includeGeneds:false,includeCourseRules:false,programs:['accounting-minor','finance-minor'],maxima:Array(8).fill(18),courses:codes.map(code=>({code,credits:data.courses.find(c=>c.code===code).credits}))});
+test('browser orchestration solves and audits actual Rust WASM and HiGHS results',()=>{
+  const result=solveSchedule(fixture(),call,highs);
+  assert.equal(result.proven,true);assert.equal(result.credits,36);
+  assert.ok(result.peak<=18);assert.ok(result.allocations.length>0);
+});
 function solve(input,stages=['credits','peak','deviation']){let credits,peak,solution;for(const stage of stages){const {lp}=call({...input,stage,credits,peak});solution=highs.solve(lp,{output_flag:false,time_limit:20,mip_rel_gap:0,mip_abs_gap:0});assert.equal(solution.Status,'Optimal');if(stage==='credits')credits=Math.round(solution.ObjectiveValue);if(stage==='peak')peak=Math.round(solution.ObjectiveValue);}const values=Object.fromEntries(Object.entries(solution.Columns).map(([k,v])=>[k,v.Primal]));return {credits,audit:call({...input,op:'audit',values}),values};}
 
 test('real WASM ABI solves two programs and audits sharing',()=>{const {credits,audit}=solve(fixture());assert.equal(credits,36);const i=codes.indexOf('ACCT-2090');assert.equal(audit.allocations.filter(r=>r.courses.includes(i)).length,2);});
@@ -19,6 +25,11 @@ test('explicit prerequisites are prior only in WASM boundary',()=>{const input=f
 test('same subject declarations and absent dependencies fail before solve',()=>{const input=fixture();input.programs=['accounting-ba','accounting-minor'];assert.throws(()=>call(input));const missing=fixture();missing.courses[0].prerequisites=['NOT-A-COURSE'];assert.throws(()=>call(missing),/Missing dependency/);});
 
 function genedFixture(){const input=fixture();input.includeGeneds=true;input.courses=data.courses.filter(c=>c.genedCandidate||codes.includes(c.code)).map(c=>({code:c.code,credits:c.credits}));return input;}
+
+test('full candidate universe combines course and gened exclusions without duplicate rules',()=>{
+  const input=genedFixture();input.includeCourseRules=true;input.nativeLanguages=['english'];
+  assert.doesNotThrow(()=>call({...input,op:'inspect'}));
+});
 
 test('catalog prerequisites expand recursively but accepted history is not re-enrolled',()=>{
   const input={op:'inspect',includeGeneds:false,includeCourseRules:true,programs:['accounting-minor'],maxima:[18,18,18,18],courses:[{code:'ASTR-3000',credits:3}]};
@@ -86,6 +97,38 @@ test('Business math credit exclusion rejects incompatible accepted history',()=>
   input.courses=input.courses.map(c=>({...c,completed:true}));
   input.courses.push({code:'BUSI-1650',credits:3,completed:true},{code:'MATH-1040',credits:3,completed:true});
   assert.equal(highs.solve(call(input).lp,{output_flag:false,time_limit:10}).Status,'Infeasible');
+});
+
+test('Greek and Latin duplicate-credit exclusions apply without geneds',()=>{
+  for(const pair of [['GREK-1000','GREK-1010'],['GREK-1020','GREK-1030'],['LATN-1000','LATN-1010'],['LATN-1020','LATN-1030']]){
+    const input=fixture();input.includeCourseRules=true;
+    input.courses=input.courses.map(c=>({...c,completed:true}));
+    input.courses.push(...pair.map(code=>({code,credits:data.courses.find(c=>c.code===code).credits,completed:true})));
+    assert.equal(highs.solve(call(input).lp,{output_flag:false,time_limit:10}).Status,'Infeasible',pair.join(' / '));
+    input.courses.pop();assert.equal(solve(input,['credits']).credits,0);
+  }
+});
+
+test('placement awards are accepted-only zero-credit prerequisite evidence',()=>{
+  const input=fixture();input.includeCourseRules=true;input.nativeLanguages=['english'];input.maxima=[100];
+  input.courses=input.courses.map(c=>({...c,completed:true}));
+  input.courses.push({code:'FREN-1000P',credits:0,completed:true,source:'placement'},{code:'FREN-1020',credits:4,term:0});
+  assert.equal(solve(input,['credits']).credits,4);
+  const excluded={...input,excludedCodes:['FREN-1000']};
+  assert.equal(solve(excluded,['credits']).credits,4,'Excluding an ordinary class must not exclude already-earned placement');
+  assert.throws(()=>call({...input,courses:input.courses.map(c=>c.code==='FREN-1000P'?{...c,completed:false}:c)}),/accepted zero-credit placement only/);
+  assert.throws(()=>call({...input,courses:input.courses.map(c=>c.code==='FREN-1000P'?{...c,credits:4}:c)}),/accepted zero-credit placement only/);
+  assert.equal(highs.solve(call({...input,nativeLanguages:['english','french']}).lp,{output_flag:false,time_limit:10}).Status,'Infeasible');
+});
+
+test('zero-credit placement fulfills Core, including 1000P plus ordinary 1020',()=>{
+  const input=fixture();input.includeCourseRules=true;input.includeGeneds=true;input.nativeLanguages=['english'];input.maxima=[100];
+  const keep=new Set([...codes,'ENGL-1010','THEO-1100','EXSC-1115','EXSC-1100','PHIL-2100','ENGL-1020','ENGL-1550','THEO-2000','THEO-2100','PHIL-3250','PHIL-2550','HIST-1100','HIST-1101','MATH-1020','ASTR-1300','NASC-2300','BUSI-2230']);
+  input.courses=data.courses.filter(c=>keep.has(c.code)).map(c=>({code:c.code,credits:c.credits,completed:true,source:'bc'}));
+  input.courses.push({code:'FREN-1020P',credits:0,completed:true,source:'placement'});
+  assert.equal(solve(input,['credits']).credits,0);
+  input.courses.pop();input.courses.push({code:'FREN-1000P',credits:0,completed:true,source:'placement'},{code:'FREN-1020',credits:4,term:0});
+  assert.equal(solve(input,['credits']).credits,4);
 });
 
 test('English one-from prerequisite needs one prior option, not all six',()=>{

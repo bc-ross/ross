@@ -50,7 +50,7 @@ pub fn request(input: Value) -> Result<Value, String> {
                 }
                 let gened = ["AE","F","HI","MR","PI","NW","PC","GP","OC","SM","VC","WP","WC"].iter().any(|category| crate::gened_pools::pool(category).is_some_and(|pool|pool.contains(&code.as_str())));
                 let core = code.starts_with("EXSC-") || code.starts_with("MILS-") || ["ENGL-1000","ENGL-1010","THEO-1100","PHIL-2100","PHIL-2310"].contains(&code.as_str()) || geneds::language_codes().contains(&code.as_str());
-                Some(json!({"code":code,"credits":credits,"title":row["title"],"genedCandidate":gened||core}))
+                Some(json!({"code":code,"credits":credits,"title":row["title"],"genedCandidate":gened||core,"incomingOnly":row["incoming_only"].as_bool().unwrap_or(false)}))
             })
             .collect();
         return Ok(
@@ -59,6 +59,24 @@ pub fn request(input: Value) -> Result<Value, String> {
     }
     let mut inputs: Vec<InputCourse> =
         serde_json::from_value(input["courses"].clone()).map_err(|e| e.to_string())?;
+    for course in &mut inputs {
+        if rules::record(&course.code).is_some_and(|r| r["incoming_only"] == true) {
+            if !course.completed || course.credits != 0 || course.term.is_some() {
+                return Err(format!(
+                    "{} is accepted zero-credit placement only, not future enrollment",
+                    course.code
+                ));
+            }
+            if course
+                .source
+                .as_deref()
+                .is_some_and(|s| s != "placement" && s != "unknown")
+            {
+                return Err("Placement records must use the placement source".into());
+            }
+            course.source = Some("placement".into());
+        }
+    }
     let excluded_codes: BTreeSet<String> = serde_json::from_value::<Vec<String>>(
         input.get("excludedCodes").cloned().unwrap_or(json!([])),
     )
@@ -88,7 +106,12 @@ pub fn request(input: Value) -> Result<Value, String> {
             .map(|r| {
                 codes
                     .iter()
-                    .position(|c| *c == catalog::canonical_course_code(r))
+                    .position(|c| rules::prerequisite_equivalent(c) == Some(r.as_str()))
+                    .or_else(|| {
+                        codes
+                            .iter()
+                            .position(|c| *c == catalog::canonical_course_code(r))
+                    })
                     .ok_or_else(|| format!("Missing dependency candidate: {r}"))
             })
             .collect()

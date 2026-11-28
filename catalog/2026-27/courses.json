@@ -20918,17 +20918,18 @@
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
       "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Field experiences at the primary and secondary levels are required."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/forl/",
       "source_text": "FORL-4457  Methods of Teaching Foreign Languages  (2 credits)  (Discretion of Department)  This course acquaints the student with techniques, methodologies, and technologies for instruction and assessment of foreign language, and provides the student with knowledge of theories of second-language acquisition, experience in lesson planning, and assessment preparation and administration. Field experiences at the primary and secondary levels are required.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "non_enrollment_notes": [
+        "Field experiences at the primary and secondary levels are required."
+      ],
+      "review_notes": [
+        "Required field experiences are coursework, not prior enrollment qualifications; Secondary Education program implementation remains deferred."
+      ]
     },
     {
       "code": "FORL-COMP",
@@ -20954,18 +20955,20 @@
       "credit_source_text": "(4 credits)",
       "offering_source_text": "(Fall Semester)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Native speakers of French may not take this course and may not transfer in CLEP or other exam-based waivers.(C)"
+      "enrollment_condition": {
+        "kind": "not",
+        "child": {
+          "kind": "fact",
+          "id": "native:french"
         }
-      ],
+      },
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/fren/",
       "source_text": "FREN-1000  Beginning French  (4 credits)  (Fall Semester)  This course is intended for students with little or no previous knowledge of French. It is a hybrid course that meets three days a week and has a substantial component of reading, writing, and practice online. This course is designed to develop a basic ability to communicate with French-speaking people and to understand and appreciate their cultures. Emphasis is on basic authentic functional communication in the target language and development of the student's ability to read, write, and speak the language and to gain a basic understanding of the spoken language.  Native speakers of French may not take this course and may not transfer in CLEP or other exam-based waivers.(C)",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "native_speaker_exclusion": "french"
     },
     {
       "code": "FREN-1020",
@@ -20976,17 +20979,25 @@
       "offering_source_text": "(Spring Semester)",
       "geneds": [],
       "enrollment_condition": {
-        "kind": "course",
-        "code": "FREN-1000",
-        "timing": "prior",
-        "minimum_grade": null
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "FREN-1000",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "not",
+            "child": {
+              "kind": "fact",
+              "id": "native:french"
+            }
+          }
+        ]
       },
       "condition_status": "needs-review",
       "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Native speakers of French may not take this course."
-        },
         {
           "type": "prose_condition",
           "source_text": "Students may not transfer in CLEP or other exam-based waivers."
@@ -21000,7 +21011,8 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/fren/",
       "source_text": "FREN-1020  Second Semester French  (4 credits)  (Spring Semester)  This hybrid course is a continuation and completion of the program described for FREN-1000. At the end of this course the student should achieve a novice-high or intermediate-low level of proficiency according to ACTFL guidelines. Native speakers of French may not take this course. Students may not transfer in CLEP or other exam-based waivers. (C)Prerequisite(s):  FREN-1000.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "native_speaker_exclusion": "french"
     },
     {
       "code": "FREN-2010",
@@ -21010,18 +21022,26 @@
       "credit_source_text": "(4 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "FREN-1020 or placement exam."
-        },
-        {
-          "type": "prose_condition",
-          "source_text": "Native speakers of French may not take this course."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "not",
+            "child": {
+              "kind": "fact",
+              "id": "native:french"
+            }
+          },
+          {
+            "kind": "course",
+            "code": "FREN-1020",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -21030,7 +21050,11 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/fren/",
       "source_text": "FREN-2010  Intermediate French  (4 credits)  (Discretion of Department)  This is an intensive hybrid course designed to improve skills in reading, writing, speaking, and comprehending French. Students will also gain a greater understanding of French and Francophone cultures in order to transition from the intermediate to advanced-level study of French. Native speakers of French may not take this course.Prerequisite(s):  FREN-1020 or placement exam.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "native_speaker_exclusion": "french",
+      "owner_decisions": [
+        "Accepted zero-credit FREN-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "FREN-3010",
@@ -21040,14 +21064,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "FREN-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "FREN-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -21056,7 +21080,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/fren/",
       "source_text": "FREN-3010  French Phonetics  (3 credits)  (Discretion of Department)  In this course, students gain knowledge of the basic patterns of standard French pronunciation in order to improve their own pronunciation. The course includes study of phonemes (individual sounds) as well as rhythmic patterns of standard French pronunciation. Students work with laboratory and in-class pronunciation activities to improve their pronunciation of standard French.Prerequisite(s):  FREN-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit FREN-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "FREN-3040",
@@ -22630,17 +22657,21 @@
       "offering_source_text": "(Fall Semester)",
       "geneds": [],
       "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Cannot get credit for both GREK-1000 and GREK-1010."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-1000  Beginning Greek I  (4 credits)  (Fall Semester)  Intensive study, with exercises of the conjugations, declensions, vocabulary, and grammar of classical Greek occupy the first semester. The second semester places emphasis on translating continuous prose. Cannot get credit for both GREK-1000 and GREK-1010. (C)",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "credit_excludes": [
+        "GREK-1010"
+      ],
+      "non_enrollment_notes": [
+        "Cannot get credit for both GREK-1000 and GREK-1010."
+      ],
+      "review_notes": [
+        "Published duplicate-credit exclusion is separate from enrollment prerequisites. No unstated placement or sequence prerequisite added."
+      ]
     },
     {
       "code": "GREK-1010",
@@ -22651,17 +22682,21 @@
       "offering_source_text": "(Fall Semester)",
       "geneds": [],
       "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Cannot get credit for both GREK-1000 and GREK-1010."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-1010  Ancient Greek 1  (3 credits)  (Fall Semester)  This course involves intensive study, with exercises of the conjugations, declensions, vocabulary, and grammar of Ancient Greek in the first semester. The second semester includes more syntax and initial translation passages. Cannot get credit for both GREK-1000 and GREK-1010. (C)",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "credit_excludes": [
+        "GREK-1000"
+      ],
+      "non_enrollment_notes": [
+        "Cannot get credit for both GREK-1000 and GREK-1010."
+      ],
+      "review_notes": [
+        "Published duplicate-credit exclusion is separate from enrollment prerequisites. No unstated placement or sequence prerequisite added."
+      ]
     },
     {
       "code": "GREK-1020",
@@ -22671,18 +22706,14 @@
       "credit_source_text": "(4 credits)",
       "offering_source_text": "(Spring Semester)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1000 or placement."
-        },
-        {
-          "type": "prose_condition",
-          "source_text": "Cannot get credit for both GREK-1020 and GREK-1030."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1000",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22691,7 +22722,19 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-1020  Beginning Greek II  (4 credits)  (Spring Semester)  Intensive study, with exercises of the conjugations, declensions, vocabulary and grammar of classical Greek occupy the first semester. The second semester places emphasis on translating continuous prose. Cannot get credit for both GREK-1020 and GREK-1030. (C)Prerequisite(s):  GREK-1000 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "credit_excludes": [
+        "GREK-1030"
+      ],
+      "non_enrollment_notes": [
+        "Cannot get credit for both GREK-1020 and GREK-1030."
+      ],
+      "review_notes": [
+        "Published duplicate-credit exclusion is separate from enrollment prerequisites. No unstated placement or sequence prerequisite added."
+      ],
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1000P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "GREK-1030",
@@ -22718,13 +22761,8 @@
           }
         ]
       },
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Cannot get credit for both GREK-1020 and GREK-1030."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22733,7 +22771,16 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-1030  Ancient Greek 2  (3 credits)  (Fall Semester)  Intensive study, with exercises of the conjugations, declensions, vocabulary and grammar of Ancient Greek occupy the first semester. The second semester includes more syntax and initial translation passages. Cannot get credit for both GREK-1020 and GREK-1030. (C)Prerequisite(s):  GREK-1000 or GREK-1010.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "credit_excludes": [
+        "GREK-1020"
+      ],
+      "non_enrollment_notes": [
+        "Cannot get credit for both GREK-1020 and GREK-1030."
+      ],
+      "review_notes": [
+        "Published duplicate-credit exclusion is separate from enrollment prerequisites. No unstated placement or sequence prerequisite added."
+      ]
     },
     {
       "code": "GREK-2120",
@@ -22743,14 +22790,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22759,7 +22806,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-2120  Greek Literature in Translation  (3 credits)  (Discretion of Department)  Works studied in this course may range in time from the classics of antiquity through Byzantine and modern Greek.Prerequisite(s):  GREK-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "GREK-3110",
@@ -22769,14 +22819,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22785,7 +22835,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-3110  Greek Prose Authors I  (3 credits)  (Discretion of Department)  The works read are determined by the needs and interests of the members of the class according to literary genres. These genres normally include rhetoric, philosophy, and history.Prerequisite(s):  GREK-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "GREK-3120",
@@ -22795,14 +22848,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22811,7 +22864,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-3120  Greek Prose Authors II  (3 credits)  (Discretion of Department)  The works read are determined by the needs and interests of the members of the class according to literary genres. These genres normally include rhetoric, philosophy, and history.Prerequisite(s):  GREK-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "GREK-3125",
@@ -22821,14 +22877,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22837,7 +22893,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-3125  Plato  (3 credits)  (Discretion of Department)  This course is a study in the Greek prose of Plato. Students will read one or more Platonic  dialogues to learn the salient characteristics of Plato's prose style and philosophy, and above all  to improve their proficiency in reading classical Greek prose.Prerequisite(s):  GREK-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "GREK-3150",
@@ -22847,14 +22906,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22863,7 +22922,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-3150  Survey of Greek Patristic Literature  (3 credits)  (Discretion of Department)  In order to continue the study of Greek, we progress from Koine (New Testament) to  Byzantine Greek. By a slow and careful reading of the early Greek Fathers in the  original, the class will review basic grammar as well as introduce more advanced  grammatical forms. Emphasis will be placed on grammar, syntax, and vocabulary. Once  the text is understood, underlying theological problems will be discussed.Prerequisite(s):  GREK-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "GREK-4110",
@@ -22873,14 +22935,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22889,7 +22951,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-4110  Greek Poets I  (3 credits)  (Discretion of Department)  The works read, from ancient Greek authors, are determined by the needs and interests of the members of the class according to literary genres. These genres normally include epic, satire, and drama.Prerequisite(s):  GREK-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "GREK-4120",
@@ -22899,14 +22964,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22915,7 +22980,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-4120  Greek Poets II  (3 credits)  (Discretion of Department)  The works read, from ancient Greek authors, are determined by the needs and interests of the members of the class according to literary genres. These genres normally include epic, satire, and drama.Prerequisite(s):  GREK-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "GREK-4125",
@@ -22925,14 +22993,14 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "GREK-1020 or placement."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "course",
+        "code": "GREK-1020",
+        "timing": "prior",
+        "minimum_grade": null
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -22941,7 +23009,10 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
       "source_text": "GREK-4125  Homeric Greek  (3 credits)  (Discretion of Department)  This course is a study of Homer's Odyssey. Students will read one or more books of the Odyssey in Greek and learn to recite Greek epic.Prerequisite(s):  GREK-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "owner_decisions": [
+        "Accepted zero-credit GREK-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "HIST-1100",
@@ -24989,17 +25060,21 @@
       "offering_source_text": "(Fall Semester)",
       "geneds": [],
       "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Students cannot get credit for both LATN-1000 and LATN-1010."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/latn/",
       "source_text": "LATN-1000  Beginning Latin I  (4 credits)  (Fall Semester)  This course is offered to meet the needs of students who have had no introduction to Latin in high school and are interested in learning a reading knowledge of Latin. Emphasis is placed on vocabulary, grammar, and sight reading in the first semester. In the second semester, the emphasis is on extensive Latin reading. Students cannot get credit for both LATN-1000 and LATN-1010. (C)",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "credit_excludes": [
+        "LATN-1010"
+      ],
+      "non_enrollment_notes": [
+        "Students cannot get credit for both LATN-1000 and LATN-1010."
+      ],
+      "review_notes": [
+        "Published duplicate-credit exclusion is separate from enrollment prerequisites. No unstated placement or sequence prerequisite added."
+      ]
     },
     {
       "code": "LATN-1010",
@@ -25010,17 +25085,21 @@
       "offering_source_text": "(Spring Semester)",
       "geneds": [],
       "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Cannot get credit for both LATN-1000 and LATN-1010."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/latn/",
       "source_text": "LATN-1010  Latin I  (3 credits)  (Spring Semester)  Intensive study, with exercises of the conjugations, declensions, vocabulary, and grammar of Latin occupy the first semester. The second semester includes more syntax and initial translation passages. Cannot get credit for both LATN-1000 and LATN-1010. (C)",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "credit_excludes": [
+        "LATN-1000"
+      ],
+      "non_enrollment_notes": [
+        "Cannot get credit for both LATN-1000 and LATN-1010."
+      ],
+      "review_notes": [
+        "Published duplicate-credit exclusion is separate from enrollment prerequisites. No unstated placement or sequence prerequisite added."
+      ]
     },
     {
       "code": "LATN-1020",
@@ -25047,13 +25126,8 @@
           }
         ]
       },
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Students cannot get credit for both LATN-1020 and LATN-1030."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -25062,7 +25136,16 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/latn/",
       "source_text": "LATN-1020  Beginning Latin II  (4 credits)  (Spring Semester)  This course is offered to meet the needs of students who have had no introduction to Latin in high school and are interested in learning a reading knowledge of Latin. Emphasis is placed on vocabulary, grammar, and sight reading in the first semester. In the second semester, the emphasis is on extensive Latin reading. Students cannot get credit for both LATN-1020 and LATN-1030. (C)Prerequisite(s):  LATN-1000 or LATN-1010.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "credit_excludes": [
+        "LATN-1030"
+      ],
+      "non_enrollment_notes": [
+        "Students cannot get credit for both LATN-1020 and LATN-1030."
+      ],
+      "review_notes": [
+        "Published duplicate-credit exclusion is separate from enrollment prerequisites. No unstated placement or sequence prerequisite added."
+      ]
     },
     {
       "code": "LATN-1030",
@@ -25073,17 +25156,21 @@
       "offering_source_text": "(Spring Semester)",
       "geneds": [],
       "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Cannot get credit for both LATN-1020 and LATN-1030."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/latn/",
       "source_text": "LATN-1030  Latin 2  (3 credits)  (Spring Semester)  Intensive study, with exercises of the conjugations, declensions, vocabulary, and grammar of Latin occupy the first semester. The second semester includes more syntax and initial translation passages. Cannot get credit for both LATN-1020 and LATN-1030. (C)",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "credit_excludes": [
+        "LATN-1020"
+      ],
+      "non_enrollment_notes": [
+        "Cannot get credit for both LATN-1020 and LATN-1030."
+      ],
+      "review_notes": [
+        "Published duplicate-credit exclusion is separate from enrollment prerequisites. No unstated placement or sequence prerequisite added."
+      ]
     },
     {
       "code": "LATN-2120",
@@ -44067,18 +44154,20 @@
       "credit_source_text": "(4 credits)",
       "offering_source_text": "(Both Fall & Spring Semesters)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Native speakers of Spanish may not take this course and may not transfer in CLEP or other exam-based waivers."
+      "enrollment_condition": {
+        "kind": "not",
+        "child": {
+          "kind": "fact",
+          "id": "native:spanish"
         }
-      ],
+      },
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/span/",
       "source_text": "SPAN-1000  Beginning Spanish  (4 credits)  (Both Fall & Spring Semesters)  This first-semester course of the beginning Spanish sequence teaches listening, reading, speaking, and writing within a communicative, task-based approach. In this hybrid course, learners individually prepare and practice material with online and individual activities outside of class, while class time is devoted to applying material in class, small group, pair, and individual activities in the target language. Native speakers of Spanish may not take this course and may not transfer in CLEP or other exam-based waivers.  (C)",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "native_speaker_exclusion": "spanish"
     },
     {
       "code": "SPAN-1020",
@@ -44089,18 +44178,25 @@
       "offering_source_text": "(Both Fall & Spring Semesters)",
       "geneds": [],
       "enrollment_condition": {
-        "kind": "course",
-        "code": "SPAN-1000",
-        "timing": "prior",
-        "minimum_grade": null
+        "kind": "all",
+        "children": [
+          {
+            "kind": "course",
+            "code": "SPAN-1000",
+            "timing": "prior",
+            "minimum_grade": null
+          },
+          {
+            "kind": "not",
+            "child": {
+              "kind": "fact",
+              "id": "native:spanish"
+            }
+          }
+        ]
       },
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Native speakers of Spanish may not take this course and may not transfer in CLEP or other exam-based waivers."
-        }
-      ],
+      "condition_status": "reviewed-source-batch",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -44109,7 +44205,8 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/span/",
       "source_text": "SPAN-1020  Second Semester Spanish  (4 credits)  (Both Fall & Spring Semesters)  This second-semester course of the beginning Spanish sequence teaches listening, reading, speaking, and writing within a communicative, task-based approach. In this hybrid course, learners individually prepare and practice material with online and individual activities outside of class, while class time is devoted to applying material in class, small group, pair, and individual activities in the target language. By the end of this course, learners should have achieved Novice-High / Intermediate-Low proficiency. Native speakers of Spanish may not take this course and may not transfer in CLEP or other exam-based waivers. (C)Prerequisite(s):  SPAN-1000.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "native_speaker_exclusion": "spanish"
     },
     {
       "code": "SPAN-2010",
@@ -44119,18 +44216,26 @@
       "credit_source_text": "(4 credits)",
       "offering_source_text": "(Both Fall & Spring Semesters)",
       "geneds": [],
-      "enrollment_condition": null,
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prerequisite",
-          "source_text": "SPAN-1020 or placement."
-        },
-        {
-          "type": "prose_condition",
-          "source_text": "Native speakers of Spanish may not take this course."
-        }
-      ],
+      "enrollment_condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "not",
+            "child": {
+              "kind": "fact",
+              "id": "native:spanish"
+            }
+          },
+          {
+            "kind": "course",
+            "code": "SPAN-1020",
+            "timing": "prior",
+            "minimum_grade": null
+          }
+        ]
+      },
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [
         {
           "type": "prerequisite",
@@ -44139,7 +44244,11 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/span/",
       "source_text": "SPAN-2010  Intermediate Spanish I  (4 credits)  (Both Fall & Spring Semesters)  This is an intensive hybrid course designed to sharpen skills in reading, writing, speaking, and comprehending Spanish, and to heighten awareness and understanding of Hispanic cultures. The course reviews and puts into practice the knowledge gained in SPAN-1010 and SPAN-1020. Native speakers of Spanish may not take this course.Prerequisite(s):  SPAN-1020 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "native_speaker_exclusion": "spanish",
+      "owner_decisions": [
+        "Accepted zero-credit SPAN-1020P supplies the reported placement alternative. Do not speculate about a future exam."
+      ]
     },
     {
       "code": "SPAN-2020",
@@ -44149,16 +44258,18 @@
       "credit_source_text": "(3 credits)",
       "offering_source_text": "(Discretion of Department)",
       "geneds": [],
-      "enrollment_condition": null,
+      "enrollment_condition": {
+        "kind": "not",
+        "child": {
+          "kind": "fact",
+          "id": "native:spanish"
+        }
+      },
       "condition_status": "needs-review",
       "unresolved": [
         {
           "type": "prerequisite",
           "source_text": "SPAN-2010 or placement."
-        },
-        {
-          "type": "prose_condition",
-          "source_text": "Native speakers of Spanish may not take this course."
         }
       ],
       "clause_evidence": [
@@ -44169,7 +44280,8 @@
       ],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/span/",
       "source_text": "SPAN-2020  Intermediate Spanish II  (3 credits)  (Discretion of Department)  This second-semester course of the intermediate Spanish sequence teaches listening, reading, speaking, and writing within a communicative task-based approach. In this course, learners individually prepare and practice material online and out of class, while class time is devoted to applying the material in individual and small-group activities in the target language. Native speakers of Spanish may not take this course.Prerequisite(s):  SPAN-2010 or placement.",
-      "reviewed_definition": null
+      "reviewed_definition": null,
+      "native_speaker_exclusion": "spanish"
     },
     {
       "code": "SPAN-3010",
@@ -47569,6 +47681,256 @@
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/thtr/",
       "source_text": "THTR-COMP  Senior Comprehensive Exam  (NULL credits)  (Both Fall & Spring Semesters)  NULL",
       "reviewed_definition": null
+    },
+    {
+      "code": "FREN-1000P",
+      "title": "Beginning French (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/fren/",
+      "source_text": "Owner-defined accepted placement record corresponding to FREN-1000.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "FREN-1000",
+      "core_language": {
+        "language": "FREN",
+        "level": "first_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "FREN-1020P",
+      "title": "Second Semester French (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/fren/",
+      "source_text": "Owner-defined accepted placement record corresponding to FREN-1020.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "FREN-1020",
+      "core_language": {
+        "language": "FREN",
+        "level": "second_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "SPAN-1000P",
+      "title": "Beginning Spanish (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/span/",
+      "source_text": "Owner-defined accepted placement record corresponding to SPAN-1000.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "SPAN-1000",
+      "core_language": {
+        "language": "SPAN",
+        "level": "first_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "SPAN-1020P",
+      "title": "Second Semester Spanish (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/span/",
+      "source_text": "Owner-defined accepted placement record corresponding to SPAN-1020.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "SPAN-1020",
+      "core_language": {
+        "language": "SPAN",
+        "level": "second_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "GREK-1000P",
+      "title": "Beginning Greek I (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
+      "source_text": "Owner-defined accepted placement record corresponding to GREK-1000.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "GREK-1000",
+      "core_language": {
+        "language": "GREK",
+        "level": "first_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "GREK-1020P",
+      "title": "Beginning Greek II (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/grek/",
+      "source_text": "Owner-defined accepted placement record corresponding to GREK-1020.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "GREK-1020",
+      "core_language": {
+        "language": "GREK",
+        "level": "second_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "LATN-1000P",
+      "title": "Beginning Latin I (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/latn/",
+      "source_text": "Owner-defined accepted placement record corresponding to LATN-1000.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "LATN-1000",
+      "core_language": {
+        "language": "LATN",
+        "level": "first_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "LATN-1020P",
+      "title": "Beginning Latin II (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/latn/",
+      "source_text": "Owner-defined accepted placement record corresponding to LATN-1020.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "LATN-1020",
+      "core_language": {
+        "language": "LATN",
+        "level": "second_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "ITAL-1000P",
+      "title": "Beginning Italian (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/ital/",
+      "source_text": "Owner-defined accepted placement record corresponding to ITAL-1000.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "ITAL-1000",
+      "core_language": {
+        "language": "ITAL",
+        "level": "first_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
+    },
+    {
+      "code": "ITAL-1020P",
+      "title": "Second Semester Italian (accepted placement)",
+      "scope": "undergraduate",
+      "credits": 0,
+      "credit_source_text": "Owner-confirmed zero-credit placement award",
+      "offering_source_text": "Incoming evidence only; not enrollable",
+      "geneds": [],
+      "enrollment_condition": null,
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
+      "clause_evidence": [],
+      "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/ital/",
+      "source_text": "Owner-defined accepted placement record corresponding to ITAL-1020.",
+      "reviewed_definition": null,
+      "incoming_only": true,
+      "prerequisite_equivalent_to": "ITAL-1020",
+      "core_language": {
+        "language": "ITAL",
+        "level": "second_semester"
+      },
+      "owner_decisions": [
+        "Only supplied as already-earned incoming placement; zero credits. Satisfies prerequisites and Core language as the associated course. No speculative placement exams."
+      ]
     }
   ]
 }

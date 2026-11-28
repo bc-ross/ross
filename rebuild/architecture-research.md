@@ -71,3 +71,14 @@ Proposed worker protocol: request ID, catalog revision, student/request revision
 5. Measure cold startup/download, peak memory, first feasible latency, proof latency/gap, cancellation, and browser compatibility. Record exact versions, settings, hardware, and fixtures. Native timing alone does not decide browser performance.
 
 Worked deliverable: [schema examples and expected allocations](./schema-examples.md). The next research pass adds a [concrete build proposal](./build-plan.md) with module boundaries, a joint optimization formulation, browser ownership, and implementation acceptance gates. Implementation remains separate from this research pass.
+
+
+## General MIP formulation improvements: 2026-11-28
+
+The full fixed-credit candidate universe for Mathematics minor + Chemistry BA + Biochemistry BA with geneds and normalized course rules exposed repeated identical enrollment/standing conditions. The baseline LP was 33,713,666 bytes, compiled in about 24 seconds, and timed out without an incumbent. These are local measurements, not cross-machine promises.
+
+The MIP compiler now structurally shares identical residual conditions within each compiled model. The key includes the full condition, course indices and semester windows; different contexts are not conflated. Standing upper bounds now use min(total available academic candidate credits, prior-term academic capacity) plus available exempt credits. Accepted credits are handled separately as before; exempt credits still contribute to standing above academic capacity. Both transformations apply to every model and preserve feasible schedules and objective ordering. No courses, branches or programs are removed.
+
+After both changes the same benchmark LP was 6,996,864 bytes and compiled in about 2.8 seconds. HiGHS proved 122 additional credits optimal in the first stage and peak academic load 16 optimal in the second stage; the final deviation stage returned an audited incumbent but timed out without proving optimality. The UI conservatively labels the full result unproven. These statements concern connected prototype rules only, not a completed degree audit.
+
+Run `node qa-web/benchmark.mjs` to reproduce this case. This script is a test harness only; production solving contains no special handling of this combination. Rust workspace tests, the new shared-condition and standing-bound tests, all 26 browser/WASM QA tests, and Clippy pass.

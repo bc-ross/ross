@@ -5,7 +5,7 @@
   "scripts": {
     "qa": "node qa-web/server.mjs",
     "qa:build": "cargo build --target wasm32-unknown-unknown --offline",
-    "qa:test": "node --test qa-web/wasm.test.mjs",
+    "qa:test": "node --test qa-web/*.test.mjs",
     "test": "node --test solver-lab/*.test.mjs"
   },
   "devDependencies": {

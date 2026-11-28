@@ -2,7 +2,7 @@
 
 Course records own gened eligibility. Reverse indexes are generated from [course records](../../catalog/2026-27/courses.json). This report is regenerated from those records without reimporting or overwriting authored rules.
 
-Records: **1646**; undergraduate descriptions: **1551**; distinct gened memberships: **530**.
+Records: **1656**; undergraduate records: **1561** (1551 catalog descriptions and 10 incoming-only placement records); distinct gened memberships: **530**.
 
 ## Review boundaries
 
@@ -11,13 +11,13 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 ## Status counts (including graduate source evidence)
 
 - exact-explicit-grammar: 1
-- needs-review: 357
+- needs-review: 334
 - no-condition-cue-found: 575
 - reviewed-existing: 46
 - reviewed-explicit-clauses: 493
-- reviewed-owner: 41
+- reviewed-owner: 63
 - reviewed-owner-provisional: 1
-- reviewed-source-batch: 132
+- reviewed-source-batch: 143
 
 ## Undergraduate course register
 
@@ -582,12 +582,12 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 | FINC-4993 |  | reviewed-source-batch | not applicable |  |
 | FINC-4994 |  | reviewed-source-batch | not applicable |  |
 | FINC-COMP |  | no-condition-cue-found | not applicable |  |
-| FORL-4457 |  | needs-review | not applicable | Field experiences at the primary and secondary levels are required. |
+| FORL-4457 |  | reviewed-source-batch | not applicable |  |
 | FORL-COMP |  | no-condition-cue-found | not applicable |  |
-| FREN-1000 |  | needs-review | not applicable | Native speakers of French may not take this course and may not transfer in CLEP or other exam-based waivers.(C) |
-| FREN-1020 |  | needs-review | not applicable | Native speakers of French may not take this course. / Students may not transfer in CLEP or other exam-based waivers. |
-| FREN-2010 |  | needs-review | not applicable | FREN-1020 or placement exam. / Native speakers of French may not take this course. |
-| FREN-3010 |  | needs-review | not applicable | FREN-1020 or placement. |
+| FREN-1000 |  | reviewed-source-batch | not applicable |  |
+| FREN-1020 |  | needs-review | not applicable | Students may not transfer in CLEP or other exam-based waivers. |
+| FREN-2010 |  | reviewed-owner | not applicable |  |
+| FREN-3010 |  | reviewed-owner | not applicable |  |
 | FREN-3040 | AE | needs-review | not separately reviewed | FREN-2010 or placement. |
 | FREN-3300 |  | reviewed-explicit-clauses | not applicable |  |
 | FREN-3500 | GP | no-condition-cue-found | not separately reviewed |  |
@@ -652,18 +652,18 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 | GRDN-4500 |  | reviewed-explicit-clauses | not applicable |  |
 | GRDN-4790 |  | no-condition-cue-found | not applicable |  |
 | GRDN-COMP |  | no-condition-cue-found | not applicable |  |
-| GREK-1000 |  | needs-review | not applicable | Cannot get credit for both GREK-1000 and GREK-1010. |
-| GREK-1010 |  | needs-review | not applicable | Cannot get credit for both GREK-1000 and GREK-1010. |
-| GREK-1020 |  | needs-review | not applicable | GREK-1000 or placement. / Cannot get credit for both GREK-1020 and GREK-1030. |
-| GREK-1030 |  | needs-review | not applicable | Cannot get credit for both GREK-1020 and GREK-1030. |
-| GREK-2120 |  | needs-review | not applicable | GREK-1020 or placement. |
-| GREK-3110 |  | needs-review | not applicable | GREK-1020 or placement. |
-| GREK-3120 |  | needs-review | not applicable | GREK-1020 or placement. |
-| GREK-3125 |  | needs-review | not applicable | GREK-1020 or placement. |
-| GREK-3150 |  | needs-review | not applicable | GREK-1020 or placement. |
-| GREK-4110 |  | needs-review | not applicable | GREK-1020 or placement. |
-| GREK-4120 |  | needs-review | not applicable | GREK-1020 or placement. |
-| GREK-4125 |  | needs-review | not applicable | GREK-1020 or placement. |
+| GREK-1000 |  | reviewed-source-batch | not applicable |  |
+| GREK-1010 |  | reviewed-source-batch | not applicable |  |
+| GREK-1020 |  | reviewed-owner | not applicable |  |
+| GREK-1030 |  | reviewed-source-batch | not applicable |  |
+| GREK-2120 |  | reviewed-owner | not applicable |  |
+| GREK-3110 |  | reviewed-owner | not applicable |  |
+| GREK-3120 |  | reviewed-owner | not applicable |  |
+| GREK-3125 |  | reviewed-owner | not applicable |  |
+| GREK-3150 |  | reviewed-owner | not applicable |  |
+| GREK-4110 |  | reviewed-owner | not applicable |  |
+| GREK-4120 |  | reviewed-owner | not applicable |  |
+| GREK-4125 |  | reviewed-owner | not applicable |  |
 | HIST-1100 | GP, HI, WP | no-condition-cue-found | not separately reviewed |  |
 | HIST-1101 | GP, HI, WP | no-condition-cue-found | not separately reviewed |  |
 | HIST-1300 | HI, WP | no-condition-cue-found | not separately reviewed |  |
@@ -747,10 +747,10 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 | JOUR-4750 |  | no-condition-cue-found | not applicable |  |
 | JOUR-4980 |  | no-condition-cue-found | not applicable |  |
 | JOUR-4990 |  | reviewed-source-batch | not applicable |  |
-| LATN-1000 |  | needs-review | not applicable | Students cannot get credit for both LATN-1000 and LATN-1010. |
-| LATN-1010 |  | needs-review | not applicable | Cannot get credit for both LATN-1000 and LATN-1010. |
-| LATN-1020 |  | needs-review | not applicable | Students cannot get credit for both LATN-1020 and LATN-1030. |
-| LATN-1030 |  | needs-review | not applicable | Cannot get credit for both LATN-1020 and LATN-1030. |
+| LATN-1000 |  | reviewed-source-batch | not applicable |  |
+| LATN-1010 |  | reviewed-source-batch | not applicable |  |
+| LATN-1020 |  | reviewed-source-batch | not applicable |  |
+| LATN-1030 |  | reviewed-source-batch | not applicable |  |
 | LATN-2120 |  | no-condition-cue-found | not applicable |  |
 | LATN-3110 | AE | needs-review | not separately reviewed | LATN-1030 or placement. |
 | LATN-3120 | AE | needs-review | not separately reviewed | LATN-1030 or placement. |
@@ -1463,10 +1463,10 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 | SOCI-COMP |  | no-condition-cue-found | not applicable |  |
 | SOSC-4457 |  | no-condition-cue-found | not applicable |  |
 | SOSC-COMP |  | no-condition-cue-found | not applicable |  |
-| SPAN-1000 |  | needs-review | not applicable | Native speakers of Spanish may not take this course and may not transfer in CLEP or other exam-based waivers. |
-| SPAN-1020 |  | needs-review | not applicable | Native speakers of Spanish may not take this course and may not transfer in CLEP or other exam-based waivers. |
-| SPAN-2010 |  | needs-review | not applicable | SPAN-1020 or placement. / Native speakers of Spanish may not take this course. |
-| SPAN-2020 |  | needs-review | not applicable | SPAN-2010 or placement. / Native speakers of Spanish may not take this course. |
+| SPAN-1000 |  | reviewed-source-batch | not applicable |  |
+| SPAN-1020 |  | reviewed-source-batch | not applicable |  |
+| SPAN-2010 |  | reviewed-owner | not applicable |  |
+| SPAN-2020 |  | needs-review | not applicable | SPAN-2010 or placement. |
 | SPAN-3010 |  | needs-review | not applicable | SPAN-2010 or placement. |
 | SPAN-3020 |  | needs-review | not applicable | SPAN-2010 or placement. |
 | SPAN-3040 | AE, WC, WP | needs-review | not separately reviewed | SPAN-2010 or placement. |
@@ -1574,3 +1574,13 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 | THTR-4790 |  | needs-review | not applicable | Open to students of at least junior standing who are making satisfactory academic progress. |
 | THTR-4950 |  | no-condition-cue-found | not applicable |  |
 | THTR-COMP |  | no-condition-cue-found | not applicable |  |
+| FREN-1000P |  | reviewed-owner | not applicable |  |
+| FREN-1020P |  | reviewed-owner | not applicable |  |
+| SPAN-1000P |  | reviewed-owner | not applicable |  |
+| SPAN-1020P |  | reviewed-owner | not applicable |  |
+| GREK-1000P |  | reviewed-owner | not applicable |  |
+| GREK-1020P |  | reviewed-owner | not applicable |  |
+| LATN-1000P |  | reviewed-owner | not applicable |  |
+| LATN-1020P |  | reviewed-owner | not applicable |  |
+| ITAL-1000P |  | reviewed-owner | not applicable |  |
+| ITAL-1020P |  | reviewed-owner | not applicable |  |

@@ -57,6 +57,15 @@ The one-off owner-correction replay script has been removed. These changes alrea
 
 ### Continued course review and owner clarifications
 
+- QA wiring fix: Greek/Latin duplicate-credit exclusions were registered by both course records and the legacy gened builder when both paths were enabled. The gened fallback now checks for an existing unordered pair before adding it, preserving the academic exclusion exactly once. Regression coverage uses the full candidate universe with both paths enabled.
+
+- Owner-defined language placement: French, Spanish, Greek, Latin and Italian each have zero-credit 1000P and 1020P records corresponding to their 1000/1020 courses. These are already-earned incoming placement only, not future courses; students explicitly report them. They satisfy prerequisites in place of the corresponding course and fulfill the matching Core language level. 1000P plus regular 1020 completes the full sequence. No earned credits or future exam successes are invented; future placement-exam automation/toggle is a later extension.
+- Native-language input: collect multiple native languages at the beginning of QA input, including an other-language text option. Preserve selections through import/export. Explicit French/Spanish native-speaker enrollment prohibitions are connected; accepted history is not retroactively rejected. Native English status is available for later ESL fulfillment wiring, but no automatic ESL waiver or international-student status is invented.
+- Current inventory adds 10 owner-defined placement records to the 1,551 undergraduate catalog descriptions (1,561 undergraduate records, plus 95 graduate evidence records). These synthetic incoming records are distinct from catalog course offerings and have no Foundation/Skills tags.
+
+- Language review: published GREK/LATN 1000-versus-1010 and 1020-versus-1030 credit exclusions now live on their course records and apply to accepted history as well as planned courses through the QA course-rule path. They are not extra enrollment prerequisites. FORL-4457's field experiences describe coursework, not prior qualifications.
+- Language questions pending: how approved placement eligibility should be supplied without invented credits; how native-speaker status should be supplied/enforced; whether ESL Director consent follows the standard permission assumption. Native-speaker restrictions and exam-waiver wording remain source evidence, not silently discarded or assumed satisfied. AP/CLEP conversion remains deferred.
+
 - MENG-3180: ENGR-1520 is a prior-only prerequisite, owner confirmed; retain the existing ENGR-1500 prerequisite, ENGR-3500 corequisite and major/permission condition.
 - ENGL-4140/4200: junior/senior-level wording is descriptive. Do not impose standing restrictions; explicit one-from course prerequisites remain.
 - Philosophy mixed grouping: PHIL-2010 AND (PHIL-2100 OR PHIL-2310) wherever that confirmed clause appears. PHIL-3820 instead requires PHIL-2100 OR PHIL-2310; the PHIL-2310 branch recursively requires PHIL-2010. The owner corrected the incidental PHIL-3810 mention to PHIL-3820; PHIL-3810 stays unchanged.
@@ -93,3 +102,19 @@ The one-off owner-correction replay script has been removed. These changes alrea
 - Source-reviewed additions: ARCH-1410's parenthesized prior/concurrent alternative; ARCH-3113's Physics alternative and ARCH-2300 corequisite; the ART-2200 → ART-3201 → ART-3202 → ART-4200 Sculpture sequence; Art Therapy-only eligibility for ART-4461/4462; sophomore standing for CRIM-3100/3300; Economics major/minor eligibility plus instructor permission for ECON-4010; current CPR certificate evidence for ATHC-4412/4413. No replacement certificate or permission waiver is inferred.
 - Reviewed false-positive prose in ARCH-3310/3411/3412, ASTR-3000 and CENG-4600 describes coursework, building codes or subject matter rather than additional entry restrictions. Source text is retained.
 - Gened-bearing Architecture/Art descriptions were checked for extra completion conditions, without changing category memberships. Enrollment restrictions remain separate. Course-specific review is still incomplete catalog-wide.
+
+## QA solver timeout correction (2026-11-28)
+
+The reported `Missing value: x_0_0` was reproduced with Mathematics minor,
+Chemistry BA, Biochemistry BA, full geneds and course rules. HiGHS reached its
+20-second solve limit with no incumbent: column definitions existed but `Primal`
+values were absent and the objective was non-finite. This is unknown feasibility,
+not evidence that the requested plan is impossible.
+
+The browser worker now requires finite objective/column values before independent
+Rust auditing. A timeout without an incumbent reports that no audited feasible
+schedule was found. If a later balancing stage has no incumbent, the preceding
+audited schedule is retained with optimality explicitly unproven. Missing values
+are never filled with zero. Schedule comparison metrics are computed from audited
+placements rather than unused auxiliary objective values. Regression coverage is
+in `qa-web/solve.test.mjs`; the QA test command includes worker orchestration tests.

@@ -10,6 +10,7 @@ This is the single authoritative list of questions the owner has explicitly put 
 
 | ID | Deferred question / topic | Reason and follow-up | Source evidence |
 | --- | --- | --- | --- |
+| D13 | Automatic language-placement exam input/toggle and award creation | Owner requests this in later versions. Current planning accepts only explicitly reported incoming zero-credit 1000P/1020P awards and supports their prerequisites/Core effects. Do not plan speculative exams. | [Placement decision log](../REBUILD.md) |
 | D12 | ACCT-4200: does senior standing apply to Accounting majors as well as Finance majors/minors? | Owner says use senior standing for everyone provisionally, and explicitly requests future follow-up. Preserve the existing program eligibility and course prerequisites. | [Accounting descriptions](https://coursecatalog.benedictine.edu/course-descriptions/acct/) |
 | D11 | Florence participation, planning and associated course availability | Owner explicitly deferred Florence. Keep future introductory Italian unavailable pending this extension; accepted Italian credit remains supported. Do not display internal eligibility explanations in the student UI. | [QA coverage](../qa-web/gened-coverage.md) |
 | D10 | Secondary Education implementation and its student-teaching placement rules | Owner explicitly shelved Secondary Education entirely. Resume only when requested; do not infer which fields require EDUC-4496, EDUC-4492, or both, or their combined credits. | [Secondary Education BA](https://coursecatalog.benedictine.edu/courses-instruction/education/secondary-education-ba/) |
@@ -115,6 +116,10 @@ These are not explicit deferrals; resolved items are marked explicitly:
 - How should an approved non-course fulfillment/proficiency be supplied at the planner boundary when incoming courses otherwise arrive as accepted BC codes? Do not invent earned credits for proficiency.
 
 ## Course normalization questions currently awaiting owner
+
+- **RESOLVED:** Placement is reported as accepted zero-credit 1000P/1020P records, substituting for the corresponding prerequisites and fulfilling Core language. 1000P plus regular 1020 completes the sequence. Exam automation/toggle is later work (D13).
+- **RESOLVED:** Collect native languages through an initial multiselect and enforce explicit course restrictions. No heritage classification or automatic ESL waiver is inferred. Native English data is available for subsequent ESL wiring.
+- Should ESL Director consent follow instructor/chair permission assumptions, required-action flags and the permission toggle?
 
 - **RESOLVED:** Engineering major group is exactly Chemical, Civil, Electrical and Mechanical Engineering.
 - **RESOLVED:** ENGR-2310 = ENGR-2300 AND (ENGR-2000 OR CIVL-2000); ENGR-3600 = (ENGR-3300 OR CENG-3300) AND (ENGR-3250 OR CENG-3250).
