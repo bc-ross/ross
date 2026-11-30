@@ -190,7 +190,274 @@ ACCT-4200 provisionally requires senior standing for all eligible Accounting maj
 - Keep every confusing catalog instance marked for later internal review, including wording whose operative interpretation the owner has resolved. The course coverage register retains unresolved clauses; the supplementary internal review register flags multi-course minimum-grade scope candidates without inventing their interpretation.
 - Remove ARCH-3100 and ARCH-3101 entirely: owner identifies both as retired, unavailable relics. ARCH-3101 was already absent from the saved inventory; ARCH-3100 has been removed from both the normalized inventory and saved extraction.
 
-
 ## General solver improvements only (owner, 2026-11-28)
 
 The owner explicitly requires general solver architecture and formulation improvements informed by concrete test cases. Do not add program-combination-specific solver branches, hardcoded schedules, or case-specific workarounds. Academic differences must come from the documented catalog/owner rules. Performance benefits may vary across cases; do not claim a universal speedup from one benchmark.
+
+## Psychology prerequisite clarification (owner, 2026-11-28)
+
+- PSYC-4012: (PSYC-2731 OR PSYC-3901) AND ((Psychology major AND junior-or-higher standing) OR instructor permission). Instructor permission can waive major and standing only; it does not waive the prior-course requirement.
+- PSYC-4820: (PSYC-1000 OR SOCI-1000) AND junior-or-higher standing. Standing applies to both alternatives.
+- Yearbook practicum senior-year timing is explicitly deferred as D14 in the single question register. No provisional interpretation was authorized.
+
+PSYC-3152 owner clarification: PSYC-2010 AND (PSYC-3901 OR instructor permission). Permission waives PSYC-3901 only; prior PSYC-2010 is mandatory. Authored course record updated; ambiguous source wording retained for internal review.
+
+## Music / Exercise Science / permission scope clarifications
+
+- Audition is permission with extra steps: use the existing permission assumption, action flag and toggle; identify the audition in the reason.
+- EXSC-3366 and EXSC-3380: (BIOL-2242 AND BIOL-2243) OR EXSC-2240, prior-only.
+- MUSC-1011 and MUSC-2010 Music-major concurrent-study recommendations belong in Markdown only, outside the solver; explicit catalog prerequisites/corequisites still apply. See [Music notes](programs/music.md).
+- DANC-2020: DANC-1010 AND (DANC-2055 OR instructor permission). Permission waives only DANC-2055.
+- CHEM-3150: CHEM-1210 AND MATH-1350 AND (PHYS-2110 OR instructor permission). Permission waives only PHYS-2110.
+- THTR-2210: THTR-1150 AND (THTR-2800 OR instructor permission). Permission waives only THTR-2800; the missing THTR-2800 catalog record is a separate unresolved data question.
+
+## Latest activity and conducting clarifications
+
+- EXSC-1111 future planning requires explicit `varsitySport: true` from the student toggle. No permission assumption or generic context-fact override may substitute for that report. Accepted history remains accepted. Overload exemption is provisionally true, deferred D15. The catalog once-in-college statement remains; duplicate course codes are already rejected in the current QA boundary.
+- DANC-3010: ignore competency-testing/observation prose for planning; retain the listed course prerequisites.
+- MUSC-4200 and MUSC-4201 ensemble pools are confirmed in [Music notes](programs/music.md#conducting-ensemble-pools-owner-confirmed). Instrumental Conducting uses normal prior-or-same timing; Choral Conducting requires a same-semester choir.
+- Theatre prerequisite-code typo corrected literally throughout the project. All affected records now use THTR-2800; no alias layer.
+
+## Language placement and graduation-calendar clarification
+
+- Owner generalizes placement records: any language prerequisite explicitly replaceable by placement gets a zero-credit, incoming-only P equivalent. The audit adds FREN-2010P, SPAN-2010P and LATN-1030P; existing ten awards remain. Accepted P satisfies any prerequisite reference to its associated code. No automatic lower-level awards, speculative exams or earned credits. Whether FREN-2010P/SPAN-2010P independently satisfy Core is still an explicit question. LATN-1030P follows the existing LATN-1030 Core classification.
+- SPAN-4710 and SPAN-4720: Spanish, Foreign Language, International Studies or International Business majors OR minors. The full group supersedes the narrower prose.
+- GRDN-3900 latest rule: must take in spring, never the final planned semester. This supersedes all earlier no-seniors wording. A fall-start 7- or 8-term plan permits semester 6; a 9-term plan permits semester 6 or 8, with earlier eligible springs also allowed. Earned-credit standing is irrelevant.
+- Calendar facts derive from the chosen future horizon and first future term (Fall/Spring), not user-entered boolean facts. This is a general context mechanism; there is no program-specific solver branch. Continuing-student total-BC-history/horizon integration remains outside the prototype boundary.
+
+### Accepted placement award progression (owner confirmed)
+
+QA selecting an accepted higher P award automatically includes lower catalog-declared P awards in that language: 1020P includes 1000P, and 2010P includes both. These remain zero-credit accepted placement records, never future enrollments. Ordinary courses do not imply P awards. Lower awards supply Core fulfillment. This applies to the placement picker, candidate JSON and imported QA cases; normalization is idempotent. Implementation: [placement helper](../qa-web/placement.mjs).
+
+### GNST and Theatre owner clarification
+
+GNST-3110 requires junior standing AND instructor permission; permission does not waive standing. THTR-3110/3120/4110/4120 lead production assignment is internal stage-play administration: no solver condition or action flag. Preserve the separate six-hour Production Arts program obligation. Five pending records resolved; undergraduate needs-review queue now 81, reviewed-owner 144. This supersedes pending-question wording in earlier checkpoints.
+
+## Resolved owner clarifications: course review batch
+
+- **RESOLVED:** MENG-4830 only requires MENG-3240 prior/same OR instructor permission; no major/field restriction.
+- **RESOLVED:** Applicable obsolete Great Books subject prefixes are corrected to GRBK throughout the project. GRBK-3750 requires any one of prior GRBK-1750, GRBK-2750, GRBK-2850.
+- **RESOLVED:** BIOL-3370 and BIOL-4476 require minimum C in BOTH BIOL-1121 and BIOL-1122, not in CHEM-2200. Other Biology grade scopes remain separate questions.
+- **RESOLVED:** ART-4901 requires senior credit standing AND prior ART-4900. MUSC-4997 requires senior credit standing.
+- **RESOLVED:** NURS-1100 minimum age 16 is Markdown-only information; solver ignores it, without a verification flag.
+
+Details and Education concurrency/admission findings: [batch notes](./courses/education-and-owner-clarifications.md).
+
+### Biology exclusion and provisional grade scope
+
+## Manual audit and provisional Biology decisions
+Owner confirms BIOL-1107 excludes Biology BS, Biology Education, Molecular and Cell Biology, Biochemistry BA/BS, Athletic Health Care, Nursing, all Exercise Science BA specializations and Strength and Conditioning. Psychology remains eligible; the restriction is on majors, not minors alone.
+
+Owner explicitly marks the nine Chemistry-only minimum-C Biology interpretations as provisional: BIOL-3347/3353/3355, BIOL-3354/3380, BIOL-3360/4410/4475/4484. The associated Biology prerequisites remain mandatory without an inferred minimum grade. Other unresolved Biology clauses are not generalized. See [full manual audit](./courses/manual-audit-first-subjects.md).
+
+### Confirmed eligibility, internal administration and cross-listing
+
+EXSC-3365 accepts all sixteen matching saved Education/Coaching/Health-PE major profiles OR full instructor permission waiver. ENTR-2241/3241/4241 are normal one-credit classes; advisor credit assignment is internal, without condition/action flag. CRIM-4780 provisionally requires instructor permission only; Business wording explicitly deferred as D16. ECON-3260 and THEO-3260 both require prior THEO-1100 and cannot both be taken/credited, including accepted history. Each further cross-listed pair must be confirmed with the owner; no automatic inference from prose.
+
+[Full major list and implementation limits](./courses/confirmed-crosslisting-and-education-eligibility.md).
+
+### Owner follow-up: Art and remaining Biology grade scope
+
+- ART-3900: junior standing is NOT mandatory; junior-year language is descriptive.
+- ART-4457: Art Education major status AND permission are mandatory; permission does not waive the major restriction.
+- BIOL-3313: minimum C in all three prior prerequisites, BIOL-1121, CHEM-1210 and BIOL-1122.
+- BIOL-3346: minimum C only in CHEM-1210; BIOL-3310 remains required.
+- BIOL-4482: minimum C only in CHEM-2200; BIOL-3305 remains required.
+
+These five answers are confirmed, distinct from the nine previously provisional Biology interpretations. Confusing source wording remains in internal review; no student grades are collected. Five pending records resolved: undergraduate needs-review is now 34; no-cue remains 416. WASM rebuild and both focused actual WASM/HiGHS regressions pass. The suite now contains 65 tests; the full 63-test run was the preceding batch and was not repeated for this targeted follow-up.
+
+### General Studies, History and language-related manual review
+
+Read 100 remaining no-cue descriptions: 72 source-reviewed, eight missed/context clauses exposed, twenty bare or deferred records retained as unverified. Owner confirms HIST-2000 History major/minor OR permission; LATN-4590/4600 prior LATN-1020 AND permission; FREN-3500 one credit, subsequently locked with Florence (D11). GRBK-1550/1750 may both earn credit; GNST-1800 OC is not inherited by its subsequent codes. GRBK-2850 inline/structured gened discrepancy retained without changing memberships.
+
+[Detailed review](./courses/manual-audit-general-studies-history-languages.md).
+
+### Final owner follow-up and verification
+
+FREN-3500 is one credit and deferred with Florence (D11), with future enrollment locked. GNST-3000 and introductory ITAL-1000/1020 are likewise future-locked under D11; GNST-3200 is future-locked under Summer deferral D3. Accepted credit remains usable. GNST-4795 requires instructor permission only and retains zero credits. JOUR-3399 is deleted from catalog and saved extraction at owner direction. No new approval authority, course replacement or Summer/Florence planning behavior was invented.
+
+Current inventory: 1,658 records, including 1,563 undergraduate records (1,550 source descriptions plus 13 incoming placement awards) and 95 graduate evidence records. Saved extraction contains 1,646 courses. Undergraduate review queues: 34 needs-review, 336 no-condition-cue; gened memberships remain 530. Earlier checkpoint counts are historical.
+
+Verification: WASM build, Rust workspace tests and all 69 QA tests pass (including actual Rust WASM/HiGHS regressions). The removed placeholder required updating both inventory assertions. No browser visual verification was performed.
+
+### Remaining undergraduate source pass completed
+
+Read the remaining 336 scan-only descriptions and 34 existing review records, and separately checked all remaining category-condition evidence. Undergraduate scan-only count is now zero. Every one of 327 gened-bearing undergraduate records has a separate condition-review disposition; 530 memberships remain unchanged pending five source discrepancies. New and owner-confirmed rules cover 40 ensemble permission variants, Hebrew/Organ prerequisites, Education major/admission/concurrency boundaries, an Athletic Health Care corequisite, ESL Director alternatives and Theatre administration. Blank Music lessons are intentional, owner confirmed. Twelve normalized Marketing references corrected under the existing MKTG-2100 decision.
+
+Current undergraduate statuses: 693 source-reviewed, 472 explicit-clause reviewed, 227 owner-reviewed, 12 provisional, 46 existing-reviewed, 113 needs-review. The 113 now explicitly include 62 insufficient/administrative-only descriptions and 51 source questions, deferrals or implementation/reference gaps; they are no longer hidden in the scan-only queue. Fourteen distinct absent prerequisite codes affect nineteen records and await owner identification. Do not invent replacements. Graduate evidence is excluded.
+
+All 75 QA tests, Rust workspace tests and the WASM build pass. [Full source-pass ledger, exact remaining issues and gened discrepancies](./courses/remaining-source-pass.md). Earlier counts are historical.
+
+### Missing prerequisite codes: owner chunk 1
+
+Owner confirms the following normalized prerequisite corrections. Original source prose remains evidence; no alias courses or global equivalencies introduced.
+
+| Course | Old reference | Correct prerequisite | Status |
+| --- | --- | --- | --- |
+| ECON-4130 | MATH-2110 | MATH-1220 | Confirmed |
+| ECON-4140 | ECON-2110 | ECON-2100 | Confirmed |
+| FINC-3300 | ECON-2900 | ECON-2090 | PROVISIONAL; revisit |
+| MGMT-2550 | BUSI-1550 | MGMT-1550 | Confirmed |
+| MGMT-4730 | BUSI-4500 | MGMT-4500 | Confirmed |
+| ENGL-3260 | ENGL-1030 | HONR-1030 | Confirmed |
+
+ECON-4130 retains ECON-3100 AND (BUSI-2650 OR MATH-1220) AND senior standing. ECON-4140 retains ECON-2090 AND ECON-2100. FINC-3300 retains FINC-3100 AND provisionally ECON-2090. ENGL-3260 retains ENGL-1010 OR HONR-1030. All are prior-only. FINC-3300 is an active provisional review item, not an explicitly deferred question.
+
+Six missing-reference records resolved: thirteen records still reference eight distinct absent codes. Undergraduate needs-review now 107; owner-reviewed 232; provisional 13. Source-reviewed 693, explicit-clause reviewed 472, existing-reviewed 46 unchanged. Earlier ledger counts are historical.
+
+Verification for chunk 1: WASM rebuild and all eight course-record tests pass. Full QA was not repeated for these six data corrections.
+
+### Missing prerequisite codes: owner chunk 2
+
+- ATHC-3361 and ATHC-3362: replace prior EXSC-2210 with prior EXSC-2211 (First Aid & Basic Life Support). All other prerequisites remain.
+- EENG-4210: remove obsolete EENG-3090 corequisite entirely, no replacement. Only prior EENG-3210 remains. No EENG-3090 course record exists or is created.
+- ENTR-4900: replace prior ENTR-4110 with prior ENTR-4100 (Social Entrepreneurship); retain ENTR-3100, ENTR-3110 and ENTR-3120.
+
+These are owner-confirmed, not provisional. Original source wording remains evidence. Four missing-reference records resolved: nine records still reference five distinct absent codes. Undergraduate needs-review now 103; owner-reviewed 236; provisional 13 (including FINC-3300); source-reviewed 693, explicit-clause reviewed 472 and existing-reviewed 46 unchanged. Earlier ledger counts are historical.
+
+### Missing prerequisites: chunk 3 and MILS correction
+
+- LATN-3190 requires prior LATN-1020, replacing absent LATN-3000; owner confirmed.
+- MGMT-4450 requires prior MGMT-4440, replacing MGMT-3450; owner confirmed. MGMT-4440 itself is absent from both course records and saved extraction. Its title, credits, offering and enrollment conditions still need evidence. No fabricated record or fallback substituted.
+- Owner RETRACTS the proposed MILS-3480 to MILS-3440 replacement. MILS-4040 keeps prior MILS-3480 and its existing MILS-1000 prior-or-same corequisite.
+- Added MILS-3480 Leading People II from owner screenshot: 3 credits, every Spring, University of Kansas location. Prior MILS-3440 mandatory. Appropriate leadership lab mandatory in the SAME semester; lab code is not identified, remains unresolved. No extra junior/senior standing inferred from descriptive audience wording.
+- Thus the recursive chain is MILS-4040 -> prior MILS-3480 -> prior MILS-3440. Missing lab identity on the new course remains a coverage gap, not a waiver or an invented lab-code pool.
+
+Evidence: owner-supplied screenshot codex-clipboard-a61cbbf5-ea58-4974-8fdb-d77c2d9b3bf9.png; title, description, requisite text, offering and location transcribed into the course record with attachment provenance. No source URL was supplied. Saved extraction remains unchanged: this is supplemental owner evidence, not a claim that the old extraction contained the course. Inventory now 1,659 records, 1,564 undergraduate (1,550 catalog descriptions, one supplemental screenshot course, thirteen incoming placement awards), 95 graduate evidence. Gened memberships unchanged at 530.
+
+Seven records still reference three absent codes: MGMT-4440, MUSC-1000 and MUSC-1001. MILS-3480 no longer counts as an absent course; its explicit lab requirement remains unresolved. Earlier counts are historical.
+
+### Leadership Laboratory deferral and MGMT-4440 provenance
+
+Owner explicitly defers Military Science Leadership Laboratory requirements: D17 in the single deferral register. Affected course records: MILS-1440, MILS-1480, MILS-2840, MILS-2880, MILS-3440, MILS-3480, MILS-4040, MILS-4080. Former normalized lab companion conditions and unresolved lab wording are retained in deferred_conditions, outside active solver requirements/action flags. MILS-1480 keeps prior MILS-1440; MILS-4040 keeps prior MILS-3480; MILS-4080 keeps prior MILS-4040. MILS-3480 keeps prior MILS-3440. The distinct Army Leadership Practicum reciprocal conditions are unchanged. Leadership Laboratory course records remain catalog evidence; no deletion or invented replacement. This supersedes the earlier unresolved-lab question and previous lab-coverage-gap test expectation.
+
+MGMT-4440 originated in the owner's correction of MGMT-3450 for MGMT-4450. It was not found in either authoritative course records or saved catalog extraction. The owner-corrected prerequisite is retained, with the missing target record explicitly unresolved. No claim was made that a catalog page supplied MGMT-4440.
+
+### MGMT-4450 excluded by owner
+
+Owner directs dropping MGMT-4450 Business Plan Development from future solver enrollment, suspecting it is a relic. This is an owner exclusion, not independent confirmation of retirement and not a new institutional rule. The existing course-owned availability guard blocks it even when course-rule/gened switches are disabled. Already-earned credit remains accepted. No program slice currently references this course.
+
+Retain its source information: 3 credits, offered at department discretion, published MGMT-3450 prerequisite, owner correction to MGMT-4440 (missing). MGMT-4440 is now archived prerequisite evidence for an excluded course, not an active request to create a course. Do not fabricate its title, credits or conditions. Course record and saved extraction retained; only future solver eligibility removed.
+
+Only MUSC-1000 and MUSC-1001 remain absent prerequisite codes affecting potentially enrollable courses (six records). Existing broader source gaps and explicit deferrals remain.
+
+### Historical Music codes supplied by owner
+
+Owner quotes an old catalog (edition not supplied): MUSC-1001 Music Theory and Aural Skills I, 3 credits; MUSC-1002 Music Theory and Aural Skills II, 3 credits. These are historical combined courses, not nonexistent inventions. Do not add them as future 2026-27 offerings or assume a one-to-one equivalency.
+
+Current saved records split Theory I (MUSC-1010, 3 credits) from Aural Skills I (MUSC-1020, 1 credit), and Theory II (MUSC-1011, 3 credits) from Aural Skills II (MUSC-1021, 1 credit). Owner has not yet confirmed whether the stale Composition prerequisite MUSC-1001 should become MUSC-1010 alone or the pair MUSC-1010 AND MUSC-1020. Retain its existing alternative MUSC-1011. No change to solver prerequisites or credits from this historical quotation alone. MUSC-1000 in Woodwind Methods remains a separate unidentified reference.
+
+### Historical Music fundamentals code identified
+
+Owner additionally quotes the old catalog: MUSC-1000 Fundamentals of Music Theory and Aural Skills, 2 credits. This identifies Woodwind Methods MUSC-2211's historical MUSC-1000 OR MUSC-1010 prerequisite branch. It is distinct from historical MUSC-1001 (combined Theory/Aural I, 3 credits) and MUSC-1002 (combined Theory/Aural II, 3 credits). Old catalog edition is unspecified.
+
+All three historical titles/credit amounts are owner-supplied evidence. No historical code is added as a future 2026-27 course, mapped automatically to a modern course, or discarded as an assumed typo. Current Composition replacement (1010 alone versus 1010 AND 1020, preserving OR 1011) and Woodwind Methods replacement remain unconfirmed. Earlier references to unidentified MUSC-1000 are superseded as to its historical identity, but not its current solver treatment.
+
+### Modern Music alternative named by owner
+
+Owner states the modern requirement is Music Theory I OR Fundamentals I. Music Theory I is MUSC-1010 in current records. No current course titled Fundamentals I was found in the saved course records, so its current code remains to be identified. Do not invent a code or infer that the historical 2-credit MUSC-1000 is automatically a modern offering. The immediate discussion concerns Woodwind Methods; do not also rewrite the five Composition requirements without confirming their scope. No solver condition changed by this statement while the Fundamentals target code is unresolved.
+
+### Woodwind Methods modern prerequisite resolved
+
+Owner clarifies: use Aural Skills I for the alternative previously described as Fundamentals I. MUSC-2211 Woodwind Methods now requires prior MUSC-1010 (Music Theory I) OR prior MUSC-1020 (Aural Skills I). Either suffices; neither can be taken only concurrently. No extra aural/theory combination, minimum grade, historical equivalency or invented Fundamentals course added. Original MUSC-1000 source wording remains historical evidence.
+
+This resolves Woodwind Methods only. Five Composition records still contain historical MUSC-1001 OR MUSC-1011 and await their current requirement; do not silently apply this Woodwind clarification to them. MGMT-4440 remains archived evidence for the owner-excluded MGMT-4450.
+
+### Composition prerequisite resolved: Aural Skills I OR Music Theory II
+
+Owner confirms MUSC-2002, MUSC-3001, MUSC-3002, MUSC-4001 and MUSC-4002 require prior MUSC-1020 (Aural Skills I) OR prior MUSC-1011 (Music Theory II). Either course independently satisfies the direct prerequisite. No new minimum grade or extra conjunct imposed. Music Theory II retains its own recursive prerequisites (prior MUSC-1010 AND MUSC-1020, C- or better); accepted completed courses remain upstream accepted evidence. MUSC-2001's separately published Music Theory II-only prerequisite is unchanged. Woodwind Methods retains its distinct prior MUSC-1010 OR MUSC-1020 rule.
+
+Historical MUSC-1001 combined-course prose remains as source evidence, not a future course/alias or current prerequisite. All normalized undergraduate enrollment-condition course references now resolve to existing records for courses eligible for future enrollment. The sole remaining absent normalized target is MGMT-4440 on owner-excluded MGMT-4450, retained as archived evidence. This statement covers enrollment-condition references only, not complete program/offerings/graduation-policy enforcement.
+
+### Gened discrepancies: first owner answers
+
+- BIOL-1050 Microbial World: owner confirms NW and SM. Add NW membership; existing SM remains. Whether it supplies the full-pathway lab component is a separate question asked because the saved description does not identify a lab. Do not infer lab status from four credits alone.
+- GRBK-2850 Great Books Renaissance World: owner confirms PI, WC and WP. Existing tags are correct; no PC eligibility. Mark both internal discrepancy entries resolved while retaining original conflicting prose.
+
+These confirmations supersede earlier pending membership questions; lab status is not yet answered. Remaining gened discrepancies are GRBK-3750, GRDN-4400 and POLS-2010.
+
+### BIOL-1050 lab confirmation and gened update completed
+
+Owner confirms BIOL-1050 Microbial World includes a lab. It now owns NW AND SM eligibility and natural_world_lab=true. Its integrated lab can satisfy the full Natural World lab component; no separate companion course invented. The full pathway still needs its overall seven-credit/two-prefix distribution; this single four-credit course alone does not complete full-pathway Natural World. Reduced pathway remains one eligible course.
+
+GRBK-2850 PI/WC/WP confirmation is already recorded. Both courses' internal source discrepancies are marked owner-resolved, with original conflicting wording retained. Gened memberships increase from 530 to 531, across the same 327 gened-bearing undergraduate records. Earlier 530 counts are historical.
+
+### Remaining gened discrepancies resolved by owner
+
+- GRBK-3750 Great Books Modern World: PC and WC. No HI membership.
+- GRDN-4400 Design for Social Good: PC. Added the missing membership; existing Graphic Design-major/senior entry rules unchanged.
+- POLS-2010 Comparative World Government and Politics: PC only. No GP membership.
+
+These answers complete the five identified inline/category-list discrepancy questions, together with BIOL-1050 NW/SM with lab and GRBK-2850 PI/WC/WP. Original conflicting source prose remains evidence; internal review statuses are owner-resolved rather than pending. Memberships now total 532 across 328 gened-bearing undergraduate records; GRDN-4400 gained its first membership. Source extraction remains unchanged as evidence. Earlier counts/questions are historical.
+
+### 2026-11-29: prerequisite pools and explicit PHIL deferral
+
+Owner confirms CIVL-4600 uses the Civil Engineering major's technical-elective pool; this is not any two arbitrary CIVL courses. Saved program source lists CIVL-3550/4140/4160/4210/4320/4440/4510/4530, then appends (or any CIVL-3000+ course) beside the final item. Follow-up asks whether that broadens the entire pool or only the final option. Do not invent its scope. Group design reports/presentations are coursework, not added prerequisites.
+
+PHIL-4800 final literature/fine-arts interpretation is explicitly deferred under D18. Owner provisionally authorizes AE gened courses: prior (PHIL-2100 OR PHIL-2310) AND two distinct prior AE-eligible courses. Eligibility is derived from each course's AE tag, not from whether that course happens to be allocated to AE in the final schedule. No extra AE allocation demanded. The shared generic gened_category selector is materialized before recursive prerequisite closure/binding so new AE-tagged courses enter the pool automatically. Course prerequisites and eligibility conditions still apply to future enrollment. This is an owner-authorized provisional rule, not a catalog conclusion.
+
+### 2026-11-29: Civil technical-elective scope resolved
+
+Owner confirms the any CIVL-3000+ wording broadens the WHOLE technical-elective pool, not only the CIVL-4530 option. CIVL-4600 requires two distinct eligible courses completed beforehand. Pool uses a generic prefix/minimum-number filter over undergraduate course records, excluding the Civil major's fixed required CIVL courses under the previously confirmed rule that electives are additional within a major. No new research/lab exclusion invented. Current eligible pool: CIVL-3550, CIVL-4140, CIVL-4160, CIVL-4210, CIVL-4320, CIVL-4440, CIVL-4510, CIVL-4530.
+
+Excluded fixed required CIVL 3000+ courses from the saved Civil Engineering BS requirements: CIVL-3010, CIVL-3020, CIVL-3120, CIVL-3230, CIVL-3310, CIVL-3510, CIVL-4600, CIVL-4700. In particular the capstone cannot satisfy its own prerequisite. Future CIVL 3000+ courses enter the pool automatically unless recorded as excluded requirements. This connects the capstone prerequisite; Civil Engineering's full program normalization remains separate pending work. Source: saved Civil Engineering program requirements. The prior ambiguity is now resolved; do not re-ask it.
+
+### 2026-11-29: Thesis and Junior Recital standing confirmed
+
+Owner confirms PHIL-4920 Senior Thesis requires Philosophy major AND senior credit standing AND department permission. These are three independent mandatory conjuncts: permission cannot waive major status or standing. Junior-year application prose creates no extra term-relative scheduling gate. Department approval follows normal assumed-permission/action-flag handling.
+
+Owner confirms MUSC-3997 Junior Recital requires junior-or-higher credit standing (including the established transfer junior threshold). Keep its zero-credit amount. No added permission, optionality-based waiver or calendar junior-year rule. Both prior source questions are resolved.
+
+
+### 2026-11-30: International status and swimming proficiency
+
+Owner confirmed adding an international-student checkbox. ESLG-2930 fulfills language Core when the student reports international status AND a nonempty native-language list excluding English. Missing status/language evidence does not grant fulfillment. This applies to full language Core and the reduced language alternative. Its OC membership and prior ESLG-2040 OR ESL Director permission enrollment condition remain unchanged. The course owns its conditional Core eligibility metadata; it is not a restriction on enrolling in ESLG-2930. QA import/export preserves the checkbox; older cases default false.
+
+Owner confirms EXSC-SWMP is Fitness fulfillment at zero credits. Provisionally accept it only as an already-earned swimming proficiency award, never future enrollment. The QA accepted-award picker includes it with source proficiency, distinct from language placement. Incoming awards cannot be assigned positive credits or future terms; they do not create college-earned transfer credits. Revisit the incoming-only restriction later: this is provisional owner policy, not a catalog conclusion. Original source prose remains recorded. Existing lower-language-placement expansion remains limited to numeric P awards.
+
+
+### 2026-11-30: Study abroad deferred; comprehensive exam policy checked
+
+Owner explicitly defers SPAN-3500 with all other study abroad. D11 now includes Spanish study-abroad context alongside existing Florence/French deferrals. SPAN-3500 future enrollment is blocked through the existing generic guard even with normalized course rules disabled; accepted one-credit GP remains usable. No approved-study-abroad checkbox is added.
+
+Comprehensive exams: the 2026-27 college-wide policy requires a comprehensive exam OR a department-designated senior project for each major, including each major in a multiple-major plan. It says usually eighth semester, not a mandatory eight-term horizon. [Courses of Instruction](https://coursecatalog.benedictine.edu/courses-instruction/) and [Academic Regulations](https://coursecatalog.benedictine.edu/academic-regulations-procedures/). Chemistry BA explicitly lists CHEM-COMP at zero credits. All 44 undergraduate COMP records currently have zero credits and no normalized prerequisite; their saved descriptions contain no named course prerequisites. CRIM-COMP explicitly says required for graduating seniors, so no blanket claim that every record has no standing/timing issue. Most descriptions are blank. Do not invent a prior course, force term eight, or add COMP on top of a department-designated project without checking that program. Owner's tentative no-prerequisite interpretation is being checked, not treated as blanket final policy.
+
+
+### 2026-11-30: Comprehensive exam timing confirmed
+
+Owner directs COMP enrollment in fall or spring of the final academic year. All 44 undergraduate COMP records now carry the shared calendar:final-academic-year condition, zero credits, no additional course prerequisites. Academic year is fall/spring, computed from the chosen starting season and horizon; a fall-ending horizon permits its final fall, not the preceding spring from another academic year. Accepted exams remain completed history. No fixed eighth-semester or senior-credit cutoff. The calendar fact cannot be overwritten through QA context facts. Existing program COMP requirements remain in place; mappings for programs currently missing a COMP (including programs with senior-project alternatives) still require separate reconciliation, not guessed codes.
+
+
+### 2026-11-30: Art and Graphic Design comprehensive replacements
+
+Owner confirms ART-4901 replaces the Art BA comprehensive exam and GRDN-4500 replaces the Graphic Design BA comprehensive exam. Both courses are already fixed program requirements. Recorded the replacement in program notes; no additional COMP requirement, invented course code, or new timing/prerequisite added to these capstones. Remaining five implemented major entries to reconcile: French BA, Spanish BA, non-teaching Social Science BA, and both Evangelization & Catechesis specializations. Theology already has COMP-or-thesis.
+
+
+### 2026-11-30: Comprehensive reconciliation and coordinated majors
+
+Owner confirms SOSC-COMP. Added it to the implemented non-teaching Social Science BA. Also connected source-confirmed FREN-COMP, SPAN-COMP and EVCA-COMP in both EVCA specializations. Art ART-4901 and Graphic Design GRDN-4500 replacements remain their existing required courses. Theology retains its COMP-or-thesis choice.
+
+Coordinated double majors are NOT fully implemented. The solver can combine independent program requirements and share courses, and its generic ProgramDependency supports required partner majors, but it has no implemented Social Science plus Secondary Education profile or combination-specific requirement adjustments. Current Social Science profile explicitly covers non-teaching only. Secondary Education was explicitly shelved under D10; retain that deferral until owner reopens it. Future combined-program work must represent actual pair-specific requirements, partner selection and separate exam/project requirements from sources/owner confirmation, not assume a simple union is sufficient. Merely collecting Education major context facts for course eligibility is not curriculum implementation.
+
+
+### 2026-11-30: Owner resolves BME identity and Raven Regiment
+
+Use a standalone Bachelor of Music Education (BME). Owner considers the Music/Secondary Education double-major wording outdated; do not require or award an additional Secondary Education BA for the BME pathway. Keep published BME teacher-education coursework within BME. The former Music credential question is resolved by owner direction, not a pending ambiguity.
+
+Raven Regiment participation counts as varsity-sport participation for the existing Fitness pathway. Fitness CAN be met through that participation; it is not automatically fulfilled by selecting BME, enrolling in an unrelated ensemble, or merely having the BME activity note. The student must report varsity participation to unlock EXSC-1111 under the existing rule. Preserve its provisional overload exemption and D15 review. No new Regiment-specific course code or automatic enrollment inferred. BME foreign-language waiver remains separate.
+
+
+### 2026-11-30: Optional pilot/topic/internship/co-op selection policy
+
+Owner directs: never automatically schedule pilot, special-topic, internship or cooperative/experiential courses unless explicitly required by the selected program. Recorded required-only automatic selection on 47 undergraduate records identified by reviewed titles, plus INTB-4780 Experiential Learning from the question batch. Existing prerequisites/credits/gened evidence remain unchanged. Accepted history remains usable; an elective-pool listing alone does not make a course explicitly required. QA term locks do not bypass this policy; the dedicated substitution flow is future work. This supersedes automatic use of these optional courses under earlier provisional elective eligibility; D4 eligibility remains available for accepted history and future explicit substitutions.
+
+Future UI: student manually substitutes a concrete special-topic offering with offering year/term, actual credits, approved gened memberships and prerequisites, and solver reoptimizes all resulting requirements. Different enrollments remain distinct instances. Do not attach a particular topic's geneds permanently to every offering of its catalog code, infer eligibility, or silently manufacture a course instance. Preserve catalog-level versus offering-level source/provenance. No such UI or arbitrary gened override implemented now.
+
+
+### 2026-11-30: Engineering sequence completion and enforcement regression tests
+
+Connected course-owned elective_companion_codes and elective_companion_programs for ENGR-3901/3902. For an engineering elective allocation of either course, the other must be credited somewhere in the plan or accepted history. Reuses generic allocation-presence MIP/audit policy; no course-pair branch in solver. Does not require simultaneous enrollment, prior completion relative to the first course, or allocation of both to one bucket. Existing Engineering-major and junior-standing enrollment conditions remain unchanged. No new elective pool membership is created. Mechanical Engineering already had an equal-allocation companion rule; replaced that stronger rule with completion-presence semantics.
+
+Companion candidates join recursive dependency closure, including when the triggering course is accepted history. Excluded/missing companions leave elective allocation unavailable; they do not silently waive the condition. Other program uses and course enrollment alone are not constrained by an engineering-elective-only rule.
+
+New tests exercise both sequence directions across four Engineering scopes, prior accepted companions, a later-semester companion, unavailable companion infeasibility, independent audit rejection, unrelated program/enrollment-only freedom, and actual Mechanical Engineering attachment. Browser WASM tests check catalog-owned prior prerequisites in Theology, Management and Economics against concurrent placement and corrupted solution witnesses. Further audit-corruption tests remove required Core language/Fitness and NW/WC allocations from a valid plan and require rejection. Existing suite covers nested alternatives, permission scope, native language, placement, credit exclusion, gened sharing, transfer paths and labs; these tests validate implemented rules, not unreviewed/deferred catalog policy.

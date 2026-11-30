@@ -121,3 +121,10 @@ One course's earned credits count once toward total degree credits, even when it
 Keep recommendations separately from hard requirements. Keep suggested term sequences separately from required ordering. Preserve both sides of a conflicting catalog claim and the question sent to the owner. Record owner corrections as evidence, with superseded decisions retained in history.
 
 Every import should support coverage states such as discovered, extracted, normalized, reviewed, and blocked-on-question. A page being fetched must never imply that its rules are fully verified.
+
+
+### 2026-11-30: Optional pilot/topic/internship/co-op selection policy
+
+Owner directs: never automatically schedule pilot, special-topic, internship or cooperative/experiential courses unless explicitly required by the selected program. Recorded required-only automatic selection on 47 undergraduate records identified by reviewed titles, plus INTB-4780 Experiential Learning from the question batch. Existing prerequisites/credits/gened evidence remain unchanged. Accepted history remains usable; an elective-pool listing alone does not make a course explicitly required. QA term locks do not bypass this policy; the dedicated substitution flow is future work. This supersedes automatic use of these optional courses under earlier provisional elective eligibility; D4 eligibility remains available for accepted history and future explicit substitutions.
+
+Future UI: student manually substitutes a concrete special-topic offering with offering year/term, actual credits, approved gened memberships and prerequisites, and solver reoptimizes all resulting requirements. Different enrollments remain distinct instances. Do not attach a particular topic's geneds permanently to every offering of its catalog code, infer eligibility, or silently manufacture a course instance. Preserve catalog-level versus offering-level source/provenance. No such UI or arbitrary gened override implemented now.

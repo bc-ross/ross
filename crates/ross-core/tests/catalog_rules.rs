@@ -91,8 +91,8 @@ fn category_inventory_is_complete_and_counts_eligibility_only() {
     .iter()
     .map(|cat| gened_pools::pool(cat).unwrap().len())
     .sum();
-    // Owner-confirmed MKTG-3100/2100 correction collapses one duplicate OC membership.
-    assert_eq!(count, 530);
+    // Owner corrections collapse a duplicate Marketing OC membership and add BIOL-1050 NW.
+    assert_eq!(count, 532);
     for cat in ["AE", "HI", "GP", "WP", "WC"] {
         assert!(gened_pools::pool(cat).unwrap().contains(&"ENGL-1550"));
     }
@@ -384,7 +384,7 @@ fn saved_source_inventory_is_evidence_not_silently_normalized_policy() {
         "../../../catalog/2026-27/source-extraction.json"
     ))
     .unwrap();
-    assert_eq!(snapshot["courses"].as_array().unwrap().len(), 1647);
+    assert_eq!(snapshot["courses"].as_array().unwrap().len(), 1646);
     assert_eq!(snapshot["categories"].as_array().unwrap().len(), 13);
     assert_eq!(snapshot["status"], "source-extraction-not-reviewed-rules");
     let names = [
@@ -409,12 +409,21 @@ fn saved_source_inventory_is_evidence_not_silently_normalized_policy() {
             .iter()
             .find(|c| c["name"] == name)
             .unwrap();
-        let recorded: BTreeSet<_> = source["codes"]
+        let mut recorded: BTreeSet<_> = source["codes"]
             .as_array()
             .unwrap()
             .iter()
             .map(|v| catalog::canonical_course_code(v.as_str().unwrap()))
             .collect();
+        // Owner confirms Microbial World supplies NW despite the category-list omission.
+        // Keep the original extraction as evidence of that discrepancy.
+        if id == "NW" {
+            recorded.insert("BIOL-1050".into());
+        }
+        // Owner confirms Design for Social Good supplies PC despite the list omission.
+        if id == "PC" {
+            recorded.insert("GRDN-4400".into());
+        }
         assert_eq!(
             recorded,
             gened_pools::pool(id)

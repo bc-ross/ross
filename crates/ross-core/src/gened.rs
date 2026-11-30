@@ -12,6 +12,7 @@ pub enum Source {
     Ib,
     Clep,
     Placement,
+    Proficiency,
     Unresolved,
 }
 #[derive(Clone, Debug)]

@@ -3,6 +3,68 @@ use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 
 #[test]
+fn classics_capstone_pool_includes_every_current_4000_level_latin_course() {
+    let data: Value =
+        serde_json::from_str(include_str!("../../../catalog/2026-27/courses.json")).unwrap();
+    let records = data["courses"].as_array().unwrap();
+    let expected: BTreeSet<_> = records
+        .iter()
+        .filter_map(|record| {
+            let code = record["code"].as_str()?;
+            let number = code.strip_prefix("LATN-")?.parse::<u32>().ok()?;
+            (record["scope"] == "undergraduate" && (4000..5000).contains(&number)).then_some(code)
+        })
+        .collect();
+    let capstone = records
+        .iter()
+        .find(|record| record["code"] == "CLSC-4440")
+        .unwrap();
+    let condition = &capstone["enrollment_condition"];
+    assert_eq!(condition["timing"], "prior");
+    assert_eq!(condition["count"], 1);
+    let actual: BTreeSet<_> = condition["pool"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_str().unwrap())
+        .collect();
+    assert!(!expected.is_empty());
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn every_explicit_language_placement_reference_has_an_incoming_zero_credit_equivalent() {
+    let data: Value =
+        serde_json::from_str(include_str!("../../../catalog/2026-27/courses.json")).unwrap();
+    let courses = data["courses"].as_array().unwrap();
+    let mut references = BTreeSet::new();
+    for c in courses.iter().filter(|c| {
+        ["FREN-", "SPAN-", "LATN-", "GREK-", "ITAL-"]
+            .iter()
+            .any(|prefix| c["code"].as_str().unwrap().starts_with(prefix))
+    }) {
+        for clause in c["clause_evidence"].as_array().unwrap() {
+            let text = clause["source_text"].as_str().unwrap();
+            if let Some((base, _)) = text.split_once(" or placement") {
+                references.insert(base.trim());
+            }
+        }
+    }
+    assert!(!references.is_empty());
+    for base in references {
+        let code = format!("{base}P");
+        let award = courses
+            .iter()
+            .find(|c| c["code"] == code)
+            .unwrap_or_else(|| panic!("Missing placement equivalent for {base}"));
+        assert_eq!(award["credits"], 0);
+        assert_eq!(award["incoming_only"], true);
+        assert_eq!(award["prerequisite_equivalent_to"], base);
+        assert!(award["enrollment_condition"].is_null());
+    }
+}
+
+#[test]
 fn reverse_gened_indexes_are_exactly_derived_from_course_records() {
     let data: Value =
         serde_json::from_str(include_str!("../../../catalog/2026-27/courses.json")).unwrap();
@@ -49,7 +111,7 @@ fn uncertain_course_prose_is_preserved_as_unresolved_evidence() {
             .iter()
             .filter(|c| c["scope"] == "undergraduate")
             .count(),
-        1561
+        1564
     );
     assert!(
         !courses
@@ -205,4 +267,71 @@ fn robotics_math_pool_includes_every_course_strictly_above_1120() {
     assert_eq!(actual, expected);
     assert!(!actual.contains("MATH-1120"));
     assert!(!actual.contains("MATH-1040"));
+}
+
+#[test]
+fn source_pass_leaves_no_scan_only_undergraduate_record_or_untracked_missing_reference() {
+    let data: Value =
+        serde_json::from_str(include_str!("../../../catalog/2026-27/courses.json")).unwrap();
+    let records = data["courses"].as_array().unwrap();
+    let codes: BTreeSet<_> = records
+        .iter()
+        .map(|c| c["code"].as_str().unwrap())
+        .collect();
+    fn references<'a>(value: &'a Value, out: &mut Vec<&'a str>) {
+        if value["kind"] == "course" {
+            out.push(value["code"].as_str().unwrap());
+        }
+        if let Some(pool) = value["pool"].as_array() {
+            out.extend(pool.iter().map(|v| v.as_str().unwrap()));
+        }
+        if let Some(children) = value["children"].as_array() {
+            for child in children {
+                references(child, out);
+            }
+        }
+        if let Some(child) = value.get("child") {
+            references(child, out);
+        }
+    }
+    for record in records.iter().filter(|c| c["scope"] == "undergraduate") {
+        assert_ne!(
+            record["condition_status"], "no-condition-cue-found",
+            "{}",
+            record["code"]
+        );
+        if !record["geneds"].as_array().unwrap().is_empty() {
+            assert!(
+                matches!(
+                    record["gened_condition_review"]["status"].as_str(),
+                    Some(
+                        "reviewed-source-batch"
+                            | "reviewed-companion-completion"
+                            | "reviewed-owner"
+                    )
+                ),
+                "{}",
+                record["code"]
+            );
+        }
+        let mut refs = vec![];
+        references(&record["enrollment_condition"], &mut refs);
+        for code in refs.into_iter().filter(|code| !codes.contains(code)) {
+            assert_eq!(
+                record["condition_status"], "needs-review",
+                "{}: {code}",
+                record["code"]
+            );
+            assert!(
+                record["unresolved"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|u| u["type"] == "missing_course_reference"
+                        && u["source_text"].as_str().unwrap().contains(code)),
+                "{}: {code}",
+                record["code"]
+            );
+        }
+    }
 }

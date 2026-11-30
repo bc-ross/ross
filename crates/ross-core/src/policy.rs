@@ -323,7 +323,7 @@ pub fn audit(p: &Problem, plan: &Plan) -> Result<(), String> {
                 .iter()
                 .any(|&i| plan.placements[i] != crate::Placement::Omitted)
         {
-            return Err("Gened course lacks its required lecture/lab companion".into());
+            return Err("Allocated course lacks its required completion companion".into());
         }
     }
     validate_program_dependencies(p)?;

@@ -26,6 +26,25 @@ struct InputCourse {
 }
 
 pub fn request(input: Value) -> Result<Value, String> {
+    let start_season = match input.get("startSeason") {
+        None => "fall",
+        Some(value) => value
+            .as_str()
+            .filter(|v| ["fall", "spring"].contains(v))
+            .ok_or("startSeason must be fall or spring")?,
+    };
+    if input
+        .get("varsitySport")
+        .is_some_and(|value| !value.is_boolean())
+    {
+        return Err("varsitySport must be a boolean".into());
+    }
+    if input
+        .get("internationalStudent")
+        .is_some_and(|v| !v.is_boolean())
+    {
+        return Err("internationalStudent must be a boolean".into());
+    }
     if input["op"] == "catalog" {
         let source: Value =
             serde_json::from_str(include_str!("../../../catalog/2026-27/courses.json"))
@@ -50,7 +69,7 @@ pub fn request(input: Value) -> Result<Value, String> {
                 }
                 let gened = ["AE","F","HI","MR","PI","NW","PC","GP","OC","SM","VC","WP","WC"].iter().any(|category| crate::gened_pools::pool(category).is_some_and(|pool|pool.contains(&code.as_str())));
                 let core = code.starts_with("EXSC-") || code.starts_with("MILS-") || ["ENGL-1000","ENGL-1010","THEO-1100","PHIL-2100","PHIL-2310"].contains(&code.as_str()) || geneds::language_codes().contains(&code.as_str());
-                Some(json!({"code":code,"credits":credits,"title":row["title"],"genedCandidate":gened||core,"incomingOnly":row["incoming_only"].as_bool().unwrap_or(false)}))
+                Some(json!({"code":code,"credits":credits,"title":row["title"],"genedCandidate":gened||core,"incomingOnly":row["incoming_only"].as_bool().unwrap_or(false),"incomingSource":row["incoming_source"].as_str().unwrap_or("placement")}))
             })
             .collect();
         return Ok(
@@ -61,20 +80,23 @@ pub fn request(input: Value) -> Result<Value, String> {
         serde_json::from_value(input["courses"].clone()).map_err(|e| e.to_string())?;
     for course in &mut inputs {
         if rules::record(&course.code).is_some_and(|r| r["incoming_only"] == true) {
+            let source = rules::record(&course.code)
+                .and_then(|r| r["incoming_source"].as_str())
+                .unwrap_or("placement");
             if !course.completed || course.credits != 0 || course.term.is_some() {
                 return Err(format!(
-                    "{} is accepted zero-credit placement only, not future enrollment",
+                    "{} is accepted zero-credit award only, not future enrollment",
                     course.code
                 ));
             }
             if course
                 .source
                 .as_deref()
-                .is_some_and(|s| s != "placement" && s != "unknown")
+                .is_some_and(|s| s != source && s != "unknown")
             {
-                return Err("Placement records must use the placement source".into());
+                return Err(format!("Incoming award must use the {source} source"));
             }
-            course.source = Some("placement".into());
+            course.source = Some(source.into());
         }
     }
     let excluded_codes: BTreeSet<String> = serde_json::from_value::<Vec<String>>(
@@ -93,6 +115,13 @@ pub fn request(input: Value) -> Result<Value, String> {
         serde_json::from_value(input["maxima"].clone()).map_err(|e| e.to_string())?;
     if inputs.len() > 2000 || maxima.is_empty() || maxima.len() > 20 {
         return Err("QA limit: 2000 candidates, 1–20 future terms".into());
+    }
+    for course in &mut inputs {
+        if let Some(exempt) =
+            rules::record(&course.code).and_then(|record| record["overload_exempt"].as_bool())
+        {
+            course.exempt = exempt;
+        }
     }
     let codes: Vec<_> = inputs
         .iter()
@@ -123,6 +152,30 @@ pub fn request(input: Value) -> Result<Value, String> {
         policy: Default::default(),
     };
     p.policy.allow_assumed_permission = input["allowPermission"].as_bool().unwrap_or(true);
+    p.policy.facts.insert(
+        "calendar:spring".into(),
+        (0..p.academic_maxima.len())
+            .map(|t| (t % 2 == 0) == (start_season == "spring"))
+            .collect(),
+    );
+    p.policy.facts.insert(
+        "calendar:final-term".into(),
+        (0..p.academic_maxima.len())
+            .map(|t| t + 1 == p.academic_maxima.len())
+            .collect(),
+    );
+    let season_offset = usize::from(start_season == "spring");
+    let final_year = (p.academic_maxima.len() - 1 + season_offset) / 2;
+    p.policy.facts.insert(
+        "calendar:final-academic-year".into(),
+        (0..p.academic_maxima.len())
+            .map(|t| (t + season_offset) / 2 == final_year)
+            .collect(),
+    );
+    p.policy.facts.insert(
+        "student:varsity-sport".into(),
+        vec![input["varsitySport"].as_bool().unwrap_or(false); p.academic_maxima.len()],
+    );
     for (i, c) in inputs.iter().enumerate() {
         if c.completed && excluded_codes.contains(&codes[i]) {
             return Err("Cannot exclude accepted history".into());
@@ -148,7 +201,14 @@ pub fn request(input: Value) -> Result<Value, String> {
         if excluded_codes.contains(&codes[i]) {
             p.courses[i].offered.clear();
         }
+        if !c.completed
+            && rules::record(&codes[i])
+                .is_some_and(|record| record["future_enrollment_deferred"].is_string())
+        {
+            p.courses[i].offered.clear();
+        }
     }
+    rules::append_identity_exclusions(&mut p, &codes);
     let selected: Vec<String> =
         serde_json::from_value(input["programs"].clone()).map_err(|e| e.to_string())?;
     if selected.is_empty() {
@@ -157,6 +217,22 @@ pub fn request(input: Value) -> Result<Value, String> {
     let nursing = selected.iter().any(|p| p == "nursing-bsn");
     for program in selected {
         programs::append(&mut p, &codes, &program, 1)?;
+    }
+    // Optional topic/internship/co-op offerings require a future student substitution flow.
+    // Only an individually required program course can bypass automatic-selection policy.
+    for (i, code) in codes.iter().enumerate() {
+        let required = p.requirements.iter().any(|r| {
+            r.scope.starts_with("program:")
+                && r.id == format!("{}:{code}", r.scope)
+                && r.minimum_courses > 0
+                && r.eligible.as_slice() == [i]
+        });
+        if !p.courses[i].completed
+            && !required
+            && rules::record(code).is_some_and(|r| r["automatic_selection"] == "required-only")
+        {
+            p.courses[i].offered.clear();
+        }
     }
     let rule_report = if input["includeCourseRules"].as_bool().unwrap_or(true) {
         rules::apply(&mut p, &codes, &input, &excluded_codes)?

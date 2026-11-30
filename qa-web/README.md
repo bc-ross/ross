@@ -33,3 +33,19 @@ Validation on November 28, 2026: the actual browser worker loaded both WASM engi
 Known performance boundary: original profiles and unrestricted elective pools currently seed the full fixed-credit candidate universe. Larger cases can reach the 20-second limit per optimization stage; cancellation restarts the worker. A timeout is not proof of infeasibility. Candidate pruning and better diagnostic explanations remain QA work.
 
 If a time limit yields an incumbent that passes the independent Rust audit, the UI may display it explicitly as feasible with **optimality not proven**. No timed-out result is described as a minimum-credit schedule. Imported cases from before gened support remain isolated program-only cases until the Include Core and geneds checkbox is enabled; their saved results are never trusted.
+
+
+## Varsity participation and explicit concurrent enrollment
+
+The varsity checkbox supplies `varsitySport` (boolean, default false). Future EXSC-1111 enrollment requires it; generic QA facts cannot override the toggle. Its course-owned overload exemption is provisional (D15), applied before compilation and returned in audited course metadata. Accepted history remains accepted. Import/export preserves the toggle.
+
+MUSC-4201 uses the reusable `same` timing primitive for a qualifying choir in its exact term. Completed history or an earlier future choir does not satisfy that condition. Normal corequisites retain prior-or-same semantics. See [Music pools](../rebuild/programs/music.md#conducting-ensemble-pools-owner-confirmed).
+
+The QA connector preserves fully connected mandatory conjuncts when another conjunct has missing evidence, and reports unresolved portions as coverage gaps. This is still incomplete-rule QA, not a complete enrollment audit. OR branches are never split into mandatory independent rules.
+
+
+## Calendar context and advanced placement
+
+The first-future-semester selector supplies `startSeason` (`fall` or `spring`, default `fall`). Alternating spring/final-term facts derive from that value and the chosen future horizon; generic QA facts cannot override them. GRDN-3900 uses spring AND not final term. This is independent of credit standing. The QA horizon remains future-only; total-BC-semester/history integration is still incomplete.
+
+Accepted-placement choices now include FREN-2010P, SPAN-2010P and LATN-1030P (13 incoming-only zero-credit records total). These are not future enrollments. Their prerequisite equivalents are course-owned metadata. Selecting a higher P award automatically includes lower catalog-declared P awards in the same language (1020P includes 1000P; 2010P includes both). Lower awards supply Core fulfillment. Ordinary earned courses do not imply placement awards.

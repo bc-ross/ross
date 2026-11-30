@@ -2,6 +2,7 @@
 use crate::{Problem, Requirement, policy::AllocationLimit};
 
 pub const FITNESS: &[&str] = &[
+    "EXSC-SWMP",
     "EXSC-1100",
     "EXSC-1101",
     "EXSC-1105",

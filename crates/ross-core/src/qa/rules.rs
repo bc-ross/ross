@@ -16,12 +16,92 @@ fn records() -> &'static BTreeMap<String, Value> {
         let data: Value =
             serde_json::from_str(include_str!("../../../../catalog/2026-27/courses.json"))
                 .expect("Validated course records");
-        data["courses"]
+        let mut records: BTreeMap<String, Value> = data["courses"]
             .as_array()
             .unwrap()
             .iter()
             .map(|c| (c["code"].as_str().unwrap().to_owned(), c.clone()))
-            .collect()
+            .collect();
+        // Materialize category selectors from course-owned memberships once, before
+        // prerequisite closure and binding. New category-tagged courses then enter
+        // every matching prerequisite pool without a second hand-maintained list.
+        let mut category_pools: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for (code, record) in &records {
+            if record["scope"] != "undergraduate" {
+                continue;
+            }
+            for membership in record["geneds"].as_array().unwrap() {
+                category_pools
+                    .entry(membership["category"].as_str().unwrap().to_owned())
+                    .or_default()
+                    .push(code.clone());
+            }
+        }
+        let numbered_courses: Vec<_> = records
+            .iter()
+            .filter_map(|(code, record)| {
+                if record["scope"] != "undergraduate" {
+                    return None;
+                }
+                let (prefix, number) = code.split_once('-')?;
+                Some((code.clone(), prefix.to_owned(), number.parse::<u32>().ok()?))
+            })
+            .collect();
+        fn resolve(
+            value: &mut Value,
+            pools: &BTreeMap<String, Vec<String>>,
+            numbered: &[(String, String, u32)],
+        ) {
+            if value["kind"] == "at_least_courses"
+                && let Some(category) = value["gened_category"].as_str()
+            {
+                let pool = pools
+                    .get(category)
+                    .expect("Unknown prerequisite gened category");
+                value["pool"] = json!(pool);
+                value.as_object_mut().unwrap().remove("gened_category");
+            }
+            if value["kind"] == "at_least_courses"
+                && let Some(filter) = value.get("course_filter")
+            {
+                let prefix = filter["prefix"]
+                    .as_str()
+                    .expect("Missing course-filter prefix");
+                let minimum = filter["minimum_number"]
+                    .as_u64()
+                    .expect("Missing course-filter minimum");
+                let exclusions = filter["exclude_codes"]
+                    .as_array()
+                    .expect("Missing course-filter exclusions");
+                let pool: Vec<_> = numbered
+                    .iter()
+                    .filter(|(code, candidate, number)| {
+                        candidate == prefix
+                            && u64::from(*number) >= minimum
+                            && !exclusions.iter().any(|v| v.as_str() == Some(code.as_str()))
+                    })
+                    .map(|(code, _, _)| code.clone())
+                    .collect();
+                value["pool"] = json!(pool);
+                value.as_object_mut().unwrap().remove("course_filter");
+            }
+            if let Some(children) = value.get_mut("children").and_then(Value::as_array_mut) {
+                for child in children {
+                    resolve(child, pools, numbered);
+                }
+            }
+            if let Some(child) = value.get_mut("child") {
+                resolve(child, pools, numbered);
+            }
+        }
+        for record in records.values_mut() {
+            resolve(
+                &mut record["enrollment_condition"],
+                &category_pools,
+                &numbered_courses,
+            );
+        }
+        records
     })
 }
 pub(super) fn record(code: &str) -> Option<&'static Value> {
@@ -29,6 +109,31 @@ pub(super) fn record(code: &str) -> Option<&'static Value> {
 }
 pub(super) fn prerequisite_equivalent(code: &str) -> Option<&'static str> {
     record(code)?.get("prerequisite_equivalent_to")?.as_str()
+}
+// Confirmed identities cannot be taken twice, even in an isolated QA case
+// that disables enrollment rules or geneds. Unconfirmed cross-list prose
+// never creates a group automatically.
+pub(super) fn append_identity_exclusions(p: &mut Problem, codes: &[String]) {
+    let mut groups: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+    for (i, code) in codes.iter().enumerate() {
+        if let Some(group) = record(code).and_then(|r| r["same_course_group"].as_str()) {
+            groups.entry(group).or_default().push(i);
+        }
+    }
+    for indices in groups.values() {
+        for (offset, &i) in indices.iter().enumerate() {
+            for &j in &indices[offset + 1..] {
+                if !p
+                    .policy
+                    .credit_exclusions
+                    .iter()
+                    .any(|&(a, b)| (a == i && b == j) || (a == j && b == i))
+                {
+                    p.policy.credit_exclusions.push((i, j));
+                }
+            }
+        }
+    }
 }
 pub(super) fn verification_flags(codes: &[String], plan: &Plan) -> Vec<String> {
     codes
@@ -91,14 +196,17 @@ pub(super) fn expand(
         }
         let course = &inputs[cursor];
         cursor += 1;
-        if course.completed {
-            continue;
-        }
+        let completed = course.completed;
         let Some(record) = records().get(&catalog::canonical_course_code(&course.code)) else {
             continue;
         };
         let mut refs = BTreeSet::new();
-        references(&record["enrollment_condition"], false, &mut refs);
+        if !completed {
+            references(&record["enrollment_condition"], false, &mut refs);
+        }
+        if let Some(partners) = record["elective_companion_codes"].as_array() {
+            refs.extend(partners.iter().filter_map(Value::as_str).map(str::to_owned));
+        }
         for code in refs {
             if present.contains(&code) || excluded.contains(&code) {
                 continue;
@@ -321,7 +429,6 @@ pub(super) fn apply(
                         .join(", ")
                 ),
             );
-            continue;
         }
         let mut required_facts = BTreeSet::new();
         facts(&value, &mut required_facts);
@@ -342,6 +449,8 @@ pub(super) fn apply(
                     .insert(id.clone(), vec![active; p.academic_maxima.len()]);
             }
             if !id.starts_with("native:")
+                && !id.starts_with("calendar:")
+                && id != "student:varsity-sport"
                 && let Some(value) = input["facts"][&id].as_bool()
             {
                 p.policy
@@ -353,22 +462,70 @@ pub(super) fn apply(
             .map_err(|e| format!("Invalid normalized condition for {code}: {e}"))?;
         let condition: Condition =
             named.bind(&by_code, &BTreeMap::new(), code, &mut application)?;
-        let unresolved = p.courses[i]
-            .offered
-            .iter()
-            .find_map(|&t| conditions::specialize(p, &condition, t).err());
-        if let Some(reason) = unresolved {
-            report.insert(
-                i,
-                format!("condition not connected without evidence: {reason}"),
-            );
-            continue;
+        // An unresolved alternative must not discard separate mandatory AND
+        // clauses. Preserve each fully connected conjunct and report the rest.
+        let mut conjuncts = vec![];
+        flatten_conjuncts(&condition, &mut conjuncts);
+        for conjunct in conjuncts {
+            let unresolved = p.courses[i]
+                .offered
+                .iter()
+                .find_map(|&t| conditions::specialize(p, conjunct, t).err());
+            if let Some(reason) = unresolved {
+                report.insert(
+                    i,
+                    format!("condition not connected without evidence: {reason}"),
+                );
+            } else {
+                p.policy.enrollment_rules.push(EnrollmentRule {
+                    course: i,
+                    condition: conjunct.clone(),
+                });
+            }
         }
-        p.policy.enrollment_rules.push(EnrollmentRule {
-            course: i,
-            condition,
-        });
     }
     p.validate()?;
     Ok(report)
+}
+
+fn flatten_conjuncts<'a>(condition: &'a Condition, out: &mut Vec<&'a Condition>) {
+    if let Condition::All(children) = condition {
+        for child in children {
+            flatten_conjuncts(child, out);
+        }
+    } else {
+        out.push(condition);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn missing_alternative_does_not_discard_an_independent_mandatory_clause() {
+        let p = Problem {
+            courses: vec![],
+            requirements: vec![],
+            academic_maxima: vec![18],
+            policy: Default::default(),
+        };
+        let condition = Condition::All(vec![
+            Condition::CreditsAtLeast(15),
+            Condition::Any(vec![
+                Condition::Unresolved("Missing course record".into()),
+                Condition::Fact("unknown-approval".into()),
+            ]),
+        ]);
+        let mut clauses = vec![];
+        flatten_conjuncts(&condition, &mut clauses);
+        assert_eq!(clauses.len(), 2);
+        assert!(matches!(
+            conditions::specialize(&p, clauses[0], 0).unwrap(),
+            conditions::Residual::Constant(false)
+        ));
+        assert!(conditions::specialize(&p, clauses[1], 0).is_err());
+        // An OR is kept intact; its children are never promoted to mandatory rules.
+        assert!(matches!(clauses[1], Condition::Any(_)));
+    }
 }

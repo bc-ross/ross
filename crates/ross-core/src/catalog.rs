@@ -184,6 +184,7 @@ fn canonicalize_condition(condition: &mut NamedCondition) {
 pub enum NamedTiming {
     Prior,
     PriorOrSame,
+    Same,
     ImmediatelyPrevious,
 }
 impl From<NamedTiming> for Timing {
@@ -191,6 +192,7 @@ impl From<NamedTiming> for Timing {
         match t {
             NamedTiming::Prior => Self::Prior,
             NamedTiming::PriorOrSame => Self::PriorOrSame,
+            NamedTiming::Same => Self::Same,
             NamedTiming::ImmediatelyPrevious => Self::ImmediatelyPrevious,
         }
     }
@@ -480,4 +482,58 @@ impl NamedCondition {
             },
         })
     }
+}
+
+/// Apply course-owned completion companions to elective allocations in the named program.
+/// Presence counts completed history or any planned term, without forcing co-allocation.
+pub fn append_elective_companions(
+    p: &mut Problem,
+    codes: &[String],
+    program: &str,
+) -> Result<(), String> {
+    use std::sync::OnceLock;
+    static RECORDS: OnceLock<serde_json::Value> = OnceLock::new();
+    let data = RECORDS.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../catalog/2026-27/courses.json"))
+            .expect("validated catalog")
+    });
+    let scope = format!("program:{program}");
+    for record in data["courses"].as_array().ok_or("Missing courses")? {
+        let Some(partners) = record["elective_companion_codes"].as_array() else {
+            continue;
+        };
+        if !record["elective_companion_programs"]
+            .as_array()
+            .is_some_and(|v| v.iter().any(|v| v == program))
+        {
+            continue;
+        }
+        let code = record["code"].as_str().ok_or("Missing course code")?;
+        for (course, _) in codes.iter().enumerate().filter(|(_, c)| c.as_str() == code) {
+            for (requirement, r) in p.requirements.iter().enumerate() {
+                if r.scope != scope
+                    || r.id == format!("{scope}:{code}")
+                    || !r.eligible.contains(&course)
+                {
+                    continue;
+                }
+                for partner in partners {
+                    let partner = partner.as_str().ok_or("Invalid elective companion")?;
+                    let any_of = codes
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, c)| (c == partner).then_some(i))
+                        .collect();
+                    p.policy
+                        .allocation_presence
+                        .push(crate::policy::AllocationPresence {
+                            requirement,
+                            course,
+                            any_of,
+                        });
+                }
+            }
+        }
+    }
+    p.validate()
 }

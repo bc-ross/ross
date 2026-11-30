@@ -12,7 +12,7 @@ const types = { '.html':'text/html', '.css':'text/css', '.mjs':'text/javascript'
 http.createServer(async (req,res) => {
   try {
     const url = new URL(req.url,'http://localhost');
-    const allowed = ['/', '/app.mjs', '/worker.mjs', '/solve.mjs', '/style.css'];
+    const allowed = ['/', '/app.mjs', '/worker.mjs', '/solve.mjs', '/placement.mjs', '/style.css'];
     const name = routes[url.pathname] ?? (allowed.includes(url.pathname) ? `qa-web/${url.pathname === '/' ? 'index.html' : url.pathname.slice(1)}` : null);
     if (!name) { res.writeHead(404); res.end('Not found'); return; }
     const data = await readFile(path.join(root,name));

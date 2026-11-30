@@ -203,6 +203,7 @@ pub fn append(p: &mut Problem, codes: &[String], program: &str, scale: u32) -> R
     }
     let mut updated = p.clone();
     if crate::program_slices::append(&mut updated, codes, program, scale)? {
+        crate::catalog::append_elective_companions(&mut updated, codes, program)?;
         *p = updated;
         return Ok(());
     }
@@ -575,6 +576,7 @@ pub fn append(p: &mut Problem, codes: &[String], program: &str, scale: u32) -> R
             vec![true; updated.academic_maxima.len()],
         );
     }
+    crate::catalog::append_elective_companions(&mut updated, codes, program)?;
     updated.validate()?;
     *p = updated;
     Ok(())

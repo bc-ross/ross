@@ -6464,7 +6464,7 @@
       "hours": "(3 credits)",
       "term": "(Spring Semester)",
       "attributes": "Person & Community, Written Communication",
-      "text": "GRBK-3750  Great Books: Modern World  (3 credits)  (Spring Semester)  (originally GNST-3750) This course is one in a series of Great Books seminars. This semester the students will explore the modern world through the great works of literature, philosophy, and politics. Students will read authors in translation, and engage in seminar discussion. (HI, WC)Prerequisite(s):  GNST-1750, GNST-2750, or GNST-2850.  General Education Categories: Person & Community, Written Communication"
+      "text": "GRBK-3750  Great Books: Modern World  (3 credits)  (Spring Semester)  (originally GRBK-3750) This course is one in a series of Great Books seminars. This semester the students will explore the modern world through the great works of literature, philosophy, and politics. Students will read authors in translation, and engage in seminar discussion. (HI, WC)Prerequisite(s):  GRBK-1750, GRBK-2750, or GRBK-2850.  General Education Categories: Person & Community, Written Communication"
     },
     {
       "path": "/course-descriptions/grbk/",
@@ -7220,15 +7220,6 @@
       "term": "(Discretion of Department)",
       "attributes": "",
       "text": "JOUR-3370  Multimedia Storytelling  (3 credits)  (Discretion of Department)  This course explores the design of nonfiction stories using a combination of text, audio, video, interactive elements, photographs, infographics, and graphics. The course introduces the process of creating engaging narratives across multiple platforms using traditional and digital media formats. The course focuses on multiple applications including journalism, public relations, advertising, social media, and general communication.Prerequisite(s):  JOUR-2620."
-    },
-    {
-      "path": "/course-descriptions/jour/",
-      "code": "JOUR-3399",
-      "title": "CAN RE-NUMBER TO USE",
-      "hours": "(2 credits)",
-      "term": "(Both Fall & Spring Semesters)",
-      "attributes": "",
-      "text": "JOUR-3399  CAN RE-NUMBER TO USE  (2 credits)  (Both Fall & Spring Semesters)  NULL"
     },
     {
       "path": "/course-descriptions/jour/",
@@ -14143,7 +14134,7 @@
       "hours": "(3 credits)",
       "term": "(Spring Semester)",
       "attributes": "Visual Communication",
-      "text": "THTR-2150  Techniques of Acting  (3 credits)  (Spring Semester)  This course offers an advanced study of acting theory and practice in a variety of acting techniques, providing exposure to multiple genres of drama, different methodical styles, and the further development of ensemble acting. (VC)Prerequisite(s):  THTR-1150 and THTR-1800.  General Education Categories: Visual Communication"
+      "text": "THTR-2150  Techniques of Acting  (3 credits)  (Spring Semester)  This course offers an advanced study of acting theory and practice in a variety of acting techniques, providing exposure to multiple genres of drama, different methodical styles, and the further development of ensemble acting. (VC)Prerequisite(s):  THTR-1150 and THTR-2800.  General Education Categories: Visual Communication"
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14152,7 +14143,7 @@
       "hours": "(3 credits)",
       "term": "(Spring Semester)",
       "attributes": "",
-      "text": "THTR-2210  Stage Makeup  (3 credits)  (Spring Semester)  Fundamental principles and practice in makeup for the stage, including corrective, character, old age, and fantasy are covered in this course.Prerequisite(s):  THTR-1150 and THTR-1800, or permission of instructor."
+      "text": "THTR-2210  Stage Makeup  (3 credits)  (Spring Semester)  Fundamental principles and practice in makeup for the stage, including corrective, character, old age, and fantasy are covered in this course.Prerequisite(s):  THTR-1150 and THTR-2800, or permission of instructor."
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14170,7 +14161,7 @@
       "hours": "(2 credits)",
       "term": "(Fall Semester)",
       "attributes": "",
-      "text": "THTR-2250  Movement for the Performing Artist  (2 credits)  (Fall Semester)  The activities in this course are designed to improve the student's posture, strength, stamina, balance, coordination, vision/imagination, and personal awareness. Students will encounter and develop skills in the various movement styles addressed. Topics covered may include but are not limited to Laban Theory, Corporal Styles, Viewpoints, Meyerhold's biomechanics, and Mask.Prerequisite(s):  THTR-1150 and THTR-1800."
+      "text": "THTR-2250  Movement for the Performing Artist  (2 credits)  (Fall Semester)  The activities in this course are designed to improve the student's posture, strength, stamina, balance, coordination, vision/imagination, and personal awareness. Students will encounter and develop skills in the various movement styles addressed. Topics covered may include but are not limited to Laban Theory, Corporal Styles, Viewpoints, Meyerhold's biomechanics, and Mask.Prerequisite(s):  THTR-1150 and THTR-2800."
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14242,7 +14233,7 @@
       "hours": "(3 credits)",
       "term": "(Discretion of Department)",
       "attributes": "Visual Communication",
-      "text": "THTR-3520  Scene Design  (3 credits)  (Discretion of Department)  This is a study of the principles of scenic design and style as an integral part of the production concept. Techniques in mechanical drafting, and model building as basic design skills will be covered in this course. (VC)Prerequisite(s):  THTR-1550 and THTR-1800.  General Education Categories: Visual Communication"
+      "text": "THTR-3520  Scene Design  (3 credits)  (Discretion of Department)  This is a study of the principles of scenic design and style as an integral part of the production concept. Techniques in mechanical drafting, and model building as basic design skills will be covered in this course. (VC)Prerequisite(s):  THTR-1550 and THTR-2800.  General Education Categories: Visual Communication"
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14251,7 +14242,7 @@
       "hours": "(3 credits)",
       "term": "(Discretion of Department)",
       "attributes": "",
-      "text": "THTR-3540  Sound Design  (3 credits)  (Discretion of Department)  This course introduces students to the principles and theories of effective theatrical sound design. Students learn how to research, develop, construct, execute, and communicate a sound design to a director and to a production crew.Prerequisite(s):  THTR-1550 and THTR-1800."
+      "text": "THTR-3540  Sound Design  (3 credits)  (Discretion of Department)  This course introduces students to the principles and theories of effective theatrical sound design. Students learn how to research, develop, construct, execute, and communicate a sound design to a director and to a production crew.Prerequisite(s):  THTR-1550 and THTR-2800."
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14260,7 +14251,7 @@
       "hours": "(3 credits)",
       "term": "(Discretion of Department)",
       "attributes": "Visual Communication",
-      "text": "THTR-3560  Lighting Design  (3 credits)  (Discretion of Department)  This is a study of the physical properties of electricity, the principles of color in light, the use of stage lighting instruments, and the practical application of lighting designer's process. (VC)Prerequisite(s):  THTR-1550 and THTR-1800.  General Education Categories: Visual Communication"
+      "text": "THTR-3560  Lighting Design  (3 credits)  (Discretion of Department)  This is a study of the physical properties of electricity, the principles of color in light, the use of stage lighting instruments, and the practical application of lighting designer's process. (VC)Prerequisite(s):  THTR-1550 and THTR-2800.  General Education Categories: Visual Communication"
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14269,7 +14260,7 @@
       "hours": "(3 credits)",
       "term": "(Discretion of Department)",
       "attributes": "Visual Communication",
-      "text": "THTR-3580  Costume Design  (3 credits)  (Discretion of Department)  This course involves the examination and practical application of the costume design process. It includes dramatic analysis, research methods, design theory, and rendering techniques. (VC)Prerequisite(s):  THTR-1550 and THTR-1800.  General Education Categories: Visual Communication"
+      "text": "THTR-3580  Costume Design  (3 credits)  (Discretion of Department)  This course involves the examination and practical application of the costume design process. It includes dramatic analysis, research methods, design theory, and rendering techniques. (VC)Prerequisite(s):  THTR-1550 and THTR-2800.  General Education Categories: Visual Communication"
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14287,7 +14278,7 @@
       "hours": "(3 credits)",
       "term": "(Spring Semester)",
       "attributes": "Written Communication",
-      "text": "THTR-3800  Scriptwriting  (3 credits)  (Spring Semester)  This course teaches the art of scriptwriting from the ground up, focusing on characters, conflict, and dialogue as the basic building blocks of theatrical writing. In this course, students will read and analyze a variety of dramatic works (and some films) as well as learn the fundamentals of (and distinctions between) play and screenplay structure. Students will complete a variety of playwriting exercises and participate in a creative writing workshop. The course culminates in the creation of a longer play or screenplay and a staged reading of short plays from the class. (WC)Prerequisite(s):  THTR-1800, THTR-1550, and ENGL-1010.  General Education Categories: Written Communication"
+      "text": "THTR-3800  Scriptwriting  (3 credits)  (Spring Semester)  This course teaches the art of scriptwriting from the ground up, focusing on characters, conflict, and dialogue as the basic building blocks of theatrical writing. In this course, students will read and analyze a variety of dramatic works (and some films) as well as learn the fundamentals of (and distinctions between) play and screenplay structure. Students will complete a variety of playwriting exercises and participate in a creative writing workshop. The course culminates in the creation of a longer play or screenplay and a staged reading of short plays from the class. (WC)Prerequisite(s):  THTR-2800, THTR-1550, and ENGL-1010.  General Education Categories: Written Communication"
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14296,7 +14287,7 @@
       "hours": "(3 credits)",
       "term": "(Fall Semester)",
       "attributes": "Historical Inquiry, Written Communication",
-      "text": "THTR-3810  Theatre History & Literature to 1640  (3 credits)  (Fall Semester)  This course is a study of plays and productions from primitive humanity to the Middle Ages, including Classic Greece, Ancient Rome, Medieval Liturgical Drama, Sanskrit, and East Asian Theatre. (HI, WC)Prerequisite(s):  ENGL-1010 and THTR-1800.  General Education Categories: Historical Inquiry, Written Communication"
+      "text": "THTR-3810  Theatre History & Literature to 1640  (3 credits)  (Fall Semester)  This course is a study of plays and productions from primitive humanity to the Middle Ages, including Classic Greece, Ancient Rome, Medieval Liturgical Drama, Sanskrit, and East Asian Theatre. (HI, WC)Prerequisite(s):  ENGL-1010 and THTR-2800.  General Education Categories: Historical Inquiry, Written Communication"
     },
     {
       "path": "/course-descriptions/thtr/",
@@ -14305,7 +14296,7 @@
       "hours": "(3 credits)",
       "term": "(Spring Semester)",
       "attributes": "Historical Inquiry, Written Communication",
-      "text": "THTR-3820  Theatre History & Literature 1640-1918  (3 credits)  (Spring Semester)  This is a study of plays and productions from 1500 to 1800, including Spanish Golden Age, Elizabethan Drama, Restoration Comedy, Italian Renaissance, French Neoclassic Drama, Romanticism, and Melodrama. (HI, WC)Prerequisite(s):  ENGL-1010 and THTR-1800.  General Education Categories: Historical Inquiry, Written Communication"
+      "text": "THTR-3820  Theatre History & Literature 1640-1918  (3 credits)  (Spring Semester)  This is a study of plays and productions from 1500 to 1800, including Spanish Golden Age, Elizabethan Drama, Restoration Comedy, Italian Renaissance, French Neoclassic Drama, Romanticism, and Melodrama. (HI, WC)Prerequisite(s):  ENGL-1010 and THTR-2800.  General Education Categories: Historical Inquiry, Written Communication"
     },
     {
       "path": "/course-descriptions/thtr/",

@@ -7,7 +7,7 @@ const undergraduate=data.courses.filter(c=>c.scope==='undergraduate');
 const cell=s=>String(s??'').replaceAll('|','\\|').replaceAll('\n',' ');
 const lines=['# Course rule normalization coverage','',
   'Course records own gened eligibility. Reverse indexes are generated from [course records](../../catalog/2026-27/courses.json). This report is regenerated from those records without reimporting or overwriting authored rules.','',
-  `Records: **${data.courses.length}**; undergraduate records: **${undergraduate.length}** (${undergraduate.filter(c=>!c.incoming_only).length} catalog descriptions and ${undergraduate.filter(c=>c.incoming_only).length} incoming-only placement records); distinct gened memberships: **${data.courses.reduce((n,c)=>n+c.geneds.length,0)}**.`,
+  `Records: **${data.courses.length}**; undergraduate records: **${undergraduate.length}** (${undergraduate.filter(c=>!c.incoming_only).length} non-incoming-only course records and ${undergraduate.filter(c=>c.incoming_only).length} incoming-only award records); distinct gened memberships: **${data.courses.reduce((n,c)=>n+c.geneds.length,0)}**.`,
   '', '## Review boundaries','',
   'Existing Math/CS definitions retain their reviewed status. Exact explicit grammar and reviewed clause batches preserve source logic; unresolved prose remains in the register. No-condition-cue-found is a scan result, not proof of unrestricted admission. Course normalization coverage and browser enforcement coverage are different; this report does not claim complete prerequisite support.',
   '', '## Status counts (including graduate source evidence)','',...Object.entries(counts).sort().map(([k,v])=>`- ${k}: ${v}`),

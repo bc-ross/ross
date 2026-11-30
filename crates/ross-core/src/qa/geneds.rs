@@ -46,6 +46,7 @@ pub(super) fn append(
             Some("ib") => Source::Ib,
             Some("clep") => Source::Clep,
             Some("placement") => Source::Placement,
+            Some("proficiency") => Source::Proficiency,
             None | Some("unknown") => Source::Unresolved,
             _ => return Err(format!("Unknown accepted-credit source for {}", c.code)),
         };
@@ -146,12 +147,24 @@ pub(super) fn append(
         }
     }
     let language_branch = !reduced || input["perspectiveBranch"] == "language";
+    let native: Vec<String> =
+        serde_json::from_value(input.get("nativeLanguages").cloned().unwrap_or(json!([])))
+            .map_err(|_| "nativeLanguages must be a list of strings")?;
+    let international_non_native = input["internationalStudent"].as_bool().unwrap_or(false)
+        && native.iter().any(|s| !s.trim().is_empty())
+        && !native
+            .iter()
+            .any(|s| s.trim().eq_ignore_ascii_case("english"));
     let languages: Vec<_> = codes
         .iter()
         .enumerate()
         .filter(|(_, c)| {
             language_codes().contains(&c.as_str())
-                || super::rules::record(c).is_some_and(|r| !r["core_language"].is_null())
+                || super::rules::record(c).is_some_and(|r| {
+                    !r["core_language"].is_null()
+                        || (r["core_language_context"] == "international-non-native-english"
+                            && international_non_native)
+                })
         })
         .map(|(i, c)| LanguageCourse {
             course: i,

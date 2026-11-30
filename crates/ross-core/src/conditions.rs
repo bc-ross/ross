@@ -30,6 +30,7 @@ pub enum Condition {
 pub enum Timing {
     Prior,
     PriorOrSame,
+    Same,
     ImmediatelyPrevious,
 }
 #[derive(Clone, Debug)]
@@ -201,6 +202,7 @@ pub fn evaluate(p: &Problem, plan: &Plan, c: &Condition, term: usize) -> Evaluat
         } => {
             let status = match plan.placements.get(*index) {
                 Some(Placement::Completed) => match timing {
+                    Timing::Same => Status::Unmet,
                     Timing::ImmediatelyPrevious => match p.policy.completed_terms.get(index) {
                         Some(t) if *t == term as i64 - 1 => Status::Satisfied,
                         Some(_) => Status::Unmet,
@@ -212,6 +214,7 @@ pub fn evaluate(p: &Problem, plan: &Plan, c: &Condition, term: usize) -> Evaluat
                     let valid = match timing {
                         Timing::Prior => *t < term,
                         Timing::PriorOrSame => *t <= term,
+                        Timing::Same => *t == term,
                         Timing::ImmediatelyPrevious => *t as i64 == term as i64 - 1,
                     };
                     if valid {
@@ -398,6 +401,7 @@ pub fn specialize(p: &Problem, c: &Condition, term: usize) -> Result<Residual, S
         Condition::Course { index, timing, .. } => {
             if p.courses[*index].completed {
                 return Ok(Residual::Constant(match timing {
+                    Timing::Same => false,
                     Timing::ImmediatelyPrevious => {
                         *p.policy.completed_terms.get(index).ok_or(
                             "Immediately-previous prerequisite has no completed-term evidence",
@@ -410,6 +414,7 @@ pub fn specialize(p: &Problem, c: &Condition, term: usize) -> Result<Residual, S
                 .filter(|t| match timing {
                     Timing::Prior => *t < term,
                     Timing::PriorOrSame => *t <= term,
+                    Timing::Same => *t == term,
                     Timing::ImmediatelyPrevious => *t as i64 == term as i64 - 1,
                 })
                 .collect::<Vec<_>>();
