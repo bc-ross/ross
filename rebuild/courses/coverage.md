@@ -11,13 +11,13 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 ## Status counts (including graduate source evidence)
 
 - exact-explicit-grammar: 1
-- needs-review: 71
+- needs-review: 70
 - no-condition-cue-found: 62
 - owner-confirmed: 1
 - owner-confirmed-provisional: 1
 - reviewed-existing: 44
 - reviewed-explicit-clauses: 471
-- reviewed-owner: 300
+- reviewed-owner: 301
 - reviewed-owner-provisional: 14
 - reviewed-source-batch: 694
 
@@ -382,7 +382,7 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 | EDUC-4470 | WC | reviewed-source-batch | reviewed-source-batch |  |
 | EDUC-4471 |  | reviewed-source-batch | not applicable |  |
 | EDUC-4491 |  | reviewed-source-batch | not applicable |  |
-| EDUC-4492 | OC | needs-review | reviewed-source-batch | Adequate background in the teaching field is required; exact operational evidence is not defined. Senior standing and student-teaching admission are normalized separately. |
+| EDUC-4492 | OC | reviewed-owner | reviewed-source-batch |  |
 | EDUC-4493 |  | reviewed-explicit-clauses | not applicable |  |
 | EDUC-4494 |  | reviewed-explicit-clauses | not applicable |  |
 | EDUC-4496 | OC | needs-review | reviewed-source-batch | The student must have senior standing and an adequate background in the teaching field that normally will constitute the academic major. / The PPAT requires them to calculate learning gains, disaggregate data, and to demonstrate instructional adaptations required for meeting the needs of students of diversity and students with exceptionalities. / Admission is by application only and the approval of the Committee on Teacher Education. |
@@ -774,7 +774,7 @@ Existing Math/CS definitions retain their reviewed status. Exact explicit gramma
 | LATN-4140 |  | reviewed-owner | not applicable |  |
 | LATN-4590 |  | reviewed-owner | not applicable |  |
 | LATN-4600 |  | reviewed-owner | not applicable |  |
-| LATN-4990 |  | needs-review | not applicable | Description is blank, a placeholder, or only an administrative title. Source was read; entry conditions cannot be certified from this record alone. |
+| LATN-4990 |  | needs-review | not applicable | D19: owner defers LATN-4990 Independent Study; unavailable for future enrollment. |
 | MATH-1020 | MR | reviewed-existing | reviewed-source-batch |  |
 | MATH-1040 |  | reviewed-existing | not applicable |  |
 | MATH-1110 |  | reviewed-existing | not applicable |  |

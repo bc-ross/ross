@@ -461,3 +461,12 @@ Connected course-owned elective_companion_codes and elective_companion_programs 
 Companion candidates join recursive dependency closure, including when the triggering course is accepted history. Excluded/missing companions leave elective allocation unavailable; they do not silently waive the condition. Other program uses and course enrollment alone are not constrained by an engineering-elective-only rule.
 
 New tests exercise both sequence directions across four Engineering scopes, prior accepted companions, a later-semester companion, unavailable companion infeasibility, independent audit rejection, unrelated program/enrollment-only freedom, and actual Mechanical Engineering attachment. Browser WASM tests check catalog-owned prior prerequisites in Theology, Management and Economics against concurrent placement and corrupted solution witnesses. Further audit-corruption tests remove required Core language/Fitness and NW/WC allocations from a valid plan and require rejection. Existing suite covers nested alternatives, permission scope, native language, placement, credit exclusion, gened sharing, transfer paths and labs; these tests validate implemented rules, not unreviewed/deferred catalog policy.
+
+
+### 2026-11-30: French native status, Elementary Student Teaching and Latin deferral
+
+Owner confirms FREN-1000 and FREN-1020 unavailable for native French speakers. Existing native:french exclusion already implements this; retain FREN-1020 prior FREN-1000 and accepted-placement equivalents. This clarification does not authorize exam-credit conversions previously deferred.
+
+EDUC-4492 now requires senior credit standing AND instructor permission, per owner. Removes the separate Student Teaching admission fact and undefined teaching-field background condition for this course. Permission cannot waive standing. Normal permission assumptions/action flags/toggle apply. No changes to EDUC-4496 or other Education courses inferred.
+
+LATN-4990 excluded from future enrollment and deferred under D19; retain course/source evidence, actual supplied accepted credits, and original 1-4 variable credit range. No fixed credit fabricated.

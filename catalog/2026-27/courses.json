@@ -13925,18 +13925,15 @@
             "level": "senior"
           },
           {
-            "kind": "fact",
-            "id": "admission:student-teaching"
+            "kind": "permission",
+            "id": "course:EDUC-4492:permission",
+            "authority": "instructor",
+            "reason": "Instructor permission required for student teaching."
           }
         ]
       },
-      "condition_status": "needs-review",
-      "unresolved": [
-        {
-          "type": "prose_condition",
-          "source_text": "Adequate background in the teaching field is required; exact operational evidence is not defined. Senior standing and student-teaching admission are normalized separately."
-        }
-      ],
+      "condition_status": "reviewed-owner",
+      "unresolved": [],
       "clause_evidence": [],
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/educ/",
       "source_text": "EDUC-4492  Supervised Student Teaching Elem School  (12 credits)  (Both Fall & Spring Semesters)  Professional Block. Teaching experience in approved cooperating elementary schools. Prospective teachers observe, participate, teach, and engage in extra-class activities under the supervision of selected cooperating teachers and clinical supervisors. The student must have senior standing and an adequate background in the teaching field that normally will constitute the academic major. Student teaching constitutes a minimum of twelve full-time weeks in the assigned K-6 placement per KSDE policy where candidate fulfills the full duty day alongside their cooperating teacher. During student teaching, all candidates complete the Praxis Performance Assessment for Teachers (PPAT), a teacher work sample. The PPAT requires them to calculate learning gains, disaggregate data, and to demonstrate instructional adaptations required for meeting the needs of students of diversity and students with exceptionalities. Transportation for student teaching is the responsibility of the student. Admission is by application only and approval of Committee on Teacher Education. (OC)General Education Categories: Oral Communication",
@@ -13949,7 +13946,10 @@
         "status": "read-complete-saved-description",
         "batch": "remaining-source-audit-2026-11-28",
         "note": "Saved source read; unresolved clauses remain explicit. This is not a claim of complete solver enforcement."
-      }
+      },
+      "owner_decisions": [
+        "Owner 2026-11-30: senior credit standing AND instructor permission. Replaces undefined teaching-field/admission handling; permission cannot waive standing."
+      ]
     },
     {
       "code": "EDUC-4493",
@@ -22907,7 +22907,10 @@
       "source_url": "https://coursecatalog.benedictine.edu/course-descriptions/fren/",
       "source_text": "FREN-1000  Beginning French  (4 credits)  (Fall Semester)  This course is intended for students with little or no previous knowledge of French. It is a hybrid course that meets three days a week and has a substantial component of reading, writing, and practice online. This course is designed to develop a basic ability to communicate with French-speaking people and to understand and appreciate their cultures. Emphasis is on basic authentic functional communication in the target language and development of the student's ability to read, write, and speak the language and to gain a basic understanding of the spoken language.  Native speakers of French may not take this course and may not transfer in CLEP or other exam-based waivers.(C)",
       "reviewed_definition": null,
-      "native_speaker_exclusion": "french"
+      "native_speaker_exclusion": "french",
+      "owner_decisions": [
+        "Owner confirms no future enrollment for native French speakers. Accepted history is retained. Existing first-semester prerequisite for FREN-1020 remains."
+      ]
     },
     {
       "code": "FREN-1000P",
@@ -22981,7 +22984,10 @@
         "status": "read-complete-saved-description",
         "batch": "remaining-source-audit-2026-11-28",
         "note": "Saved source read; unresolved clauses remain explicit. This is not a claim of complete solver enforcement."
-      }
+      },
+      "owner_decisions": [
+        "Owner confirms no future enrollment for native French speakers. Accepted history is retained. Existing first-semester prerequisite for FREN-1020 remains."
+      ]
     },
     {
       "code": "FREN-1020P",
@@ -28725,8 +28731,8 @@
       "condition_status": "needs-review",
       "unresolved": [
         {
-          "type": "insufficient_source",
-          "source_text": "Description is blank, a placeholder, or only an administrative title. Source was read; entry conditions cannot be certified from this record alone."
+          "type": "deferred_context",
+          "source_text": "D19: owner defers LATN-4990 Independent Study; unavailable for future enrollment."
         }
       ],
       "clause_evidence": [],
@@ -28737,7 +28743,11 @@
         "status": "read-complete-saved-description",
         "batch": "remaining-source-audit-2026-11-28",
         "note": "Full saved description manually read; classification below distinguishes stated rules, intentionally blank lessons, deferred context and insufficient source."
-      }
+      },
+      "future_enrollment_deferred": "D19",
+      "owner_decisions": [
+        "Owner removes from future solver enrollment and explicitly defers LATN-4990. Preserve original variable 1-4 credit source and accepted records."
+      ]
     },
     {
       "code": "MATH-1020",

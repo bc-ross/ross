@@ -799,3 +799,19 @@ Companion candidates join recursive dependency closure, including when the trigg
 New tests exercise both sequence directions across four Engineering scopes, prior accepted companions, a later-semester companion, unavailable companion infeasibility, independent audit rejection, unrelated program/enrollment-only freedom, and actual Mechanical Engineering attachment. Browser WASM tests check catalog-owned prior prerequisites in Theology, Management and Economics against concurrent placement and corrupted solution witnesses. Further audit-corruption tests remove required Core language/Fitness and NW/WC allocations from a valid plan and require rejection. Existing suite covers nested alternatives, permission scope, native language, placement, credit exclusion, gened sharing, transfer paths and labs; these tests validate implemented rules, not unreviewed/deferred catalog policy.
 
 Validation: WASM build passed; full 88-test QA Node/WASM/HiGHS suite passed. Rust workspace regression run passed with the long-running all-program credit-witness enumeration explicitly skipped; three new engineering-completion tests passed, including a final focused rerun after strengthening the corrupted-companion audit assertion. Edited Rust files have clean editor diagnostics. No claim that every deferred/unimplemented catalog rule is now certified.
+
+
+### 2026-11-30: French native status, Elementary Student Teaching and Latin deferral
+
+Owner confirms FREN-1000 and FREN-1020 unavailable for native French speakers. Existing native:french exclusion already implements this; retain FREN-1020 prior FREN-1000 and accepted-placement equivalents. This clarification does not authorize exam-credit conversions previously deferred.
+
+EDUC-4492 now requires senior credit standing AND instructor permission, per owner. Removes the separate Student Teaching admission fact and undefined teaching-field background condition for this course. Permission cannot waive standing. Normal permission assumptions/action flags/toggle apply. No changes to EDUC-4496 or other Education courses inferred.
+
+LATN-4990 excluded from future enrollment and deferred under D19; retain course/source evidence, actual supplied accepted credits, and original 1-4 variable credit range. No fixed credit fabricated.
+
+
+### 2026-11-30: Active course-question queue reconciled
+
+After owner decisions on introductory French, EDUC-4492, and LATN-4990, no additional owner question remains in the currently identified course-condition queue outside explicit deferrals, provisional rules, and optional offering-specific records excluded from automatic selection. EDUC-4496/ENGL-4457 belong to D10; HONR-4950/HONR-PROJ and ENGL-1010 Honors context to D2; ENGL-1010/FREN-1020 exam conversion to D5/D6; ITAL context to D11; yearbook timing to D14; LATN-4990 to D19. ENGL-1000/1010 duplicate-credit exclusion is already enforced, not a fresh question.
+
+Internal-review labels still contain historical scanner candidates, including resolved MENG-3180 and owner-confirmed Biology/Music grade scopes. They must not be presented as unanswered owner questions merely because a stale review-candidate label remains. Reviewed explicit ARCH-4116 and EENG-4810 grade conjunctions are source-backed, not newly disputed interpretations. This checkpoint is not certification that every catalog/program/solver feature is complete or that future audits cannot expose issues.

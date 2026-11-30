@@ -946,3 +946,18 @@ test('Core and gened audit rejects corrupted allocation witnesses from a valid c
     assert.throws(()=>call({...input,op:'audit',values}),id+' missing allocation');
   }
 });
+
+
+test('French introductory courses exclude native speakers and Elementary student teaching requires senior standing plus permission',()=>{
+  for(const code of ['FREN-1000','FREN-1020']){
+    const input=fixture();input.includeCourseRules=true;input.nativeLanguages=['english','french'];input.maxima=[100];input.courses=input.courses.map(c=>({...c,completed:true}));if(code==='FREN-1020')input.courses.push({code:'FREN-1000',credits:4,completed:true});input.courses.push({code,credits:4,term:0});
+    assert.equal(highs.solve(call(input).lp,{output_flag:false,time_limit:10}).Status,'Infeasible');input.nativeLanguages=['english'];assert.equal(solve(input,['credits']).credits,4);
+  }
+  const input=fixture();input.includeCourseRules=true;input.maxima=[100];input.courses=input.courses.map(c=>({...c,completed:true}));const existing=input.courses.reduce((n,c)=>n+c.credits,0);input.courses.push({code:'QA-PRIOR',credits:93-existing,completed:true},{code:'EDUC-4492',credits:12,term:0});
+  input.allowPermission=true;assert.equal(highs.solve(call(input).lp,{output_flag:false,time_limit:10}).Status,'Infeasible');input.courses.find(c=>c.code==='QA-PRIOR').credits++;
+  input.allowPermission=false;assert.equal(highs.solve(call(input).lp,{output_flag:false,time_limit:10}).Status,'Infeasible');input.allowPermission=true;const result=solve(input,['credits']);assert.equal(result.credits,12);assert.ok(result.audit.flags.some(f=>f.toLowerCase().includes('instructor')&&f.includes('student teaching')),JSON.stringify(result.audit.flags));
+});
+
+test('deferred variable-credit Latin independent study cannot be scheduled but actual accepted credits are retained',()=>{
+  const input=fixture();input.includeCourseRules=false;input.maxima=[100];input.courses=input.courses.map(c=>({...c,completed:true}));input.courses.push({code:'LATN-4990',credits:2,term:0});assert.equal(highs.solve(call(input).lp,{output_flag:false,time_limit:10}).Status,'Infeasible');delete input.courses.at(-1).term;input.courses.at(-1).completed=true;assert.equal(solve(input,['credits']).credits,0);
+});
